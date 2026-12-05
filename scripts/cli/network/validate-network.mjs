@@ -115,8 +115,11 @@ const crossCheckFeatures = (features, registry, report) => {
   const section = "cross_check";
   if (!features || !registry) return;
 
-  const activeFeatureIds = new Set(
-    (features.features ?? []).map((feature) => feature.properties?.featureId),
+  const featureLifecycles = new Map(
+    (features.features ?? []).map((feature) => [
+      feature.properties?.featureId,
+      feature.properties?.lifecycle ?? "active",
+    ]),
   );
   const registered = new Map(
     (registry.entries ?? [])
@@ -124,19 +127,22 @@ const crossCheckFeatures = (features, registry, report) => {
       .map((entry) => [entry.id, entry]),
   );
 
-  activeFeatureIds.forEach((featureId) => {
+  featureLifecycles.forEach((lifecycle, featureId) => {
     const entry = registered.get(featureId);
     if (!entry) {
       report.error(section, `${featureId} 存在于要素文件，但注册表无登记`);
       return;
     }
-    if (entry.lifecycle !== "active") {
-      report.error(section, `${featureId} 已登记为 ${entry.lifecycle}，不应出现在要素文件`);
+    if (entry.lifecycle !== lifecycle) {
+      report.error(
+        section,
+        `${featureId} 要素生命周期为 ${lifecycle}，注册表登记为 ${entry.lifecycle}`,
+      );
     }
   });
 
   registered.forEach((entry) => {
-    if (entry.lifecycle === "active" && !activeFeatureIds.has(entry.id)) {
+    if (entry.lifecycle === "active" && !featureLifecycles.has(entry.id)) {
       report.error(section, `${entry.id} 注册为 active，但要素文件中缺失`);
     }
   });

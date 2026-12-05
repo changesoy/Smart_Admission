@@ -10,9 +10,14 @@
  */
 import {
   approxMeters,
+  CONNECTION_TYPES,
   createReport,
+  DERIVATION_TYPES,
   eachPart,
   isId,
+  LIFECYCLES,
+  NODE_TYPES,
+  VERIFICATION_STATUSES,
 } from "./network-schema.mjs";
 import {
   DECISION_SCHEMA_VERSION,
@@ -373,6 +378,8 @@ export const buildNetwork = (input) => {
   const previousByPlacementSet = new Map();
   previousNodeList.forEach((node) => {
     if ((node.lifecycle ?? "active") !== "active") return;
+    const entry = registry.entries.find((item) => item.id === node.nodeId);
+    if (entry?.entityType !== "networkNode" || entry.lifecycle !== "active") return;
     const key = nodePlacementSetKey(node);
     if (!previousByPlacementSet.has(key)) previousByPlacementSet.set(key, []);
     previousByPlacementSet.get(key).push(node);
@@ -454,6 +461,14 @@ export const buildNetwork = (input) => {
 
   const retiredNodes = [];
   const retiredNodeIds = [];
+  const newNodeSupersedes = new Map();
+  previousNodeList.forEach((previous) => {
+    (previous.supersededBy ?? []).forEach((nodeId) => {
+      const set = newNodeSupersedes.get(nodeId) ?? new Set();
+      set.add(previous.nodeId);
+      newNodeSupersedes.set(nodeId, set);
+    });
+  });
   previousNodeList.forEach((previous) => {
     if (reusedNodeIds.has(previous.nodeId)) return;
     if ((previous.lifecycle ?? "active") !== "active") {
@@ -475,10 +490,21 @@ export const buildNetwork = (input) => {
     };
     retiredNodes.push(retired);
     retiredNodeIds.push(previous.nodeId);
+    supersededBy.forEach((nodeId) => {
+      const set = newNodeSupersedes.get(nodeId) ?? new Set();
+      set.add(previous.nodeId);
+      newNodeSupersedes.set(nodeId, set);
+    });
     retireEntry(workingRegistry, previous.nodeId, {
       retiredAt: effectiveDate,
       supersededBy,
     });
+  });
+  activeNodes.forEach((node) => {
+    const supersedes = [...(newNodeSupersedes.get(node.nodeId) ?? [])].sort();
+    if (supersedes.length > 0) {
+      node.supersedes = [...new Set([...node.supersedes, ...supersedes])].sort();
+    }
   });
 
   const nodeById = new Map(activeNodes.map((node) => [node.nodeId, node]));
@@ -584,6 +610,8 @@ export const buildNetwork = (input) => {
   const previousEdgeByKey = new Map();
   previousEdgeList.forEach((edge) => {
     if ((edge.lifecycle ?? "active") !== "active") return;
+    const entry = registry.entries.find((item) => item.id === edge.edgeId);
+    if (entry?.entityType !== "networkEdge" || entry.lifecycle !== "active") return;
     if (!previousEdgeByKey.has(edgeKey(edge))) previousEdgeByKey.set(edgeKey(edge), edge);
   });
 
@@ -767,6 +795,29 @@ export const validateGeneratedNetwork = ({ nodes, edges, registry, featureIndex 
     nodeById.set(node.nodeId, node);
     if (!registered.has(node.nodeId)) {
       report.error(section, `节点 ${node.nodeId} 未在注册表登记`);
+    } else {
+      const entry = registered.get(node.nodeId);
+      if (entry.entityType !== "networkNode") {
+        report.error(section, `节点 ${node.nodeId} 的注册表实体类型为 ${entry.entityType}`);
+      }
+      if ((node.lifecycle ?? "active") === "active" && entry.lifecycle !== "active") {
+        report.error(section, `active 节点 ${node.nodeId} 的注册表生命周期为 ${entry.lifecycle}`);
+      }
+    }
+    if (!NODE_TYPES.includes(node.nodeType)) {
+      report.error(section, `节点 ${node.nodeId} nodeType 非法: ${JSON.stringify(node.nodeType)}`);
+    }
+    if (!CONNECTION_TYPES.includes(node.connectionType)) {
+      report.error(section, `节点 ${node.nodeId} connectionType 非法: ${JSON.stringify(node.connectionType)}`);
+    }
+    if (!DERIVATION_TYPES.includes(node.derivationType)) {
+      report.error(section, `节点 ${node.nodeId} derivationType 非法: ${JSON.stringify(node.derivationType)}`);
+    }
+    if (!LIFECYCLES.includes(node.lifecycle)) {
+      report.error(section, `节点 ${node.nodeId} lifecycle 非法: ${JSON.stringify(node.lifecycle)}`);
+    }
+    if (!VERIFICATION_STATUSES.includes(node.verificationStatus)) {
+      report.error(section, `节点 ${node.nodeId} verificationStatus 非法: ${JSON.stringify(node.verificationStatus)}`);
     }
 
     if (!Array.isArray(node.placements) || node.placements.length === 0) {
@@ -818,12 +869,29 @@ export const validateGeneratedNetwork = ({ nodes, edges, registry, featureIndex 
     edgeIds.add(edge.edgeId);
     if (!registered.has(edge.edgeId)) {
       report.error(section, `边 ${edge.edgeId} 未在注册表登记`);
+    } else {
+      const entry = registered.get(edge.edgeId);
+      if (entry.entityType !== "networkEdge") {
+        report.error(section, `边 ${edge.edgeId} 的注册表实体类型为 ${entry.entityType}`);
+      }
+      if (edge.lifecycle === "active" && entry.lifecycle !== "active") {
+        report.error(section, `active 边 ${edge.edgeId} 的注册表生命周期为 ${entry.lifecycle}`);
+      }
+    }
+    if (!LIFECYCLES.includes(edge.lifecycle)) {
+      report.error(section, `边 ${edge.edgeId} lifecycle 非法: ${JSON.stringify(edge.lifecycle)}`);
+    }
+    if (!VERIFICATION_STATUSES.includes(edge.verificationStatus)) {
+      report.error(section, `边 ${edge.edgeId} verificationStatus 非法: ${JSON.stringify(edge.verificationStatus)}`);
     }
     if (edge.lifecycle !== "active") return;
     const feature = featureIndex?.get(edge.featureId);
     if (!feature) {
       report.error(section, `${edge.edgeId} 引用了不存在的要素 ${edge.featureId}`);
       return;
+    }
+    if ((feature.props.lifecycle ?? "active") !== "active") {
+      report.error(section, `${edge.edgeId} 引用了非 active 要素 ${edge.featureId}`);
     }
     const part = feature.parts[edge.partIndex];
     if (!part) {
@@ -835,6 +903,9 @@ export const validateGeneratedNetwork = ({ nodes, edges, registry, featureIndex 
     if (!fromNode || !toNode) {
       report.error(section, `${edge.edgeId} 引用了不存在的节点`);
       return;
+    }
+    if (fromNode.lifecycle !== "active" || toNode.lifecycle !== "active") {
+      report.error(section, `${edge.edgeId} 引用了非 active 节点`);
     }
     if (edge.fromNodeId === edge.toNodeId) {
       report.error(section, `${edge.edgeId} 起止节点相同`);
@@ -927,6 +998,7 @@ export const validateGeneratedNetwork = ({ nodes, edges, registry, featureIndex 
   // lifecycle 与 supersedes/supersededBy 双向一致
   const allEntries = [...nodeList, ...edgeList];
   const byId = new Map(allEntries.map((entry) => [entry.nodeId ?? entry.edgeId, entry]));
+  const missingSupersedesBacklinks = [];
   allEntries.forEach((entry) => {
     (entry.supersedes ?? []).forEach((oldId) => {
       const old = byId.get(oldId);
@@ -941,10 +1013,26 @@ export const validateGeneratedNetwork = ({ nodes, edges, registry, featureIndex 
         );
       }
     });
+    (entry.supersededBy ?? []).forEach((newId) => {
+      const replacement = byId.get(newId);
+      if (!replacement) {
+        report.warn(section, `${entry.nodeId ?? entry.edgeId} 的 supersededBy 引用了不在本次输出中的 ${newId}`);
+        return;
+      }
+      if (!(replacement.supersedes ?? []).includes(entry.nodeId ?? entry.edgeId)) {
+        missingSupersedesBacklinks.push(`${entry.nodeId ?? entry.edgeId}->${newId}`);
+      }
+    });
     if (entry.lifecycle === "active" && (entry.supersededBy ?? []).length > 0) {
       report.error(section, `${entry.nodeId ?? entry.edgeId} 为 active 但存在 supersededBy`);
     }
   });
+  if (missingSupersedesBacklinks.length > 0) {
+    report.warn(
+      section,
+      `${missingSupersedesBacklinks.length} 条历史替代关系缺少 supersedes 回指，将在下次生成时自动补齐`,
+    );
+  }
 
   if (registry?.counters) {
     Object.entries(registry.counters).forEach(([entityType, counter]) => {

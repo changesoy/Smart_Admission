@@ -15,7 +15,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { buildNetwork, serializeJson } from "../../lib/network-generator-core.mjs";
-import { validateIdRegistry } from "../../lib/network-schema.mjs";
+import {
+  validateBoundaryFeatures,
+  validateIdRegistry,
+} from "../../lib/network-schema.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -215,9 +218,13 @@ const main = () => {
       : { exists: false, json: null };
     const registry = readSnapshot(resolve(options.registry), { required: true });
 
-    const registryReport = validateIdRegistry(registry.json);
-    if (registryReport.errors.length > 0) {
-      registryReport.errors.forEach(({ section, message }) =>
+    const inputReports = [
+      validateBoundaryFeatures(features.json, { strict: true }),
+      validateIdRegistry(registry.json),
+    ];
+    const inputErrors = inputReports.flatMap((item) => item.errors);
+    if (inputErrors.length > 0) {
+      inputErrors.forEach(({ section, message }) =>
         console.error(`错误 [${section}] ${message}`),
       );
       process.exit(1);

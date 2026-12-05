@@ -12,7 +12,7 @@ import {
   serializeJson,
   validateGeneratedNetwork,
 } from "../lib/network-generator-core.mjs";
-import { createReport } from "../lib/network-schema.mjs";
+import { createReport, DERIVATION_TYPES } from "../lib/network-schema.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const FIXTURE = path.join(
@@ -243,6 +243,57 @@ test("闭合 part 生成闭合拓扑且不产生自环边", () => {
   const closure = result.nodes.nodes.find((node) => node.placements.length === 2);
   assert.ok(closure);
   assert.equal(closure.nodeType, "control");
+  assert.equal(closure.derivationType, "closureControl");
+  result.nodes.nodes.forEach((node) => {
+    assert.ok(DERIVATION_TYPES.includes(node.derivationType));
+  });
+});
+
+test("写入门禁拒绝契约外节点枚举", () => {
+  const result = buildNetwork(baseInput());
+  const nodes = structuredClone(result.nodes.nodes);
+  nodes[0].derivationType = "unknownControl";
+  const report = createReport();
+  validateGeneratedNetwork(
+    {
+      nodes,
+      edges: result.edges.edges,
+      registry: result.registry,
+      featureIndex: indexFeatures(baseInput().features, createReport()),
+    },
+    report,
+  );
+  assert.match(
+    report.errors.map((error) => error.message).join("\n"),
+    /derivationType 非法/,
+  );
+});
+
+test("退役注册表 ID 不得重新激活", () => {
+  const baseline = buildNetwork(baseInput());
+  const registry = structuredClone(baseline.registry);
+  const entry = registry.entries.find((item) => item.id === "bn_000001");
+  entry.lifecycle = "retired";
+  entry.retiredAt = "2026-11-18";
+  const result = buildNetwork({
+    ...baseInput(),
+    previousNodes: baseline.nodes,
+    previousEdges: baseline.edges,
+    registry,
+  });
+  const active = result.nodes.nodes.find(
+    (node) =>
+      node.lifecycle === "active" &&
+      node.placements.some(
+        (placement) =>
+          placement.featureId === "bf_900004" && placement.vertexIndex === 2,
+      ),
+  );
+  assert.notEqual(active.nodeId, "bn_000001");
+  assert.equal(
+    result.nodes.nodes.find((node) => node.nodeId === "bn_000001").lifecycle,
+    "retired",
+  );
 });
 
 test("写入门禁能发现边长与坐标不一致", () => {
