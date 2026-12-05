@@ -160,6 +160,40 @@ export function buildNetwork(
     }
   }
 
+  // ---------- 1b) 同一要素自交审计（只报告，不建节点） ----------
+  // 同一要素内的几何相交是否允许换支属于业务裁定，生成器不自动连通。
+  const selfIntersections = [];
+  const seenSelf = new Set();
+  const atEndpointT = (t) => t <= 1e-9 || t >= 1 - 1e-9;
+  for (const bucket of buckets) {
+    for (let i = 0; i < bucket.length; i += 1) {
+      for (let j = i + 1; j < bucket.length; j += 1) {
+        const s = bucket[i];
+        const t = bucket[j];
+        if (s.roadIdx !== t.roadIdx) continue;
+        const samePart = s.part === t.part;
+        if (samePart && Math.abs(s.segIndex - t.segIndex) <= 1) continue;
+        const rel = segmentRelation(s.aXY, s.bXY, t.aXY, t.bXY);
+        if (rel?.kind !== "cross") continue;
+        const kind =
+          atEndpointT(rel.tA) && atEndpointT(rel.tB) ? "touch" : "cross";
+        if (!samePart && kind === "touch") continue;
+        const coordinate = proj.toLonLat(rel.point).map(round7);
+        // 同一要素同一点只保留一条审计，避免多个线段对重复记账
+        const key = `${s.roadIdx}|${coordinate[0]}|${coordinate[1]}|${kind}`;
+        if (seenSelf.has(key)) continue;
+        seenSelf.add(key);
+        selfIntersections.push({
+          featureId: s.roadId,
+          featureName: featureByOrigIdx.get(s.roadIdx).name,
+          samePart,
+          kind,
+          coordinate,
+        });
+      }
+    }
+  }
+
   // ---------- 2) 端点吸附（tee / end） ----------
   // 只有"某条路的端点"才可能吸附；中间顶点贴着另一条线属于平行伴随，不产生路口。
   const endpointSnaps = [];
@@ -588,6 +622,7 @@ export function buildNetwork(
     nearMiss: [...nearMiss.values()].sort((a, b) => a.gapM - b.gapM),
     isolated,
     overlaps,
+    selfIntersections,
     parallelBoundaryMerges,
   };
 

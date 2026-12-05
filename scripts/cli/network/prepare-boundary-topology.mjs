@@ -98,6 +98,18 @@ console.log(
       acceptedIntersections: report.acceptedIntersections,
       parallelBoundaryMerges:
         report.geometryReport?.parallelBoundaryMerges?.length ?? 0,
+      sourceGeometryAudits: {
+        selfIntersections:
+          report.sourceGeometryAudits?.selfIntersections?.filter(
+            (item) => item.kind === "cross",
+          ).length ?? 0,
+        selfTouches:
+          report.sourceGeometryAudits?.selfIntersections?.filter(
+            (item) => item.kind === "touch",
+          ).length ?? 0,
+        sharedPartEndpoints:
+          report.sourceGeometryAudits?.sharedPartEndpoints?.length ?? 0,
+      },
       unresolved: report.unresolved,
     },
     null,

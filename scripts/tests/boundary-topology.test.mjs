@@ -116,7 +116,85 @@ test("平行邻线互相吸附时记录边界带归一审计", () => {
   assert.ok(merges[0].maxGapM > 0 && merges[0].maxGapM <= 10);
 });
 
-test("超过吸附容差的端点缺口只报告，不计入边界带归一", () => {
+test("同一要素自交只进入审计，不自动建节点", () => {
+  const features = {
+    type: "FeatureCollection",
+    features: [
+      feature("bf_000001", "蝴蝶结", [
+        [117, 36],
+        [117.01, 36.01],
+        [117, 36.01],
+        [117.01, 36],
+      ]),
+    ],
+  };
+  const result = buildBoundaryTopologyPlan({ features, anchorRadiusMeters: 10 });
+  assert.equal(result.decisions.decisions.length, 0);
+  assert.equal(result.report.sourceGeometryAudits.selfIntersections.length, 1);
+  assert.equal(
+    result.report.sourceGeometryAudits.selfIntersections[0].featureId,
+    "bf_000001",
+  );
+});
+
+test("同要素尖刺只记一次触点审计", () => {
+  const features = {
+    type: "FeatureCollection",
+    features: [
+      feature("bf_000001", "尖刺河", [
+        [117, 36],
+        [117.001, 36],
+        [117.0012, 36.0002],
+        [117.001, 36],
+        [117.002, 36],
+      ]),
+    ],
+  };
+  const result = buildBoundaryTopologyPlan({ features, anchorRadiusMeters: 10 });
+  const audits = result.report.sourceGeometryAudits.selfIntersections;
+  assert.equal(audits.length, 1);
+  assert.equal(audits[0].kind, "touch");
+});
+
+test("MultiLineString 共享端点只进入审计", () => {
+  const features = {
+    type: "FeatureCollection",
+    features: [
+      {
+        type: "Feature",
+        properties: {
+          featureId: "bf_000001",
+          canonicalName: "分段路",
+          featureType: "road",
+          lifecycle: "active",
+          importance: "normal",
+        },
+        geometry: {
+          type: "MultiLineString",
+          coordinates: [
+            [
+              [117, 36],
+              [117.005, 36],
+            ],
+            [
+              [117.005, 36],
+              [117.005, 36.01],
+            ],
+          ],
+        },
+      },
+    ],
+  };
+  const result = buildBoundaryTopologyPlan({ features, anchorRadiusMeters: 10 });
+  assert.equal(result.decisions.decisions.length, 0);
+  assert.equal(result.report.sourceGeometryAudits.sharedPartEndpoints.length, 1);
+  assert.deepEqual(
+    result.report.sourceGeometryAudits.sharedPartEndpoints[0].parts,
+    [0, 1],
+  );
+});
+
+test("超出吸附容差的端点缺口只报告，不计入边界带归一", () => {
   const features = {
     type: "FeatureCollection",
     features: [

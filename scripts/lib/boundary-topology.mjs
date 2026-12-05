@@ -26,6 +26,37 @@ const featureMapOf = (features) =>
     (features.features ?? []).map((feature) => [feature.properties.featureId, feature]),
   );
 
+/** 审计：同一 MultiLineString 内多个 part 共享端点（是否连续由业务裁定） */
+const sharedPartEndpointsOf = (features) => {
+  const out = [];
+  (features.features ?? []).forEach((feature) => {
+    if ((feature.properties.lifecycle ?? "active") !== "active") return;
+    const parts = eachPart(feature.geometry);
+    if (parts.length < 2) return;
+    const ends = parts.map((part) =>
+      [part[0], part[part.length - 1]].map((coordinate) => ({
+        key: coordinateKey(coordinate),
+        coordinate: coordinate.map(roundCoord),
+      })),
+    );
+    for (let a = 0; a < parts.length; a += 1) {
+      for (let b = a + 1; b < parts.length; b += 1) {
+        const hit = ends[a].find((left) =>
+          ends[b].some((right) => right.key === left.key),
+        );
+        if (!hit) continue;
+        out.push({
+          featureId: feature.properties.featureId,
+          featureName: feature.properties.canonicalName,
+          parts: [a, b],
+          coordinate: hit.coordinate,
+        });
+      }
+    }
+  });
+  return out;
+};
+
 const prepareIntersections = (features, { generatedAt = null } = {}) => {
   const originalProperties = new Map(
     (features.features ?? []).map((feature) => [
@@ -368,6 +399,10 @@ export const buildBoundaryTopologyPlan = ({
         nearMiss: prepared.report.totals.nearMiss,
         collinearOverlap: prepared.report.totals.overlaps,
         segmentCrossing: after.counts.segmentCrossing,
+      },
+      sourceGeometryAudits: {
+        selfIntersections: prepared.report.selfIntersections,
+        sharedPartEndpoints: sharedPartEndpointsOf(features),
       },
       geometryReport: prepared.report,
     },
