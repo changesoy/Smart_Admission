@@ -194,6 +194,57 @@ test("nonConnecting 端点仍是本要素的切边锚点", () => {
   assert.ok(south.length >= 2, "南界应保留完整切边");
 });
 
+test("闭合 part 生成闭合拓扑且不产生自环边", () => {
+  const result = buildNetwork({
+    features: {
+      type: "FeatureCollection",
+      features: [
+        {
+          type: "Feature",
+          properties: {
+            featureId: "bf_910001",
+            canonicalName: "闭合环路",
+            featureType: "road",
+            lifecycle: "active",
+            importance: "normal",
+            verificationStatus: "reviewed",
+          },
+          geometry: {
+            type: "LineString",
+            coordinates: [
+              [117, 36],
+              [117.01, 36],
+              [117.01, 36.01],
+              [117, 36.01],
+              [117, 36],
+            ],
+          },
+        },
+      ],
+    },
+    decisions: { schemaVersion: 1, decisions: [] },
+    previousNodes: null,
+    previousEdges: null,
+    registry: {
+      schemaVersion: 1,
+      counters: { networkNode: 0, networkEdge: 0 },
+      entries: [],
+    },
+    effectiveDate: "2026-11-17",
+  });
+  assert.deepEqual(result.report.errors, []);
+  const edges = result.edges.edges;
+  assert.equal(edges.length, 2);
+  edges.forEach((edge) => assert.notEqual(edge.fromNodeId, edge.toNodeId));
+  assert.equal(
+    new Set(edges.flatMap((edge) => [edge.fromNodeId, edge.toNodeId])).size,
+    2,
+  );
+  const closure = result.nodes.nodes.find((node) => node.placements.length === 2);
+  assert.ok(closure);
+  assert.equal(closure.nodeType, "control");
+});
+
 test("写入门禁能发现边长与坐标不一致", () => {
   const result = buildNetwork(baseInput());
   const edges = structuredClone(result.edges.edges);

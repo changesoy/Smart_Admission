@@ -107,22 +107,27 @@ export const indexFeatures = (collection, report) => {
 const buildNodeCandidates = (featureIndex, decisions, report) => {
   const section = "network_nodes";
   const candidates = [];
-  const decisionPlacements = new Set();
+  const placementOwners = new Map();
+
+  const register = (candidate) => {
+    candidates.push(candidate);
+    candidate.placements.forEach((placement) =>
+      placementOwners.set(placementKey(placement), candidate),
+    );
+    return candidate;
+  };
 
   decisions.forEach((decision) => {
-    decision.placements.forEach((placement) =>
-      decisionPlacements.add(placementKey(placement)),
-    );
     const featureIds = [...new Set(decision.placements.map((item) => item.featureId))];
     const nodeType = featureIds.length >= 2 ? "intersection" : "control";
     const names = decision.placements.map(
       (placement) => featureIndex.get(placement.featureId)?.props.canonicalName ?? placement.featureId,
     );
-    candidates.push({
+    register({
       nodeType,
       connectionType: decision.connectionType,
       derivationType: "geometryIntersection",
-      placements: decision.placements,
+      placements: decision.placements.map((placement) => ({ ...placement })),
       label: names.join("×"),
       verificationStatus: lowestVerification(
         decision.placements.map(
@@ -134,26 +139,115 @@ const buildNodeCandidates = (featureIndex, decisions, report) => {
     });
   });
 
+  const controlCandidate = (feature, partIndex, placements, label) => ({
+    nodeType: "control",
+    connectionType: "connected",
+    derivationType: "closureControl",
+    placements,
+    label,
+    verificationStatus: feature.verificationStatus,
+    decisionId: null,
+  });
+
   featureIndex.forEach((feature) => {
     if (feature.lifecycle !== "active") return;
     feature.parts.forEach((part, partIndex) => {
-      [0, part.length - 1].forEach((vertexIndex) => {
-        const placement = { featureId: feature.featureId, partIndex, vertexIndex };
-        if (decisionPlacements.has(placementKey(placement))) return;
-        candidates.push({
-          nodeType: "terminal",
-          connectionType: "connected",
-          derivationType: "featureEndpoint",
-          placements: [placement],
-          label: `${feature.props.canonicalName}端点`,
-          verificationStatus: feature.verificationStatus,
-          decisionId: null,
+      const last = part.length - 1;
+      const closed = part.length > 2 && sameCoordinate(part[0], part[last]);
+      if (!closed) {
+        [0, last].forEach((vertexIndex) => {
+          const placement = { featureId: feature.featureId, partIndex, vertexIndex };
+          if (placementOwners.has(placementKey(placement))) return;
+          register({
+            nodeType: "terminal",
+            connectionType: "connected",
+            derivationType: "featureEndpoint",
+            placements: [placement],
+            label: `${feature.props.canonicalName}端点`,
+            verificationStatus: feature.verificationStatus,
+            decisionId: null,
+          });
         });
-      });
+        return;
+      }
+
+      // 闭合 part：首尾必须落在同一个节点，否则无法形成闭合拓扑
+      const firstPlacement = { featureId: feature.featureId, partIndex, vertexIndex: 0 };
+      const lastPlacement = { featureId: feature.featureId, partIndex, vertexIndex: last };
+      const firstOwner = placementOwners.get(placementKey(firstPlacement));
+      const lastOwner = placementOwners.get(placementKey(lastPlacement));
+      if (firstOwner && lastOwner && firstOwner !== lastOwner) {
+        report.error(
+          section,
+          `${feature.featureId} part ${partIndex} 为闭合 part，但首尾分属不同节点，无法闭合`,
+        );
+        return;
+      }
+      let closure = firstOwner ?? lastOwner ?? null;
+      if (!closure) {
+        closure = register(
+          controlCandidate(
+            feature,
+            partIndex,
+            [firstPlacement, lastPlacement],
+            `${feature.props.canonicalName}闭合点`,
+          ),
+        );
+      } else {
+        const missing = firstOwner ? lastPlacement : firstPlacement;
+        if (!placementOwners.has(placementKey(missing))) {
+          closure.placements.push(missing);
+          placementOwners.set(placementKey(missing), closure);
+        }
+      }
+
+      // 闭合 part 需要至少一个内部切点，避免生成首尾同节点的自环边
+      const hasInteriorCut = candidates.some(
+        (candidate) =>
+          candidate.connectionType === "connected" &&
+          candidate.placements.some(
+            (placement) =>
+              placement.featureId === feature.featureId &&
+              placement.partIndex === partIndex &&
+              placement.vertexIndex > 0 &&
+              placement.vertexIndex < last,
+          ),
+      );
+      if (hasInteriorCut) return;
+      const middle = Math.floor(last / 2);
+      const interior = [];
+      for (let vertexIndex = 1; vertexIndex < last; vertexIndex += 1) {
+        interior.push(vertexIndex);
+      }
+      interior.sort(
+        (left, right) =>
+          Math.abs(left - middle) - Math.abs(right - middle) || left - right,
+      );
+      const free = interior.find(
+        (vertexIndex) =>
+          !placementOwners.has(
+            placementKey({ featureId: feature.featureId, partIndex, vertexIndex }),
+          ),
+      );
+      if (free === undefined) {
+        report.error(
+          section,
+          `${feature.featureId} part ${partIndex} 为闭合 part，但没有可用内部顶点切分`,
+        );
+        return;
+      }
+      register(
+        controlCandidate(
+          feature,
+          partIndex,
+          [{ featureId: feature.featureId, partIndex, vertexIndex: free }],
+          `${feature.props.canonicalName}闭合切分点`,
+        ),
+      );
     });
   });
 
-  // 同一 placement 不应产生两个 terminal 候选（闭合 part 首尾同一点的情况另行报错）
+  // 同一 placement 集不应产生两个节点候选
   const seen = new Map();
   const unique = [];
   candidates.forEach((candidate) => {
