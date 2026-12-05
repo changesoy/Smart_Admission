@@ -6,10 +6,11 @@
  *       均为 WGS84。直接叠加会整体东偏约 545 m，必须先做 GCJ-02 → WGS84 反算。
  *
  * 用法：
- *   node scripts/cli/data/district-from-datav.mjs           # dry-run：只打印统计与偏差
- *   node scripts/cli/data/district-from-datav.mjs --write   # 写 data/district.geojson
+ *   node scripts/cli/data/district-from-datav.mjs [--input <datav.json>] [--out <file>] [--write]
+ *   node scripts/cli/data/district-from-datav.mjs --help
  *
- * 网络不通时回退读取 reports/datav-370902.json（本地缓存，reports/ 已被 gitignore）。
+ * 默认从 DataV 在线获取，失败时回退 reports/datav-370902.json（本地缓存，reports/ 已被 gitignore）；
+ * --input 可指定本地 DataV JSON，--out 可指定输出文件（默认 data/district.geojson）。
  */
 
 import fs from "node:fs";
@@ -17,10 +18,22 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-const OUT = path.join(ROOT, "data/district.geojson");
+const CURRENT = path.join(ROOT, "data/district.geojson");
 const CACHE = path.join(ROOT, "reports/datav-370902.json");
 const URL_DATA = "https://geo.datav.aliyun.com/areas_v3/bound/370902.json";
 const WRITE = process.argv.includes("--write");
+const HELP = process.argv.includes("--help") || process.argv.includes("-h");
+
+const argOf = (name) => {
+  const i = process.argv.indexOf(`--${name}`);
+  if (i === -1) return null;
+  const value = process.argv[i + 1];
+  return value && !value.startsWith("--") ? value : null;
+};
+
+const INPUT = argOf("input");
+const OUT_ARG = argOf("out");
+const OUT = OUT_ARG ? path.resolve(process.cwd(), OUT_ARG) : CURRENT;
 
 const GCJ_A = 6378245.0;
 const EE = 0.006693421622965943;
@@ -151,10 +164,16 @@ const crlf = (obj) =>
   `${JSON.stringify(obj, null, 2)}\n`.replace(/\n/g, "\r\n");
 
 const loadDataV = async () => {
+  if (INPUT) {
+    const inputPath = path.resolve(process.cwd(), INPUT);
+    console.log(`数据源 : 本地输入 ${inputPath}`);
+    return readJson(inputPath);
+  }
   try {
     const res = await fetch(URL_DATA);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
+    fs.mkdirSync(path.dirname(CACHE), { recursive: true });
     fs.writeFileSync(CACHE, JSON.stringify(json), "utf8");
     console.log("数据源 : DataV 在线获取");
     return json;
@@ -164,7 +183,24 @@ const loadDataV = async () => {
   }
 };
 
+const usage = () => `用法：
+  node scripts/cli/data/district-from-datav.mjs [--input <datav.json>] [--out <file>] [--write]
+
+默认 dry-run，只打印统计与偏差；--write 才写工作副本。
+`;
+
 const main = async () => {
+  if (HELP) {
+    console.log(usage());
+    return;
+  }
+  if (process.argv.includes("--input") && !INPUT) {
+    throw new Error("--input 缺少路径");
+  }
+  if (process.argv.includes("--out") && !OUT_ARG) {
+    throw new Error("--out 缺少路径");
+  }
+
   const dv = await loadDataV();
   const feature = dv.features.find(
     (f) => f.properties && Number(f.properties.adcode) === 370902,
@@ -212,20 +248,25 @@ const main = async () => {
     ],
   };
 
-  // ---------- 与现行 district.geojson 比对 ----------
-  const cur = readJson(OUT);
-  const [curRing] = cur.features[0].geometry.coordinates;
-  const devs = curRing.map((p) => distToRing(p, outer)).sort((a, b) => a - b);
-
   console.log(
     `顶点   : ${outer.length}（闭合环），面积 ${(totalArea / 1e6).toFixed(2)} km²，周长 ${(ringLength(outer) / 1000).toFixed(2)} km`,
   );
-  console.log(
-    `现行环 : ${curRing.length} 顶点，面积 ${(ringArea(curRing) / 1e6).toFixed(2)} km²`,
-  );
-  console.log(
-    `现行顶点到新环：p50 ${quantile(devs, 0.5).toFixed(0)}m / p90 ${quantile(devs, 0.9).toFixed(0)}m / max ${devs[devs.length - 1].toFixed(0)}m`,
-  );
+
+  // ---------- 与现行 district.geojson 比对 ----------
+  if (fs.existsSync(CURRENT)) {
+    const cur = readJson(CURRENT);
+    const [curRing] = cur.features[0].geometry.coordinates;
+    const devs = curRing.map((p) => distToRing(p, outer)).sort((a, b) => a - b);
+    console.log(
+      `现行环 : ${curRing.length} 顶点，面积 ${(ringArea(curRing) / 1e6).toFixed(2)} km²`,
+    );
+    console.log(
+      `现行顶点到新环：p50 ${quantile(devs, 0.5).toFixed(0)}m / p90 ${quantile(devs, 0.9).toFixed(0)}m / max ${devs[devs.length - 1].toFixed(0)}m`,
+    );
+  } else {
+    console.log("比对   : 现行 district.geojson 不存在，跳过偏差统计");
+  }
+
   const lngs = outer.map((p) => p[0]);
   const lats = outer.map((p) => p[1]);
   console.log(
@@ -233,9 +274,10 @@ const main = async () => {
   );
 
   if (!WRITE) {
-    console.log("dry-run：未写入。加 --write 落盘到 data/district.geojson");
+    console.log(`dry-run：未写入。加 --write 落盘到 ${path.relative(ROOT, OUT)}`);
     return;
   }
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, crlf(out), "utf8");
   console.log(`✅ 已写入 ${path.relative(ROOT, OUT)}（CRLF）`);
 };

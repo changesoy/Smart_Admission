@@ -15,6 +15,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "validate:data": "node scripts/cli/data/validate-data.mjs",
+    "data:district": "node scripts/cli/data/district-from-datav.mjs",
     "check:zones": "node scripts/cli/zone/check-zones.mjs",
     "repair:zones": "node scripts/cli/zone/repair-zones.mjs",
     "test:zones": "node --test \"scripts/tests/*.test.mjs\"",

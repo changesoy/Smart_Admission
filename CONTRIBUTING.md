@@ -431,6 +431,18 @@ node scripts/cli/data/new-data-release.mjs 2026.10.1
 （数据版本与应用版本相互独立）。若指针指向不存在的版本，页面会显示带失败文件路径的
 错误提示，不会白屏。
 
+**行政区界刷新（仅按需）：**
+
+```bash
+# 默认 dry-run：比较 DataV 新环与现行环节点的偏移
+npm run data:district -- --input reports/datav-370902.json
+# 确认后写回 data/district.geojson 工作副本
+npm run data:district -- --input reports/datav-370902.json --write
+```
+
+不加 `--input` 时优先在线获取 DataV，失败后回退 `reports/datav-370902.json`。
+刷新区界后仍需按本节流程生成发布包并切换 `data/current.json`。
+
 ### 4.6 发布门禁 `npm run check:release`
 
 开发期校验与发布期门禁是**两条**命令，不要合并：

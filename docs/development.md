@@ -110,6 +110,7 @@ npm run preview    # 本地预览 dist/ 产物（同样把 /api 代理到 8010�
 | `npm run check`                                                      | `lint` + `validate:data`，**提交前必跑**                    |
 | `npm run check:release`                                              | 发布门禁（严格模式：清单/字节/哈希/占位/结构）              |
 | `npm run audit:roads`                                                | 路网体检报告（断口、双线、示意线、悬空端点）                |
+| `npm run data:district -- [--input <datav.json>] [--out <file>] [--write]` | 从 DataV 刷新泰山区行政区界（默认 dry-run）                 |
 | `npm run build:intersections`                                        | 重算交点图（默认 dry-run，加 `--write` 才落盘）             |
 | `npm run diagnose:junctions`                                         | 诊断 A 接近交点 / B 欠伸 / C 过冲（`--fix --write` 可修复） |
 | `npm run validate:network`                                           | 校验网络节点、边与 zone 绑定                                |

@@ -1,0 +1,24 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "adcode": 370902,
+        "name": "泰山区"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [117.0, 36.15],
+            [117.02, 36.15],
+            [117.02, 36.17],
+            [117.0, 36.17],
+            [117.0, 36.15]
+          ]
+        ]
+      }
+    }
+  ]
+}

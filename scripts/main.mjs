@@ -50,6 +50,10 @@ const COMMANDS = {
     script: "scripts/cli/zone/create-zone.mjs",
     desc: "从四至原文创建学区骨架（默认 dry-run）",
   },
+  "data:district": {
+    script: "scripts/cli/data/district-from-datav.mjs",
+    desc: "从 DataV 刷新泰山区行政区界（默认 dry-run，--input 可离线）",
+  },
   "ui": {
     script: "node_modules/vite/bin/vite.js",
     args: ["--open", "/tools/index.html"],
