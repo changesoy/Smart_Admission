@@ -1,6 +1,6 @@
 import { approxMeters, eachPart, roundCoord } from "./network-schema.mjs";
 import { discoverConnectionCandidates } from "./connection-candidates.mjs";
-import { buildNetwork as buildIntersections } from "../legacy/build-intersections.mjs";
+import { buildNetwork as buildIntersections } from "./intersection-build.mjs";
 
 export const DEFAULT_ANCHOR_RADIUS_METERS = 30;
 export const BOUNDARY_TOPOLOGY_RULE_VERSION = 1;
