@@ -41,7 +41,14 @@ const prepareIntersections = (features) => {
     props.dataStatus =
       props.verificationStatus === "verified" ? "verified" : "reviewed";
   });
-  const built = buildIntersections(input, { tol: 3, candidate: 10, clusterM: 1 });
+  // 退役要素不参与插点、吸附与几何改写；原样透传，避免静默修改正式坐标源
+  const activeInput = {
+    ...input,
+    features: input.features.filter(
+      (feature) => (feature.properties.lifecycle ?? "active") === "active",
+    ),
+  };
+  const built = buildIntersections(activeInput, { tol: 3, candidate: 10, clusterM: 1 });
   built.roads.features.forEach((feature) => {
     feature.properties = originalProperties.get(feature.properties.featureId);
   });
@@ -56,6 +63,16 @@ const prepareIntersections = (features) => {
       parts[placement.part][placement.vertex] = coordinate;
     });
   });
+  const preparedById = new Map(
+    built.roads.features.map((feature) => [feature.properties.featureId, feature]),
+  );
+  built.roads = {
+    ...built.roads,
+    features: (features.features ?? []).map(
+      (feature) =>
+        preparedById.get(feature.properties.featureId) ?? structuredClone(feature),
+    ),
+  };
   return built;
 };
 

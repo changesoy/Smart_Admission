@@ -98,6 +98,33 @@ test("MultiLineString 的多个 part 在同一交点都被保留", () => {
   );
 });
 
+test("退役要素不参与几何计算，也不改写 active 坐标", () => {
+  const encoded = feature("bf_000002", "退役竖路", [
+    [117.001, 35.999],
+    [117.001, 36],
+    [117.001, 36.001],
+  ]);
+  encoded.properties.lifecycle = "retired";
+  const features = {
+    type: "FeatureCollection",
+    features: [
+      feature("bf_000001", "横路", [[117, 36], [117.002, 36]]),
+      encoded,
+    ],
+  };
+  const result = buildBoundaryTopologyPlan({ features, anchorRadiusMeters: 10 });
+  assert.deepEqual(result.features.features[0].geometry.coordinates, [
+    [117, 36],
+    [117.002, 36],
+  ]);
+  assert.deepEqual(result.features.features[1].geometry.coordinates, [
+    [117.001, 35.999],
+    [117.001, 36],
+    [117.001, 36.001],
+  ]);
+  assert.equal(result.decisions.decisions.length, 0);
+});
+
 test("相同输入重复执行保持结果深相等", () => {
   const features = {
     type: "FeatureCollection",
