@@ -94,14 +94,14 @@
       <h2>路网处理</h2>
       <div class="grid">
         <a class="card" href="/reports/junction-cases.html">
-          <div class="name">路口诊断与裁定</div>
+          <div class="name">路口诊断与裁定（历史查看器）</div>
           <div class="desc">
             A 接近交点 / B 欠伸 / C 过冲 / D 共线重叠 / E 无交点，可点选定位。
             由 junction-diagnose 与 build-intersections 生成。
           </div>
         </a>
         <a class="card" href="/reports/roads-compare.html">
-          <div class="name">路网改动比对</div>
+          <div class="name">路网改动比对（历史查看器）</div>
           <div class="desc">两版 roads.geojson 叠加，查看新增、删除与位移。由路网处理脚本生成。</div>
         </a>
       </div>
@@ -109,23 +109,24 @@
       <h2>区界比对</h2>
       <div class="grid">
         <a class="card" href="/reports/boundary-compare.html">
-          <div class="name">两套区界叠加比对</div>
+          <div class="name">两套区界叠加比对（历史查看器）</div>
           <div class="desc">旧 zones.geojson 与新边界的形状与面积差异。</div>
         </a>
         <a class="card" href="/reports/boundary-probe.html">
-          <div class="name">边界探针</div>
+          <div class="name">边界探针（历史查看器）</div>
           <div class="desc">按四至文本逐段核对边界要素，用于 B 侧裁定复核。</div>
         </a>
       </div>
 
       <div class="note">
-        <strong>reports/ 下的页面是查看器</strong>，报告数据由脚本生成：
+        <strong>reports/ 下的页面是历史查看器</strong>，报告数据由旧脚本生成：
         <code>npm run diagnose:junctions</code> 与 <code>npm run build:intersections</code>
         会写入 <code>reports/junctions/latest.json</code> 与
         <code>reports/intersections/latest.json</code>，未生成时页面会提示数据缺失。
         路网全流程用 <code>npm run import:network</code>；
         生成学区网络用
         <code>npm run cli -- network:generate --effective-date &lt;日期&gt; --write</code>。
+        这些页面不随 v2 网络自动更新，计划于 B14 后移除。
       </div>
     </main>
   </body>
