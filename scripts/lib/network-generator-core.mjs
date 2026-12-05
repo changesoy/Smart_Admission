@@ -412,12 +412,21 @@ export const buildNetwork = (input) => {
     if (feature.lifecycle !== "active") return;
     feature.parts.forEach((part, partIndex) => {
       const cutNodes = [];
+      // 非 connected 节点不切分内部几何；但如果它落在 part 端点，
+      // 仍需作为切边锚点，否则该要素会因为没有端点而整条丢边
       activeNodes.forEach((node) => {
-        if (node.connectionType !== "connected") return;
         if (node.lifecycle !== "active") return;
+        const nodeAtEnd = (vertexIndex) =>
+          vertexIndex === 0 || vertexIndex === part.length - 1;
         node.placements.forEach((placement) => {
           if (placement.featureId !== feature.featureId) return;
           if (placement.partIndex !== partIndex) return;
+          if (
+            node.connectionType !== "connected" &&
+            !nodeAtEnd(placement.vertexIndex)
+          ) {
+            return;
+          }
           cutNodes.push({ node, vertexIndex: placement.vertexIndex });
         });
       });
@@ -429,7 +438,7 @@ export const buildNetwork = (input) => {
         } else if (deduped[deduped.length - 1].node.nodeId !== item.node.nodeId) {
           report.error(
             section,
-            `${feature.featureId} part ${partIndex} 顶点 ${item.vertexIndex} 上有两个 connected 节点`,
+            `${feature.featureId} part ${partIndex} 顶点 ${item.vertexIndex} 上有两个节点`,
           );
         }
       });
@@ -437,7 +446,7 @@ export const buildNetwork = (input) => {
       if (deduped.length < 2) {
         report.warn(
           section,
-          `${feature.featureId} part ${partIndex} 只有 ${deduped.length} 个 connected 节点，未生成边`,
+          `${feature.featureId} part ${partIndex} 只有 ${deduped.length} 个切边节点，未生成边`,
         );
         return;
       }

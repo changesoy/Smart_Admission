@@ -172,6 +172,25 @@ test("nonConnectingCrossing 不切分相关要素", () => {
   );
 });
 
+test("nonConnecting 端点仍是本要素的切边锚点", () => {
+  const input = baseInput();
+  const decisions = input.decisions.decisions.map((decision) =>
+    decision.decisionId === "ncd_000001"
+      ? { ...decision, connectionType: "nonConnectingCrossing" }
+      : decision,
+  );
+  const result = buildWithDecisions(decisions);
+  assert.deepEqual(result.report.errors, []);
+  const west = result.edges.edges.filter((edge) => edge.featureId === "bf_900004");
+  const south = result.edges.edges.filter((edge) => edge.featureId === "bf_900001");
+  assert.equal(west.length, 1, "西界不应因端点 nonConnecting 而丢边");
+  assert.deepEqual(
+    { from: west[0].fromVertexIndex, to: west[0].toVertexIndex },
+    { from: 0, to: 2 },
+  );
+  assert.ok(south.length >= 2, "南界应保留完整切边");
+});
+
 test("boundaryEligible=false 的要素生成边继承 false", () => {
   const result = buildNetwork(baseInput());
   const auditEdges = result.edges.edges.filter(
