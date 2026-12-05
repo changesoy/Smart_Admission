@@ -26,6 +26,7 @@
 | [docs/archive/planning/111.md](docs/archive/planning/111.md)                           | 部署前置改造规划（Backend Lite / 数据版本 / 发布门禁）        |
 | [docs/archive/planning/学区新增范围重叠处理规划.md](docs/archive/planning/学区新增范围重叠处理规划.md) | 新增学区与既有学区重叠的处理方案（已完成）          |
 | [docs/audits/项目定位审核-2026-12-05.md](docs/audits/项目定位审核-2026-12-05.md)       | 项目定位审核与后续审核基线                                    |
+| [docs/audits/死代码清理证据清单-2026-12-05.md](docs/audits/死代码清理证据清单-2026-12-05.md) | `scripts/`、`tools/` 入口、依赖、保留与退役证据清单 |
 
 > 规范类内容只在 CONTRIBUTING.md 维护一份，其余文档一律链接引用，不复制。
 
