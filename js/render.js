@@ -193,10 +193,27 @@ const RenderService = (() => {
     html += `<div class="result-section-title">招生范围说明</div>`;
     html += `<div class="small">${safeText(props.description)}</div>`;
 
-    // 逐边来源表只覆盖已抽取的试点学区,没有就整块不渲染
+    // 逐边来源与裁定只覆盖已抽取的试点学区,没有就整块不渲染
     const specZones = (ctx.zoneSpecs && ctx.zoneSpecs.zones) || [];
     const spec = specZones.find((z) => z.zoneId === props.zoneId);
     const specRing = spec && spec.rings ? spec.rings[0] : null;
+
+    if (spec && (spec.rulings || []).length > 0) {
+      html += `<div class="result-section-title">边界裁定说明</div>`;
+      html += `<ul class="small mb-1 ps-3">`;
+      spec.rulings.forEach((ruling) => {
+        html += `<li>${safeText(ruling.edge)}界原文“${safeText(ruling.original)}”，当前按“${safeText(ruling.adopted)}”绘制`;
+        if (ruling.decidedAt) {
+          html += `（${safeText(ruling.decidedAt)} 裁定）`;
+        }
+        if (ruling.reason) {
+          html += `<div class="text-muted">依据：${safeText(ruling.reason)}</div>`;
+        }
+        html += `</li>`;
+      });
+      html += `</ul>`;
+    }
+
     if (specRing) {
       html += `<div class="result-section-title">边界逐段来源</div>`;
       html += `<div class="small text-muted mb-1">逐段反查最贴近的道路/河流,从某个路口出发沿该要素走到下一个路口。</div>`;
@@ -336,6 +353,7 @@ const RenderService = (() => {
       `<li>本站由智慧入学·学区治理课题组维护，汇总泰山区义务教育入学相关的公开政策、学校信息和学区资料。</li>` +
       `<li>政策卡片标注发布机构、发布日期与原文链接；学区与学校结果标注资料来源、适用年份和核验状态。</li>` +
       `<li><span class="badge text-bg-success">官方来源</span> / <span class="badge text-bg-success">已核验</span> 表示资料有公开文件或政策依据；<span class="badge text-bg-warning">待核验</span> 表示仍为人工整理或近似内容。</li>` +
+      `<li>“边界裁定说明”列出官方原文与当前绘制不一致的边界、采信结果和裁定日期。</li>` +
       `<li>入学条件自查依据当年招生工作方案提示需核验的条件和建议材料，不预测录取结果。</li>` +
       `<li>联系方式来自公开资料；本机记录只保存在当前浏览器，不会发送到任何单位。</li>` +
       `<li>地址或情形无法判定时，请通过下方联系方式或教育主管部门确认。</li>` +
