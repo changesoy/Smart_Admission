@@ -416,6 +416,14 @@ zones.geojson
 - `nonConnectingCrossing`
 - `conditional`
 
+`derivationType` 取值：
+
+- `geometryIntersection`
+- `featureEndpoint`
+- `closureControl`
+- `manualControl`
+- `rulingControl`
+
 规则：
 
 - `nonConnectingCrossing` 只用于审计交叉关系，不参与同节点换边；
