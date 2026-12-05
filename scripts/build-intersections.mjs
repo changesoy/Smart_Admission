@@ -2,7 +2,7 @@
 /**
  * build-intersections.mjs - L0 交点图谱：道路两两求交 → 交点入库 → 路口顶点写进 roads.geojson
  *
- * 三类路口（口径见 docs/planning/交点图谱构建脚本规划.md）：
+ * 三类路口（口径见 docs/archive/planning/交点图谱构建脚本规划.md）：
  *   cross    两条线严格相交 → 交点插进两条线，成为共用顶点
  *   tee/end  一条（或两条）道路的端点落在另一条线 tol 之内 → 只在被贴合的那条线上插垂足，
  *            端点本身不动，节点坐标取两者中点（两侧顶点可能相差 ≤ tol）

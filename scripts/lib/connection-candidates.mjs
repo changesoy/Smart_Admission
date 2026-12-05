@@ -1,7 +1,7 @@
 /**
  * connection-candidates.mjs - 只读连接候选发现
  *
- * 契约：docs/planning/节点边生成器规格与样例交接.md（第三章）
+ * 契约：docs/archive/planning/节点边生成器规格与样例交接.md（第三章）
  *       docs/planning/统一边界网络数据契约与ID规则.md（第八章）
  *
  * 候选用于几何质量审核，不直接作为正式裁定：

@@ -80,7 +80,7 @@ npm run cli -- ui:editor                     # 直接打开点选编辑器
 npm run cli -- legacy:roads:audit            # 旧脚本，B14 前逐步退役
 ```
 
-工具台页面 `tools/index.html` 同时收录 [boundary-editor](boundary-editor)、`reports/junction-cases.html`（路口诊断）、`reports/roads-compare.html`、`reports/boundary-compare.html`、`reports/boundary-probe.html`。`reports/` 下的页面由脚本生成，不是源码，未生成时打开会 404。
+工具台页面 `tools/index.html` 同时收录 [boundary-editor](../../../tools/boundary-editor/)、`reports/junction-cases.html`（路口诊断）、`reports/roads-compare.html`、`reports/boundary-compare.html`、`reports/boundary-probe.html`。`reports/` 下的页面由脚本生成，不是源码，未生成时打开会 404。
 
 ### 3.2 直接写入正式学区
 

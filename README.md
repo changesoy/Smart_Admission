@@ -16,15 +16,15 @@
 | [CONTRIBUTING.md](CONTRIBUTING.md)                                                     | **改任何源文件前必读**：模块/数据/样式/Git 规范、密钥边界     |
 | [docs/architecture.md](docs/architecture.md)                                           | 模块架构、初始化顺序、数据文件与数据流、坐标约定              |
 | [docs/development.md](docs/development.md)                                             | 本地运行、构建部署、命令速查、排错 FAQ                        |
-| [docs/使用说明-路网交点脚本.md](docs/使用说明-路网交点脚本.md)                         | 一条命令导入路网 → 交点构建 → B/C 缺陷诊断与修复 → 发布全流程 |
+| [docs/reference/使用说明-路网交点脚本.md](docs/reference/使用说明-路网交点脚本.md)     | 一条命令导入路网 → 交点构建 → B/C 缺陷诊断与修复 → 发布全流程 |
 | [docs/roadmap.md](docs/roadmap.md)                                                     | 后续扩展方向                                                  |
-| [docs/zone-school-list.md](docs/zone-school-list.md)                                   | 学区-学校清单（v1.0 草案，映射以 `data/zones.geojson` 为准）  |
+| [docs/reference/zone-school-list.md](docs/reference/zone-school-list.md)               | 学区-学校清单（v1.0 草案，映射以 `data/zones.geojson` 为准）  |
 | [docs/planning/完善规划.md](docs/planning/完善规划.md)                                 | 项目完善规划（Public Beta 阶段目标与 P0-P2 任务）             |
-| [docs/planning/项目情况总结.md](docs/planning/项目情况总结.md)                         | 项目交接文档（背景、技术决策与历史状态）                      |
-| [docs/planning/学区边界临时规划.md](docs/planning/学区边界临时规划.md)                 | 学区边界修复的阶段性方案                                      |
-| [docs/planning/学区边界修复脚本规划.md](docs/planning/学区边界修复脚本规划.md)         | 学区边界修复脚本的详细设计与实施记录                          |
-| [docs/planning/111.md](docs/planning/111.md)                                           | 部署前置改造规划（Backend Lite / 数据版本 / 发布门禁）        |
-| [docs/planning/学区新增范围重叠处理规划.md](docs/planning/学区新增范围重叠处理规划.md) | 新增学区与既有学区重叠的处理方案                              |
+| [docs/archive/planning/项目情况总结.md](docs/archive/planning/项目情况总结.md)         | 项目交接文档（背景、技术决策与历史状态）                      |
+| [docs/archive/planning/学区边界临时规划.md](docs/archive/planning/学区边界临时规划.md) | 学区边界修复的阶段性方案（已替代）                            |
+| [docs/archive/planning/学区边界修复脚本规划.md](docs/archive/planning/学区边界修复脚本规划.md) | 学区边界修复脚本的详细设计与实施记录（已替代）        |
+| [docs/archive/planning/111.md](docs/archive/planning/111.md)                           | 部署前置改造规划（Backend Lite / 数据版本 / 发布门禁）        |
+| [docs/archive/planning/学区新增范围重叠处理规划.md](docs/archive/planning/学区新增范围重叠处理规划.md) | 新增学区与既有学区重叠的处理方案（已完成）          |
 | [docs/audits/项目定位审核-2026-12-05.md](docs/audits/项目定位审核-2026-12-05.md)       | 项目定位审核与后续审核基线                                    |
 
 > 规范类内容只在 CONTRIBUTING.md 维护一份，其余文档一律链接引用，不复制。
@@ -99,8 +99,9 @@ smart-admission/
 ├── server/        # Backend Lite（FastAPI：health / version / search 三组路由）
 ├── tools/         # 内部数据治理工具台（边界编辑器、路网与区界报告查看器）
 ├── scripts/       # 数据校验、发布脚本、边界治理 CLI 与 dev.ps1 一键启动
-└── docs/          # architecture / development / roadmap 等文档
-                   #   planning/ 阶段性规划，audits/ 审核记录
+└── docs/          # architecture / development / roadmap 等现行文档
+                   #   reference/ 官方来源与操作手册，planning/ 有效规划，
+                   #   audits/ 审核记录，archive/ 已完成或已替代的历史文档
 ```
 
 各模块职责见 [docs/architecture.md](docs/architecture.md)，文件级说明见 [CONTRIBUTING.md](CONTRIBUTING.md)。

@@ -1,7 +1,7 @@
 /**
  * connection-decisions.mjs - 连接裁定的共享严格校验
  *
- * 契约：docs/planning/节点边生成器规格与样例交接.md（第三、五章）
+ * 契约：docs/archive/planning/节点边生成器规格与样例交接.md（第三、五章）
  *       docs/planning/统一边界网络数据契约与ID规则.md（第八、十一章）
  *
  * 纯计算：不读文件、不打印、不退出。

@@ -2,7 +2,7 @@
  * draft-core.mjs - 学区草稿的纯逻辑：边可用性、图搜索、共边复用、编辑与确定性序列化
  *
  * 契约：docs/planning/草稿字段冻结清单.md
- *       docs/planning/地图点选式学区边界工具实施方案.md 2.2–3.5
+ *       docs/archive/planning/地图点选式学区边界工具实施方案.md 2.2–3.5
  *
  * 本模块不读文件、不访问 DOM、不使用 Node API，浏览器与 Node 测试共用。
  * 所有选择只产生 edgeRefs，任何函数都不产生经纬度字段。

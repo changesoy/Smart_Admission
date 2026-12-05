@@ -3,7 +3,7 @@
  *
  * 契约：
  *   docs/planning/统一边界网络数据契约与ID规则.md（第七、八、十一章）
- *   docs/planning/节点边生成器规格与样例交接.md（第三至七章）
+ *   docs/archive/planning/节点边生成器规格与样例交接.md（第三至七章）
  *
  * 本模块不读文件、不打印、不退出。输入已是解析后的对象，
  * 输出节点、边、注册表副本与问题报告，由 generate-network.mjs 决定是否落盘。

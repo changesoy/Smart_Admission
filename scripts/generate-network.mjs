@@ -2,7 +2,7 @@
 /**
  * generate-network.mjs - 节点/边生成器入口
  *
- * 契约：docs/planning/节点边生成器规格与样例交接.md
+ * 契约：docs/archive/planning/节点边生成器规格与样例交接.md
  *
  * 默认严格 dry-run：不写任何文件；带 --write 时以单个事务提交
  * network_nodes.json、network_edges.json 与 id_registry.json。
