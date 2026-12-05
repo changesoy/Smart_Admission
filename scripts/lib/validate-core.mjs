@@ -4,8 +4,8 @@
  * ⚠️ 修改前必读: CONTRIBUTING.md
  *
  * 目的: 同一套「结构 / 引用 / 几何」校验被开发期与发布期两个入口共用,避免抄两份后互相漂移。
- *   - scripts/validate-data.mjs   开发期: 只查结构合法,允许 estimated 与占位数据
- *   - scripts/check-release.mjs   发布期: 在其上启用 strict 规则,再追加发布专属检查
+ *   - scripts/cli/data/validate-data.mjs   开发期: 只查结构合法,允许 estimated 与占位数据
+ *   - scripts/cli/data/check-release.mjs   发布期: 在其上启用 strict 规则,再追加发布专属检查
  *
  * 纳入校验的数据文件取自 js/config.js 的 dataPaths(与前端加载、与发布脚本同一来源)。
  * 本模块只做纯计算: 收集问题并返回,不打印、不退出、不读环境变量。

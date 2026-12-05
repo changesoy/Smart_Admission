@@ -417,7 +417,7 @@ export default XxxService;
 ```bash
 # 1. 修改 data/ 下的工作副本
 # 2. 生成不可变快照（纳入的文件清单取自 js/config.js 的 dataPaths，不另维护一份）
-node scripts/new-data-release.mjs 2026.10.1
+node scripts/cli/data/new-data-release.mjs 2026.10.1
 # 3. 切换指针：把 data/current.json 的 version 改成新版本号
 ```
 
@@ -650,7 +650,7 @@ npm run test:zones                           # 学区拆分/新建/草稿等 Nod
 npm run validate:network                     # 校验网络节点、边与 zone 绑定
 npm run create:zone -- <payload.json>        # 新建学区骨架，默认 dry-run；加 --write 写盘
 npm run check:release                        # 发布门禁（当前通过，见 4.6）
-node scripts/new-data-release.mjs <版本号>   # 生成不可变数据发布包，见 4.5
+node scripts/cli/data/new-data-release.mjs <版本号>   # 生成不可变数据发布包，见 4.5
 node scripts/extract-zone-specs.mjs          # 逐边来源表 dry-run（默认 4 所试点）；加 --write 写 data/zone_specs.json
 ```
 

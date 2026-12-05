@@ -3,7 +3,7 @@
  *
  * 只负责校验输入、分配 zoneRing / zoneStep 稳定 ID、拼装 zone 对象，
  * 以及在 zone_specs.v2.json 文本末尾追加新学区。文件读写与事务由
- * scripts/create-zone.mjs 负责。
+ * scripts/cli/zone/create-zone.mjs 负责。
  */
 import { allocateIds, addEntry } from "./id-registry.mjs";
 import { isZoneId } from "./network-schema.mjs";

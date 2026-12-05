@@ -99,7 +99,7 @@ smart-admission/
 ├── data/          # current.json 版本指针 + releases/<版本>/ 不可变快照 + 工作副本
 ├── server/        # Backend Lite（FastAPI：health / version / search 三组路由）
 ├── tools/         # 内部数据治理工具台（边界编辑器、路网与区界报告查看器）
-├── scripts/       # 数据校验、发布脚本、边界治理 CLI 与 dev.ps1 一键启动
+├── scripts/       # cli/ 正式入口、migrations/ 迁移、legacy/ 历史流程、lib/ 共享核心与 dev.ps1
 └── docs/          # architecture / development / roadmap 等现行文档
                    #   reference/ 官方来源与操作手册，planning/ 有效规划，
                    #   audits/ 审核记录，archive/ 已完成或已替代的历史文档

@@ -134,7 +134,7 @@ data/current.json ──► version ──► data/releases/<version>/ ──►
 | `zones.geojson`         | 学区边界 Polygon (FeatureCollection)                                                                         | MapService, RenderService    |
 | `district.geojson`      | 泰山区行政边界 Polygon（单要素，虚线常显）                                                                   | MapService                   |
 | `roads.geojson`         | 四至范围涉及的道路/河流/铁路线（LineString / MultiLineString，双线并中心线、剔除立交匝道与环岛、裁剪到区界） | MapService                   |
-| `intersections.geojson` | 路-路交点节点（Point，`kind` 为 cross/tee/multi/end，由 `scripts/build-intersections.mjs` 生成）             | MapService                   |
+| `intersections.geojson` | 路-路交点节点（Point，`kind` 为 cross/tee/multi/end，由 `scripts/legacy/build-intersections.mjs` 生成）             | MapService                   |
 | `schools.json`          | 学校信息（名称/地址/电话/区县/类型）                                                                         | RenderService                |
 | `policies.json`         | 招生政策列表                                                                                                 | PolicyService, RenderService |
 | `policy_diff.json`      | 政策年度对比数据                                                                                             | PolicyService                |

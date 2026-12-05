@@ -16,8 +16,8 @@ const FIXTURE = path.join(
   ROOT,
   "scripts/fixtures/network-generator/minimal",
 );
-const SCRIPT = path.join(ROOT, "scripts/generate-network.mjs");
-const VALIDATE_SCRIPT = path.join(ROOT, "scripts/validate-network.mjs");
+const SCRIPT = path.join(ROOT, "scripts/cli/network/generate-network.mjs");
+const VALIDATE_SCRIPT = path.join(ROOT, "scripts/cli/network/validate-network.mjs");
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf-8"));
 const fixture = (name) => readJson(path.join(FIXTURE, name));

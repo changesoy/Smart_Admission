@@ -7,47 +7,47 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const COMMANDS = {
   "network:generate": {
-    script: "scripts/generate-network.mjs",
+    script: "scripts/cli/network/generate-network.mjs",
     desc: "节点/边生成（默认 dry-run，--write 单事务落盘）",
   },
   "network:validate": {
-    script: "scripts/validate-network.mjs",
+    script: "scripts/cli/network/validate-network.mjs",
     desc: "统一边界网络校验（--strict 将警告升级为错误）",
   },
   "network:export-refs": {
-    script: "scripts/export-network-refs.mjs",
+    script: "scripts/cli/network/export-network-refs.mjs",
     desc: "导出要素清单与学区绑定待办",
   },
   "network:candidates": {
-    script: "scripts/build-connection-candidates.mjs",
+    script: "scripts/cli/network/build-connection-candidates.mjs",
     desc: "连接候选只读报告（ncc_*，不写 data/）",
   },
   "network:review-candidates": {
-    script: "scripts/validate-candidate-review.mjs",
+    script: "scripts/cli/network/validate-candidate-review.mjs",
     desc: "校验候选审核文档（只读，不写 data/）",
   },
   "network:build-decisions": {
-    script: "scripts/build-connection-decisions.mjs",
+    script: "scripts/cli/network/build-connection-decisions.mjs",
     desc: "审核文档转候选裁定（ncd_*，不写 data/）",
   },
   "network:prepare-topology": {
-    script: "scripts/prepare-boundary-topology.mjs",
+    script: "scripts/cli/network/prepare-boundary-topology.mjs",
     desc: "自动插入边界交点并淘汰近邻重复交点",
   },
   "zone:build-032-draft": {
-    script: "scripts/build-zone-032-draft.mjs",
+    script: "scripts/legacy/build-zone-032-draft.mjs",
     desc: "从正式网络生成 zone_032 闭环草稿",
   },
   "draft:validate": {
-    script: "scripts/validate-zone-draft.mjs",
+    script: "scripts/cli/zone/validate-zone-draft.mjs",
     desc: "校验学区草稿（D01–D17，只读）",
   },
   "draft:import": {
-    script: "scripts/import-zone-draft.mjs",
+    script: "scripts/cli/zone/import-zone-draft.mjs",
     desc: "把通过的草稿回写正式 zone_specs",
   },
   "zone:create": {
-    script: "scripts/create-zone.mjs",
+    script: "scripts/cli/zone/create-zone.mjs",
     desc: "从四至原文创建学区骨架（默认 dry-run）",
   },
   "ui": {
@@ -61,12 +61,12 @@ const COMMANDS = {
     desc: "直接打开学区边界点选编辑器",
   },
   "legacy:intersections": {
-    script: "scripts/build-intersections.mjs",
+    script: "scripts/legacy/build-intersections.mjs",
     desc: "旧 L0 交点图谱（产 ix_*，非正式生成器）",
     legacy: true,
   },
   "legacy:network": {
-    script: "scripts/network.mjs",
+    script: "scripts/legacy/network.mjs",
     desc: "旧交点单入口 build / diagnose / all",
     legacy: true,
   },
@@ -87,10 +87,13 @@ const ROAD_SCRIPTS = [
 ];
 
 for (const name of ROAD_SCRIPTS) {
+  const isAudit = name === "audit";
   COMMANDS[`legacy:roads:${name}`] = {
-    script: `scripts/roads/${name}.mjs`,
-    desc: "旧路网修补脚本（一次性修复，B14 计划退役）",
-    legacy: true,
+    script: isAudit ? "scripts/cli/roads/audit.mjs" : `scripts/legacy/roads/${name}.mjs`,
+    desc: isAudit
+      ? "路网只读体检（现行，B14 前保留）"
+      : "旧路网修补脚本（一次性修复，B14 计划退役）",
+    legacy: !isAudit,
   };
 }
 

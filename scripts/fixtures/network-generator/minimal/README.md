@@ -28,7 +28,7 @@
 ## C 实现后的命令
 
 ```powershell
-node scripts/generate-network.mjs `
+node scripts/cli/network/generate-network.mjs `
   --features scripts/fixtures/network-generator/minimal/boundary_features.geojson `
   --decisions scripts/fixtures/network-generator/minimal/connection_decisions.json `
   --previous-nodes scripts/fixtures/network-generator/minimal/previous_network_nodes.json `

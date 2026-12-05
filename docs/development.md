@@ -117,7 +117,7 @@ npm run preview    # 本地预览 dist/ 产物（同样把 /api 代理到 8010�
 | `npm run test:e2e`                                                   | Playwright 浏览器集成测试（覆盖首页、查询、政策、FAQ）      |
 | `npm run create:zone -- <payload.json>`                              | 新建学区骨架（默认 dry-run，`--write` 落盘）                |
 | `npm run test:server`                                                | 运行后端测试                                                |
-| `node scripts/new-data-release.mjs <版本号> [--effective-year <年>]` | 生成不可变数据发布包（不自动改指针）                        |
+| `node scripts/cli/data/new-data-release.mjs <版本号> [--effective-year <年>]` | 生成不可变数据发布包（不自动改指针）                        |
 
 ### 数据版本与发布门禁
 

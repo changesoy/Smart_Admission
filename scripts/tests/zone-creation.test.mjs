@@ -15,7 +15,7 @@ import { createRegistry } from "../lib/id-registry.mjs";
 import { splitBoundaryText } from "../lib/zone-text.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const CLI = path.join(ROOT, "scripts", "create-zone.mjs");
+const CLI = path.join(ROOT, "scripts/cli/zone", "create-zone.mjs");
 
 const school = {
   schoolId: "school_m_009",

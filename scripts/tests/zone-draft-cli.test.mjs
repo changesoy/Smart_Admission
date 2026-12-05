@@ -51,7 +51,7 @@ const buildDraft = (status) => {
 };
 
 const run = (script, args) =>
-  spawnSync(process.execPath, [path.join(ROOT, "scripts", script), ...args], {
+  spawnSync(process.execPath, [path.join(ROOT, "scripts/cli/zone", script), ...args], {
     cwd: ROOT,
     encoding: "utf-8",
   });

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { buildDecisionsFromReview } from "../lib/connection-decision-build.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const CLI = path.join(ROOT, "scripts/build-connection-decisions.mjs");
+const CLI = path.join(ROOT, "scripts/cli/network/build-connection-decisions.mjs");
 
 const candidate = (overrides = {}) => ({
   candidateId: "ncc_000002",

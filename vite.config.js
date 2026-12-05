@@ -132,7 +132,7 @@ const zoneDraftImport = () => ({
           const result = spawnSync(
             process.execPath,
             [
-              "scripts/import-zone-draft.mjs",
+              "scripts/cli/zone/import-zone-draft.mjs",
               draftPath,
               "--write",
               "--confirm",
@@ -311,7 +311,7 @@ const zoneCreate = () => ({
 
           const result = spawnSync(
             process.execPath,
-            ["scripts/create-zone.mjs", payloadPath, "--write", "--report", reportPath],
+            ["scripts/cli/zone/create-zone.mjs", payloadPath, "--write", "--report", reportPath],
             { cwd: root, encoding: "utf8" },
           );
           const report = existsSync(reportPath) ? readFileSync(reportPath, "utf8") : null;

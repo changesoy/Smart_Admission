@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { discoverConnectionCandidates } from "../lib/connection-candidates.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const SCRIPT = path.join(ROOT, "scripts/build-connection-candidates.mjs");
+const SCRIPT = path.join(ROOT, "scripts/cli/network/build-connection-candidates.mjs");
 
 const makeTemp = () => fs.mkdtempSync(path.join(os.tmpdir(), "sa-candidates-"));
 

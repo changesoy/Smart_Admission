@@ -11,7 +11,7 @@ import { indexFeatures } from "../lib/network-generator-core.mjs";
 import { validateCandidateReview } from "../lib/candidate-review.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const CLI = path.join(ROOT, "scripts/validate-candidate-review.mjs");
+const CLI = path.join(ROOT, "scripts/cli/network/validate-candidate-review.mjs");
 
 const features = {
   type: "FeatureCollection",
