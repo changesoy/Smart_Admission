@@ -51,6 +51,53 @@ test("共享同一边界且过近的两个交点只保留一个 anchor", () => {
   assert.equal(result.report.anchorGroups[0].anchorReason, "河优先于河畔路");
 });
 
+test("MultiLineString 的多个 part 在同一交点都被保留", () => {
+  const features = {
+    type: "FeatureCollection",
+    features: [
+      feature("bf_000001", "主路", [[117, 36], [117.002, 36]]),
+      {
+        type: "Feature",
+        properties: {
+          featureId: "bf_000002",
+          canonicalName: "双分支路",
+          featureType: "road",
+          lifecycle: "active",
+          importance: "normal",
+        },
+        geometry: {
+          type: "MultiLineString",
+          coordinates: [
+            [
+              [117.0008, 35.9995],
+              [117.0012, 36.0005],
+            ],
+            [
+              [117.0008, 36.0005],
+              [117.0012, 35.9995],
+            ],
+          ],
+        },
+      },
+    ],
+  };
+  const result = buildBoundaryTopologyPlan({ features, anchorRadiusMeters: 10 });
+  const decision = result.decisions.decisions.find(
+    (item) =>
+      item.placements.some(
+        (placement) => placement.featureId === "bf_000002" && placement.partIndex === 0,
+      ) &&
+      item.placements.some(
+        (placement) => placement.featureId === "bf_000002" && placement.partIndex === 1,
+      ),
+  );
+  assert.ok(decision, "同一要素的两个 part 应写入同一个节点裁定");
+  assert.ok(
+    decision.placements.some((placement) => placement.featureId === "bf_000001"),
+    "主路也应参与该交点裁定",
+  );
+});
+
 test("相同输入重复执行保持结果深相等", () => {
   const features = {
     type: "FeatureCollection",

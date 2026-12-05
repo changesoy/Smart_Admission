@@ -340,11 +340,13 @@ export function buildNetwork(
     const items = idxs.map((k) => rawNodes[k]);
     const gapM = Math.min(...items.map((it) => it.gapM));
     if (gapM > TOL) continue;
+    // 同一要素的不同 part 是不同几何分支，去重键必须包含 part
     const members = [];
     for (const it of items) {
       for (const m of it.members) {
-        if (!members.some((x) => x.roadIdx === m.roadIdx))
+        if (!members.some((x) => x.roadIdx === m.roadIdx && x.part === m.part)) {
           members.push({ ...m });
+        }
       }
     }
     // 同一簇里多种来源时按可信度取坐标：严格相交 > 端点吸附 > 贯通缺口
@@ -391,26 +393,33 @@ export function buildNetwork(
   });
 
   // ---------- 回填 s / vertex / kind ----------
-  const locate = (roadIdx, coord) => {
+  // 只在成员自己所属的 part 内定位，避免多 part 要素被错误定位到另一条分支
+  const locateInPart = (roadIdx, partIndex, coord) => {
+    const line = newLines.get(roadIdx)?.[partIndex];
+    if (!line) return null;
     const xy = proj.toXY(coord);
+    const cum = cumulativeDistances(line);
     let best = null;
-    newLines.get(roadIdx).forEach((line, part) => {
-      const cum = cumulativeDistances(line);
-      for (let i = 0; i < line.length; i += 1) {
-        const d = distXY(proj.toXY(line[i]), xy);
-        if (!best || d < best.d)
-          best = { d, part, vertex: i, s: cum[i], len: line.length - 1 };
+    for (let i = 0; i < line.length; i += 1) {
+      const d = distXY(proj.toXY(line[i]), xy);
+      if (!best || d < best.d) {
+        best = { d, part: partIndex, vertex: i, s: cum[i], len: line.length - 1 };
       }
-    });
+    }
     return best;
   };
 
   const built = nodes.map((n) => {
-    const roadIdxs = [...new Set(n.members.map((m) => m.roadIdx))];
-    const placements = roadIdxs.map((roadIdx) => {
-      const f = featureByOrigIdx.get(roadIdx);
-      const loc = locate(roadIdx, n.coord);
-      return {
+    const seenMembers = new Set();
+    const placements = [];
+    n.members.forEach((m) => {
+      const memberKey = `${m.roadIdx}|${m.part}`;
+      if (seenMembers.has(memberKey)) return;
+      seenMembers.add(memberKey);
+      const f = featureByOrigIdx.get(m.roadIdx);
+      const loc = locateInPart(m.roadIdx, m.part, n.coord);
+      if (!loc) return;
+      placements.push({
         roadId: f.roadId,
         name: f.name,
         part: loc.part,
@@ -419,20 +428,23 @@ export function buildNetwork(
         vertexGapM: Number(loc.d.toFixed(2)),
         confidence: f.dataStatus === "estimated" ? "low" : "high",
         _loc: loc,
-      };
+      });
     });
     const sorted = [...placements].sort((a, b) =>
-      a.roadId < b.roadId ? -1 : 1,
+      a.roadId < b.roadId ? -1 : a.roadId > b.roadId ? 1 : a.part - b.part,
     );
-    const interior = sorted.filter(
-      (p) => p._loc.vertex !== 0 && p._loc.vertex !== p._loc.len,
-    ).length;
+    const roadCount = new Set(sorted.map((p) => p.roadId)).size;
+    const interiorRoads = new Set(
+      sorted
+        .filter((p) => p._loc.vertex !== 0 && p._loc.vertex !== p._loc.len)
+        .map((p) => p.roadId),
+    ).size;
     const kind =
-      sorted.length > 2
+      roadCount > 2
         ? "multi"
-        : interior === 2
+        : interiorRoads === 2
           ? "cross"
-          : interior === 1
+          : interiorRoads === 1
             ? "tee"
             : "end";
     return {
