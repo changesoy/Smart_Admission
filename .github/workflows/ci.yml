@@ -29,6 +29,9 @@ jobs:
       - name: 学区治理测试
         run: npm run test:zones
 
+      - name: 统一边界网络校验
+        run: npm run validate:network
+
       - name: 生产构建
         run: npm run build
 

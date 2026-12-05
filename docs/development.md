@@ -127,10 +127,12 @@ npm run preview    # 本地预览 dist/ 产物（同样把 /api 代理到 8010�
 
 [.github/workflows/ci.yml](../.github/workflows/ci.yml) 在推送 `main` 和每个 PR 上运行两组任务：
 
-- **前端校验与构建**：`npm ci` → `npm run check` → `npm run test:zones` → `npm run build` → `npm run check:release`
+- **前端校验与构建**：`npm ci` → `npm run check` → `npm run test:zones` → `npm run validate:network` → `npm run build` → `npm run check:release`
 - **后端测试**：安装 `server/requirements.txt` 后执行 `npm run test:server`
 
 ESLint 以 0 error 为门禁，既有 warning 不阻断；`check:release` 的拒发问题会阻断合并，提示项不阻断。
+`validate:network` 在 CI 中用默认模式（未绑定 `edgeRefs` 为警告）；v2 整批切换前必须单独跑通
+`npm run validate:network -- --strict`，该模式下未绑定步骤会作为错误阻断。
 本地提交前至少跑通 `npm run check` 与 `npm run test:zones`，改动发布数据时再跑 `npm run check:release`。
 
 ---
