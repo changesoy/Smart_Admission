@@ -291,9 +291,28 @@ const collectSegmentEvents = (segments, sharedCoordinates) => {
 const cellKey = (coordinate, cellSize) =>
   `${Math.floor(coordinate[0] / cellSize)},${Math.floor(coordinate[1] / cellSize)}`;
 
+/** 沿线段采样需要检查的网格；只覆盖线本身及相邻一圈，避免扫描整个包围盒 */
+const cellsAlongSegment = (segment, cellSize) => {
+  const cells = new Set();
+  const dx = segment.to[0] - segment.from[0];
+  const dy = segment.to[1] - segment.from[1];
+  const steps = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / (cellSize / 2)));
+  for (let step = 0; step <= steps; step += 1) {
+    const t = step / steps;
+    const cx = Math.floor((segment.from[0] + dx * t) / cellSize);
+    const cy = Math.floor((segment.from[1] + dy * t) / cellSize);
+    for (let ox = -1; ox <= 1; ox += 1) {
+      for (let oy = -1; oy <= 1; oy += 1) {
+        cells.add(`${cx + ox},${cy + oy}`);
+      }
+    }
+  }
+  return cells;
+};
+
 const collectNearMisses = (records, segments, nearMissMeters) => {
-  const cellSize = nearMissMeters / 100000;
-  const vertexGrid = new Map();
+  // 网格边长取略大于近邻容差，保证 1 格邻域即可覆盖容差范围
+  const cellSize = nearMissMeters / 80000;  const vertexGrid = new Map();
   const vertices = [];
 
   records.forEach((record) => {
@@ -352,40 +371,31 @@ const collectNearMisses = (records, segments, nearMissMeters) => {
     const ry = segment.to[1] - segment.from[1];
     const length2 = rx * rx + ry * ry;
     if (length2 === 0) return;
-    const minX = Math.floor((segment.minLng - cellSize) / cellSize);
-    const maxX = Math.floor((segment.maxLng + cellSize) / cellSize);
-    const minY = Math.floor((segment.minLat - cellSize) / cellSize);
-    const maxY = Math.floor((segment.maxLat + cellSize) / cellSize);
-    for (let cx = minX; cx <= maxX; cx += 1) {
-      for (let cy = minY; cy <= maxY; cy += 1) {
-        (vertexGrid.get(`${cx},${cy}`) ?? []).forEach((vertex) => {
-          if (vertex.featureId === segment.featureId) return;
-          const t =
-            ((vertex.coordinate[0] - segment.from[0]) * rx +
-              (vertex.coordinate[1] - segment.from[1]) * ry) /
-            length2;
-          if (t <= 0.01 || t >= 0.99) return;
-          const projection = [
-            segment.from[0] + t * rx,
-            segment.from[1] + t * ry,
-          ];
-          const distanceM = approxMeters(vertex.coordinate, projection);
-          if (distanceM <= NEAR_MISS_MIN_METERS || distanceM > nearMissMeters) return;
-          const key = `${placementKeyOf(vertex)}|${segmentKeyOf(segment)}`;
-          if (candidates.has(key)) return;
-          const rounded = Math.round(distanceM * 100) / 100;
-          candidates.set(key, {
-            category: "nearMiss",
-            coordinate: roundedCoordinate(projection),
-            placements: [vertex],
-            segments: [segmentDescriptor(segment)],
-            distanceM: rounded,
-            overlapLengthM: null,
-            evidence: [`顶点距线段约 ${rounded} 米`],
-          });
+    cellsAlongSegment(segment, cellSize).forEach((key) => {
+      (vertexGrid.get(key) ?? []).forEach((vertex) => {
+        if (vertex.featureId === segment.featureId) return;
+        const t =
+          ((vertex.coordinate[0] - segment.from[0]) * rx +
+            (vertex.coordinate[1] - segment.from[1]) * ry) /
+          length2;
+        if (t <= 0.01 || t >= 0.99) return;
+        const projection = [segment.from[0] + t * rx, segment.from[1] + t * ry];
+        const distanceM = approxMeters(vertex.coordinate, projection);
+        if (distanceM <= NEAR_MISS_MIN_METERS || distanceM > nearMissMeters) return;
+        const key = `${placementKeyOf(vertex)}|${segmentKeyOf(segment)}`;
+        if (candidates.has(key)) return;
+        const rounded = Math.round(distanceM * 100) / 100;
+        candidates.set(key, {
+          category: "nearMiss",
+          coordinate: roundedCoordinate(projection),
+          placements: [vertex],
+          segments: [segmentDescriptor(segment)],
+          distanceM: rounded,
+          overlapLengthM: null,
+          evidence: [`顶点距线段约 ${rounded} 米`],
         });
-      }
-    }
+      });
+    });
   });
 
   return [...candidates.values()];
