@@ -152,8 +152,13 @@ const MapService = (() => {
     }
 
     renderDistrict((params && params.district) || null);
-    renderRoads((params && params.roads) || null);
-    renderIntersections((params && params.intersections) || null);
+    // 前端默认不显示边界道路与路-路交点。
+    // 恢复：把 SHOW_BOUNDARY_LAYERS 改为 true，并在 index.html 恢复两个复选框。
+    const SHOW_BOUNDARY_LAYERS = false;
+    if (SHOW_BOUNDARY_LAYERS) {
+      renderRoads((params && params.roads) || null);
+      renderIntersections((params && params.intersections) || null);
+    }
 
     _map.on("click", (e) => {
       handleMapClick(e);

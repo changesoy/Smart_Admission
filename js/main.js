@@ -67,7 +67,7 @@ const bindStageFilter = () => {
   });
 };
 
-/** 绑定边界道路显隐复选框 */
+/** 绑定边界道路显隐复选框（默认不显示图层；恢复方法见 index.html 注释） */
 const bindRoadsToggle = () => {
   const cb = document.getElementById("showRoads");
   if (!cb) return;
@@ -76,7 +76,7 @@ const bindRoadsToggle = () => {
   });
 };
 
-/** 绑定路-路交点显隐复选框 */
+/** 绑定路-路交点显隐复选框（默认不显示图层；恢复方法见 index.html 注释） */
 const bindIntersectionsToggle = () => {
   const cb = document.getElementById("showIntersections");
   if (!cb) return;
