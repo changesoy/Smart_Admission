@@ -120,8 +120,18 @@ npm run preview    # 本地预览 dist/ 产物（同样把 /api 代理到 8010�
 数据版本流程（工作副本 → 生成快照 → 切换指针 → 回滚）与 `check:release` 的完整拒发项清单见
 [CONTRIBUTING.md 第 4.5 / 4.6 节](../CONTRIBUTING.md)，此处不重复。
 
-> 门禁当前状态：**通过**（`2026.11.05`，0 拒发、15 项提示）。提示项主要是占位数据与未被引用的
+> 门禁当前状态：**通过**（`2026.11.22`，0 拒发、15 项提示）。提示项主要是占位数据与未被引用的
 > 学校/政策，不阻断发布；新增拒发问题时应先修数据，不要放宽门禁规则。
+
+### 持续集成（CI）
+
+[.github/workflows/ci.yml](../.github/workflows/ci.yml) 在推送 `main` 和每个 PR 上运行两组任务：
+
+- **前端校验与构建**：`npm ci` → `npm run check` → `npm run test:zones` → `npm run build` → `npm run check:release`
+- **后端测试**：安装 `server/requirements.txt` 后执行 `npm run test:server`
+
+ESLint 以 0 error 为门禁，既有 warning 不阻断；`check:release` 的拒发问题会阻断合并，提示项不阻断。
+本地提交前至少跑通 `npm run check` 与 `npm run test:zones`，改动发布数据时再跑 `npm run check:release`。
 
 ---
 
