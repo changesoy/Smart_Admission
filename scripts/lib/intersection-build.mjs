@@ -526,11 +526,13 @@ export function buildNetwork(
   // 两个要素的端点互相吸附，会把紧邻的平行参照物（如河流与河畔道路）收敛为
   // 同一条边界骨架。结果符合学区无缝划分的业务目标，但必须可追溯。
   const snapDirections = new Map();
-  endpointSnaps.forEach((snap) => {
-    const key = `${snap.fromRoadId}>${snap.toRoadId}`;
-    if (!snapDirections.has(key)) snapDirections.set(key, []);
-    snapDirections.get(key).push(snap);
-  });
+  endpointSnaps
+    .filter((snap) => snap.gapM <= TOL)
+    .forEach((snap) => {
+      const key = `${snap.fromRoadId}>${snap.toRoadId}`;
+      if (!snapDirections.has(key)) snapDirections.set(key, []);
+      snapDirections.get(key).push(snap);
+    });
   const parallelBoundaryMerges = [];
   const seenPairs = new Set();
   endpointSnaps.forEach((snap) => {

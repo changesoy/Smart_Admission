@@ -116,6 +116,23 @@ test("平行邻线互相吸附时记录边界带归一审计", () => {
   assert.ok(merges[0].maxGapM > 0 && merges[0].maxGapM <= 10);
 });
 
+test("超过吸附容差的端点缺口只报告，不计入边界带归一", () => {
+  const features = {
+    type: "FeatureCollection",
+    features: [
+      feature("bf_000001", "甲路", [[117, 36], [117.01, 36]]),
+      feature("bf_000002", "乙路", [
+        [117.01, 36.00005],
+        [117.01, 36.01],
+      ]),
+    ],
+  };
+  const result = buildBoundaryTopologyPlan({ features, anchorRadiusMeters: 10 });
+  assert.equal(result.decisions.decisions.length, 0);
+  assert.equal(result.report.geometryReport.parallelBoundaryMerges.length, 0);
+  assert.equal(result.report.unresolved.nearMiss, 1);
+});
+
 test("退役要素不参与几何计算，也不改写 active 坐标", () => {
   const encoded = feature("bf_000002", "退役竖路", [
     [117.001, 35.999],
