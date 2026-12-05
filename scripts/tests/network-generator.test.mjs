@@ -233,7 +233,7 @@ test("闭合 part 生成闭合拓扑且不产生自环边", () => {
     effectiveDate: "2026-11-17",
   });
   assert.deepEqual(result.report.errors, []);
-  const edges = result.edges.edges;
+  const { edges } = result.edges;
   assert.equal(edges.length, 2);
   edges.forEach((edge) => assert.notEqual(edge.fromNodeId, edge.toNodeId));
   assert.equal(
