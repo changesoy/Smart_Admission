@@ -1,5 +1,6 @@
 import { approxMeters, eachPart, roundCoord } from "./network-schema.mjs";
 import { discoverConnectionCandidates } from "./connection-candidates.mjs";
+import { placementKey, placementSetKey } from "./connection-decisions.mjs";
 import { buildNetwork as buildIntersections } from "./intersection-build.mjs";
 
 export const DEFAULT_ANCHOR_RADIUS_METERS = 30;
@@ -9,6 +10,7 @@ const coordinateKey = (coordinate) =>
   `${roundCoord(coordinate[0])},${roundCoord(coordinate[1])}`;
 
 const compareText = (left, right) => (left < right ? -1 : left > right ? 1 : 0);
+const AUTO_DECISION_NOTE = "边界几何交点自动连通；规则版本";
 
 const candidateKey = (candidate) =>
   [
@@ -161,6 +163,66 @@ const buildPlacementRemap = (before, after) => {
     });
   });
   return { schemaVersion: 1, placements: remap };
+};
+
+export const mergeConnectionDecisions = ({ generated, existing, placementRemap }) => {
+  if (!existing?.decisions?.length) return generated;
+  const remap = new Map(
+    (placementRemap?.placements ?? []).map((entry) => [
+      `${entry.featureId}|${entry.partIndex}|${entry.oldVertexIndex}`,
+      entry.newVertexIndex,
+    ]),
+  );
+  const remapPlacement = (placement) => ({
+    ...placement,
+    vertexIndex:
+      remap.get(`${placement.featureId}|${placement.partIndex}|${placement.vertexIndex}`) ??
+      placement.vertexIndex,
+  });
+  const previous = existing.decisions.map((decision) => ({
+    ...structuredClone(decision),
+    placements: (decision.placements ?? []).map(remapPlacement),
+  }));
+  const generatedByKey = new Map(
+    generated.decisions.map((decision) => [placementSetKey(decision.placements), decision]),
+  );
+  const retained = previous.filter(
+    (decision) =>
+      !decision.note?.startsWith(AUTO_DECISION_NOTE) ||
+      generatedByKey.has(placementSetKey(decision.placements)),
+  );
+  const retainedByKey = new Map(
+    retained.map((decision) => [placementSetKey(decision.placements), decision]),
+  );
+  const occupiedPlacements = new Set(
+    retained.flatMap((decision) => decision.placements.map(placementKey)),
+  );
+  const usedIds = new Set(previous.map((decision) => decision.decisionId));
+  let sequence = Math.max(
+    0,
+    ...[...usedIds].map((id) => Number(id?.slice(4)) || 0),
+  );
+  const allocateDecisionId = () => {
+    let id;
+    do {
+      sequence += 1;
+      id = `ncd_${String(sequence).padStart(6, "0")}`;
+    } while (usedIds.has(id));
+    usedIds.add(id);
+    return id;
+  };
+  generated.decisions.forEach((decision) => {
+    const key = placementSetKey(decision.placements);
+    if (retainedByKey.has(key)) return;
+    if (decision.placements.some((placement) => occupiedPlacements.has(placementKey(placement)))) {
+      return;
+    }
+    const next = { ...structuredClone(decision), decisionId: allocateDecisionId() };
+    retained.push(next);
+    next.placements.forEach((placement) => occupiedPlacements.add(placementKey(placement)));
+  });
+  retained.sort((left, right) => compareText(left.decisionId, right.decisionId));
+  return { schemaVersion: 1, decisions: retained };
 };
 
 const sharesFeature = (left, right) => {
@@ -397,7 +459,7 @@ export const buildBoundaryTopologyPlan = ({
       acceptedIntersections: accepted.length,
       unresolved: {
         nearMiss: prepared.report.totals.nearMiss,
-        collinearOverlap: prepared.report.totals.overlaps,
+        collinearOverlap: after.counts.collinearOverlap,
         segmentCrossing: after.counts.segmentCrossing,
       },
       sourceGeometryAudits: {

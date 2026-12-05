@@ -67,6 +67,7 @@ export const CONNECTION_TYPES = [
 export const DERIVATION_TYPES = [
   "geometryIntersection",
   "featureEndpoint",
+  "closureControl",
   "manualControl",
   "rulingControl",
 ];

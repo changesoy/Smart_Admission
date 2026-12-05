@@ -164,6 +164,7 @@ export function buildNetwork(
   // 同一要素内的几何相交是否允许换支属于业务裁定，生成器不自动连通。
   const selfIntersections = [];
   const seenSelf = new Set();
+  const overlapTouchKeys = new Set();
   const atEndpointT = (t) => t <= 1e-9 || t >= 1 - 1e-9;
   for (const bucket of buckets) {
     for (let i = 0; i < bucket.length; i += 1) {
@@ -172,8 +173,54 @@ export function buildNetwork(
         const t = bucket[j];
         if (s.roadIdx !== t.roadIdx) continue;
         const samePart = s.part === t.part;
-        if (samePart && Math.abs(s.segIndex - t.segIndex) <= 1) continue;
+        let adjacent = samePart && Math.abs(s.segIndex - t.segIndex) <= 1;
+        if (samePart) {
+          const line = featureByOrigIdx.get(s.roadIdx).parts[s.part];
+          const lastSegment = line.length - 2;
+          const closed =
+            line.length > 2 &&
+            round7(line[0][0]) === round7(line[line.length - 1][0]) &&
+            round7(line[0][1]) === round7(line[line.length - 1][1]);
+          adjacent ||=
+            closed &&
+            ((s.segIndex === 0 && t.segIndex === lastSegment) ||
+              (t.segIndex === 0 && s.segIndex === lastSegment));
+        }
         const rel = segmentRelation(s.aXY, s.bXY, t.aXY, t.bXY);
+        if (rel?.kind === "collinear") {
+          const lengthM = distXY(s.aXY, s.bXY);
+          const overlapM = Math.max(0, (rel.tA1 - rel.tA0) * lengthM);
+          if (overlapM <= 0.01) continue;
+          [rel.tA0, rel.tA1].forEach((position) => {
+            const endpoint = proj
+              .toLonLat([
+                s.aXY[0] + position * (s.bXY[0] - s.aXY[0]),
+                s.aXY[1] + position * (s.bXY[1] - s.aXY[1]),
+              ])
+              .map(round7);
+            overlapTouchKeys.add(`${s.roadIdx}|${endpoint[0]}|${endpoint[1]}`);
+          });
+          const middle = (rel.tA0 + rel.tA1) / 2;
+          const coordinate = proj
+            .toLonLat([
+              s.aXY[0] + middle * (s.bXY[0] - s.aXY[0]),
+              s.aXY[1] + middle * (s.bXY[1] - s.aXY[1]),
+            ])
+            .map(round7);
+          const key = `${s.roadIdx}|${coordinate[0]}|${coordinate[1]}|overlap`;
+          if (seenSelf.has(key)) continue;
+          seenSelf.add(key);
+          selfIntersections.push({
+            featureId: s.roadId,
+            featureName: featureByOrigIdx.get(s.roadIdx).name,
+            samePart,
+            kind: adjacent ? "backtrack" : "overlap",
+            coordinate,
+            overlapM: Number(overlapM.toFixed(2)),
+          });
+          continue;
+        }
+        if (adjacent) continue;
         if (rel?.kind !== "cross") continue;
         const kind =
           atEndpointT(rel.tA) && atEndpointT(rel.tB) ? "touch" : "cross";
@@ -192,6 +239,13 @@ export function buildNetwork(
         });
       }
     }
+  }
+  for (let index = selfIntersections.length - 1; index >= 0; index -= 1) {
+    const audit = selfIntersections[index];
+    if (audit.kind !== "touch") continue;
+    const feature = features.find((item) => item.roadId === audit.featureId);
+    const key = `${feature?.idx}|${audit.coordinate[0]}|${audit.coordinate[1]}`;
+    if (overlapTouchKeys.has(key)) selfIntersections.splice(index, 1);
   }
 
   // ---------- 2) 端点吸附（tee / end） ----------
@@ -249,6 +303,16 @@ export function buildNetwork(
             part,
             vertex: v,
             toPart: s.part,
+            fromAngle: Math.atan2(
+              proj.toXY(line[Math.min(v + 1, line.length - 1)])[1] -
+                proj.toXY(line[Math.max(v - 1, 0)])[1],
+              proj.toXY(line[Math.min(v + 1, line.length - 1)])[0] -
+                proj.toXY(line[Math.max(v - 1, 0)])[0],
+            ),
+            toAngle: Math.atan2(
+              s.bXY[1] - s.aXY[1],
+              s.bXY[0] - s.aXY[0],
+            ),
           });
           rawNodes.push({
             type: "endpoint",
@@ -569,12 +633,18 @@ export function buildNetwork(
     });
   const parallelBoundaryMerges = [];
   const seenPairs = new Set();
+  const isParallelSnap = (snap) => {
+    let difference = (Math.abs(snap.fromAngle - snap.toAngle) * 180) / Math.PI;
+    if (difference > 90) difference = 180 - difference;
+    return difference < MIN_ANGLE_DEG;
+  };
   endpointSnaps.forEach((snap) => {
     const pairKey = [snap.fromRoadId, snap.toRoadId].sort().join("|");
     if (seenPairs.has(pairKey)) return;
     const forward = snapDirections.get(`${snap.fromRoadId}>${snap.toRoadId}`) ?? [];
     const backward = snapDirections.get(`${snap.toRoadId}>${snap.fromRoadId}`) ?? [];
     if (forward.length === 0 || backward.length === 0) return;
+    if (![...forward, ...backward].some(isParallelSnap)) return;
     seenPairs.add(pairKey);
     const snaps = [...forward, ...backward];
     parallelBoundaryMerges.push({

@@ -4,7 +4,10 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { buildBoundaryTopologyPlan } from "../lib/boundary-topology.mjs";
+import {
+  buildBoundaryTopologyPlan,
+  mergeConnectionDecisions,
+} from "../lib/boundary-topology.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -116,6 +119,19 @@ test("平行邻线互相吸附时记录边界带归一审计", () => {
   assert.ok(merges[0].maxGapM > 0 && merges[0].maxGapM <= 10);
 });
 
+test("垂直端到端连接不计入平行边界带归一", () => {
+  const features = {
+    type: "FeatureCollection",
+    features: [
+      feature("bf_000001", "横路", [[117, 36], [117.001, 36]]),
+      feature("bf_000002", "竖路", [[117.001, 36], [117.001, 36.001]]),
+    ],
+  };
+  const result = buildBoundaryTopologyPlan({ features, anchorRadiusMeters: 10 });
+  assert.equal(result.report.geometryReport.parallelBoundaryMerges.length, 0);
+  assert.equal(result.decisions.decisions.length, 1);
+});
+
 test("同一要素自交只进入审计，不自动建节点", () => {
   const features = {
     type: "FeatureCollection",
@@ -153,7 +169,92 @@ test("同要素尖刺只记一次触点审计", () => {
   const result = buildBoundaryTopologyPlan({ features, anchorRadiusMeters: 10 });
   const audits = result.report.sourceGeometryAudits.selfIntersections;
   assert.equal(audits.length, 1);
-  assert.equal(audits[0].kind, "touch");
+  assert.equal(audits[0].kind, "backtrack");
+});
+
+test("简单闭合环不计为自触碰", () => {
+  const features = {
+    type: "FeatureCollection",
+    features: [
+      feature("bf_000001", "闭合环", [
+        [117, 36],
+        [117.01, 36],
+        [117.01, 36.01],
+        [117, 36.01],
+        [117, 36],
+      ]),
+    ],
+  };
+  const result = buildBoundaryTopologyPlan({ features, anchorRadiusMeters: 10 });
+  assert.deepEqual(result.report.sourceGeometryAudits.selfIntersections, []);
+});
+
+test("同要素折返进入自重叠审计", () => {
+  const features = {
+    type: "FeatureCollection",
+    features: [
+      feature("bf_000001", "折返线", [
+        [117, 36],
+        [117.001, 36],
+        [117, 36],
+      ]),
+    ],
+  };
+  const result = buildBoundaryTopologyPlan({ features, anchorRadiusMeters: 10 });
+  const audits = result.report.sourceGeometryAudits.selfIntersections;
+  assert.equal(audits.length, 1);
+  assert.equal(audits[0].kind, "backtrack");
+  assert.ok(audits[0].overlapM > 0);
+});
+
+test("短共线重叠进入 unresolved 报告", () => {
+  const features = {
+    type: "FeatureCollection",
+    features: [
+      feature("bf_000001", "甲线", [[117, 36], [117.00002, 36]]),
+      feature("bf_000002", "乙线", [[117.000005, 36], [117.000025, 36]]),
+    ],
+  };
+  const result = buildBoundaryTopologyPlan({ features, anchorRadiusMeters: 10 });
+  assert.equal(result.report.unresolved.collinearOverlap, 1);
+});
+
+test("已有人工裁定优先于自动裁定并保持 ID", () => {
+  const generated = {
+    schemaVersion: 1,
+    decisions: [
+      {
+        decisionId: "ncd_000001",
+        connectionType: "connected",
+        placements: [
+          { featureId: "bf_000001", partIndex: 0, vertexIndex: 1 },
+          { featureId: "bf_000002", partIndex: 0, vertexIndex: 1 },
+        ],
+        rulingIds: [],
+        note: "边界几何交点自动连通；规则版本 1",
+      },
+    ],
+  };
+  const existing = {
+    schemaVersion: 1,
+    decisions: [
+      {
+        decisionId: "ncd_000007",
+        connectionType: "nonConnectingCrossing",
+        placements: structuredClone(generated.decisions[0].placements),
+        rulingIds: [],
+        note: "人工确认不连通",
+      },
+    ],
+  };
+  const merged = mergeConnectionDecisions({
+    generated,
+    existing,
+    placementRemap: { schemaVersion: 1, placements: [] },
+  });
+  assert.equal(merged.decisions.length, 1);
+  assert.equal(merged.decisions[0].decisionId, "ncd_000007");
+  assert.equal(merged.decisions[0].connectionType, "nonConnectingCrossing");
 });
 
 test("MultiLineString 共享端点只进入审计", () => {
@@ -264,6 +365,6 @@ test("真实边界数据保持冻结的交点与 anchor 基线", () => {
   assert.equal(result.report.suppressedIntersections, 20);
   assert.equal(result.report.acceptedIntersections, 198);
   assert.equal(result.report.unresolved.nearMiss, 92);
-  assert.equal(result.report.unresolved.collinearOverlap, 1);
+  assert.equal(result.report.unresolved.collinearOverlap, 6);
   assert.equal(result.report.unresolved.segmentCrossing, 0);
 });

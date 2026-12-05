@@ -4,7 +4,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { buildBoundaryTopologyPlan } from "../../lib/boundary-topology.mjs";
+import {
+  buildBoundaryTopologyPlan,
+  mergeConnectionDecisions,
+} from "../../lib/boundary-topology.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const args = process.argv.slice(2);
@@ -40,6 +43,14 @@ const result = buildBoundaryTopologyPlan({
   anchorRadiusMeters,
   generatedAt: new Date().toISOString(),
 });
+const existingDecisions = fs.existsSync(decisionsPath)
+  ? JSON.parse(fs.readFileSync(decisionsPath, "utf8"))
+  : null;
+const decisions = mergeConnectionDecisions({
+  generated: result.decisions,
+  existing: existingDecisions,
+  placementRemap: result.placementRemap,
+});
 const report = {
   ...result.report,
   source: {
@@ -54,7 +65,7 @@ fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
 if (write) {
   const targets = [
     [featuresPath, `${JSON.stringify(result.features, null, 2)}\n`],
-    [decisionsPath, `${JSON.stringify(result.decisions, null, 2)}\n`],
+    [decisionsPath, `${JSON.stringify(decisions, null, 2)}\n`],
     [remapPath, `${JSON.stringify(result.placementRemap, null, 2)}\n`],
   ];
   const staged = [];
@@ -106,6 +117,10 @@ console.log(
         selfTouches:
           report.sourceGeometryAudits?.selfIntersections?.filter(
             (item) => item.kind === "touch",
+          ).length ?? 0,
+        selfOverlaps:
+          report.sourceGeometryAudits?.selfIntersections?.filter(
+            (item) => item.kind === "overlap" || item.kind === "backtrack",
           ).length ?? 0,
         sharedPartEndpoints:
           report.sourceGeometryAudits?.sharedPartEndpoints?.length ?? 0,
