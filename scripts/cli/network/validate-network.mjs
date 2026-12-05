@@ -31,7 +31,10 @@ import {
   validateBoundaryFeatures,
   validateIdRegistry,
 } from "../../lib/network-schema.mjs";
-import { indexFeatures } from "../../lib/network-generator-core.mjs";
+import {
+  indexFeatures,
+  validateGeneratedNetwork,
+} from "../../lib/network-generator-core.mjs";
 import { validateConnectionDecisions } from "../../lib/connection-decisions.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -265,58 +268,20 @@ const validateZoneSpecs = (zoneSpecs, features, registry, report, options = {}) 
   });
 };
 
-/** 节点与边的基础校验：文件尚不存在时跳过 */
-const validateTopology = (nodes, edges, features, report) => {
-  const section = "topology";
-  const featureIds = new Set(
-    (features?.features ?? []).map((feature) => feature.properties?.featureId),
+/** 节点与边校验：与生成器写入前门禁共用同一套契约规则 */
+const validateTopology = (nodes, edges, features, registry, report) => {
+  if (!nodes && !edges) return;
+  const scratch = createReport();
+  const featureIndex = indexFeatures(features, scratch);
+  validateGeneratedNetwork(
+    {
+      nodes: nodes?.nodes ?? [],
+      edges: edges?.edges ?? [],
+      registry,
+      featureIndex,
+    },
+    report,
   );
-
-  if (nodes) {
-    const nodeList = Array.isArray(nodes) ? nodes : (nodes.nodes ?? []);
-    const seen = new Set();
-    nodeList.forEach((node) => {
-      if (!isId("networkNode", node.nodeId)) {
-        report.error(section, `节点 ID 非法: ${JSON.stringify(node.nodeId)}`);
-      } else if (seen.has(node.nodeId)) {
-        report.error(section, `节点 ID 重复: ${node.nodeId}`);
-      } else {
-        seen.add(node.nodeId);
-      }
-      (node.placements ?? []).forEach((placement) => {
-        if (!featureIds.has(placement.featureId)) {
-          report.error(section, `${node.nodeId} 引用了不存在的要素: ${placement.featureId}`);
-        }
-      });
-    });
-  }
-
-  if (edges) {
-    const nodeList = Array.isArray(nodes) ? nodes : (nodes?.nodes ?? []);
-    const nodeIds = new Set(nodeList.map((node) => node.nodeId));
-    const edgeList = Array.isArray(edges) ? edges : (edges.edges ?? []);
-    const seen = new Set();
-    edgeList.forEach((edge) => {
-      if (!isId("networkEdge", edge.edgeId)) {
-        report.error(section, `边 ID 非法: ${JSON.stringify(edge.edgeId)}`);
-      } else if (seen.has(edge.edgeId)) {
-        report.error(section, `边 ID 重复: ${edge.edgeId}`);
-      } else {
-        seen.add(edge.edgeId);
-      }
-      if (!featureIds.has(edge.featureId)) {
-        report.error(section, `${edge.edgeId} 引用了不存在的要素: ${edge.featureId}`);
-      }
-      [edge.fromNodeId, edge.toNodeId].forEach((nodeId) => {
-        if (nodeIds.size > 0 && !nodeIds.has(nodeId)) {
-          report.error(section, `${edge.edgeId} 引用了不存在的节点: ${nodeId}`);
-        }
-      });
-      if (edge.fromNodeId === edge.toNodeId) {
-        report.error(section, `${edge.edgeId} 起止节点相同`);
-      }
-    });
-  }
 };
 
 const main = () => {
@@ -367,7 +332,7 @@ const main = () => {
 
   const nodes = readJson(FILES.nodes);
   const edges = readJson(FILES.edges);
-  if (nodes || edges) validateTopology(nodes, edges, features, report);
+  if (nodes || edges) validateTopology(nodes, edges, features, registry, report);
   else report.warn("topology", "节点与边文件尚未生成，跳过拓扑校验");
 
   Object.keys(ID_SPECS).forEach((entityType) => {

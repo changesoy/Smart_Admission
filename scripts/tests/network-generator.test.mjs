@@ -194,6 +194,26 @@ test("nonConnecting 端点仍是本要素的切边锚点", () => {
   assert.ok(south.length >= 2, "南界应保留完整切边");
 });
 
+test("写入门禁能发现边长与坐标不一致", () => {
+  const result = buildNetwork(baseInput());
+  const edges = structuredClone(result.edges.edges);
+  edges[0] = { ...edges[0], lengthM: edges[0].lengthM + 5 };
+  const report = createReport();
+  validateGeneratedNetwork(
+    {
+      nodes: result.nodes.nodes,
+      edges,
+      registry: result.registry,
+      featureIndex: indexFeatures(baseInput().features, createReport()),
+    },
+    report,
+  );
+  assert.match(
+    report.errors.map((error) => error.message).join("\n"),
+    /lengthM 与坐标重算不一致/,
+  );
+});
+
 test("退役节点允许引用退役要素", () => {
   const report = createReport();
   const featureIndex = indexFeatures(
