@@ -96,6 +96,8 @@ console.log(
       anchorGroups: report.anchorGroups.length,
       suppressedIntersections: report.suppressedIntersections,
       acceptedIntersections: report.acceptedIntersections,
+      parallelBoundaryMerges:
+        report.geometryReport?.parallelBoundaryMerges?.length ?? 0,
       unresolved: report.unresolved,
     },
     null,

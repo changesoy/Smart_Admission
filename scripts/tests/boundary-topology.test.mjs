@@ -98,6 +98,24 @@ test("MultiLineString 的多个 part 在同一交点都被保留", () => {
   );
 });
 
+test("平行邻线互相吸附时记录边界带归一审计", () => {
+  const features = {
+    type: "FeatureCollection",
+    features: [
+      feature("bf_000001", "测试河", [[117, 36], [117.002, 36]], "river"),
+      feature("bf_000002", "测试河东路", [
+        [117, 36.000005],
+        [117.002, 36.000005],
+      ]),
+    ],
+  };
+  const result = buildBoundaryTopologyPlan({ features, anchorRadiusMeters: 10 });
+  const merges = result.report.geometryReport.parallelBoundaryMerges;
+  assert.equal(merges.length, 1);
+  assert.deepEqual(merges[0].featureIds, ["bf_000001", "bf_000002"]);
+  assert.ok(merges[0].maxGapM > 0 && merges[0].maxGapM <= 10);
+});
+
 test("退役要素不参与几何计算，也不改写 active 坐标", () => {
   const encoded = feature("bf_000002", "退役竖路", [
     [117.001, 35.999],

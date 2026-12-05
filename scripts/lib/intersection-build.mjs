@@ -162,6 +162,7 @@ export function buildNetwork(
 
   // ---------- 2) 端点吸附（tee / end） ----------
   // 只有"某条路的端点"才可能吸附；中间顶点贴着另一条线属于平行伴随，不产生路口。
+  const endpointSnaps = [];
   for (const f of features) {
     f.parts.forEach((line, part) => {
       const ends = line.length > 1 ? [0, line.length - 1] : [0];
@@ -203,10 +204,22 @@ export function buildNetwork(
               vertex: null,
             },
           ];
+          const nodeCoord = proj.toLonLat(midXY).map(round7);
+          endpointSnaps.push({
+            fromRoadId: f.roadId,
+            fromName: f.name,
+            toRoadId: featureByOrigIdx.get(otherRoadIdx).roadId,
+            toName: featureByOrigIdx.get(otherRoadIdx).name,
+            gapM: Number(near.dist.toFixed(2)),
+            coordinate: nodeCoord,
+            part,
+            vertex: v,
+            toPart: s.part,
+          });
           rawNodes.push({
             type: "endpoint",
             gapM: Number(near.dist.toFixed(2)),
-            coord: proj.toLonLat(midXY).map(round7),
+            coord: nodeCoord,
             members,
           });
         }
@@ -509,6 +522,36 @@ export function buildNetwork(
     .filter((f) => !withNode.has(f.roadId))
     .map((f) => f.name);
 
+  // ---------- 平行边界带归一审计 ----------
+  // 两个要素的端点互相吸附，会把紧邻的平行参照物（如河流与河畔道路）收敛为
+  // 同一条边界骨架。结果符合学区无缝划分的业务目标，但必须可追溯。
+  const snapDirections = new Map();
+  endpointSnaps.forEach((snap) => {
+    const key = `${snap.fromRoadId}>${snap.toRoadId}`;
+    if (!snapDirections.has(key)) snapDirections.set(key, []);
+    snapDirections.get(key).push(snap);
+  });
+  const parallelBoundaryMerges = [];
+  const seenPairs = new Set();
+  endpointSnaps.forEach((snap) => {
+    const pairKey = [snap.fromRoadId, snap.toRoadId].sort().join("|");
+    if (seenPairs.has(pairKey)) return;
+    const forward = snapDirections.get(`${snap.fromRoadId}>${snap.toRoadId}`) ?? [];
+    const backward = snapDirections.get(`${snap.toRoadId}>${snap.fromRoadId}`) ?? [];
+    if (forward.length === 0 || backward.length === 0) return;
+    seenPairs.add(pairKey);
+    const snaps = [...forward, ...backward];
+    parallelBoundaryMerges.push({
+      featureIds: [snap.fromRoadId, snap.toRoadId].sort(),
+      featureNames: [snap.fromName, snap.toName],
+      maxGapM: Math.max(...snaps.map((item) => item.gapM)),
+      coordinates: snaps.map((item) => item.coordinate),
+    });
+  });
+  parallelBoundaryMerges.sort((a, b) =>
+    a.featureIds.join("|") < b.featureIds.join("|") ? -1 : 1,
+  );
+
   const report = {
     generatedAt,
     source: {
@@ -543,6 +586,7 @@ export function buildNetwork(
     nearMiss: [...nearMiss.values()].sort((a, b) => a.gapM - b.gapM),
     isolated,
     overlaps,
+    parallelBoundaryMerges,
   };
 
   return { roads, intersections, report };
