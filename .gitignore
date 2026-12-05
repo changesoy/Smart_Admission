@@ -13,3 +13,6 @@ storage/
 __pycache__/
 *.pyc
 111.txt
+test-results/
+playwright-report/
+blob-report/

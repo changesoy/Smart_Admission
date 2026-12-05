@@ -18,14 +18,17 @@
 ## 二、首次准备
 
 ```bash
-# 1. 前端依赖（Vite + ESLint）
+# 1. 前端依赖（Vite + ESLint + Playwright）
 npm install
 
-# 2. 后端虚拟环境与依赖（仅联网搜索需要）
+# 2. 浏览器集成测试依赖（可选，仅运行 test:e2e 需要）
+npx playwright install chromium
+
+# 3. 后端虚拟环境与依赖（仅联网搜索需要）
 python -m venv .venv
 .venv\Scripts\pip.exe install -r server/requirements.txt
 
-# 3. 环境变量：复制模板后填入服务端 Key
+# 4. 环境变量：复制模板后填入服务端 Key
 copy .env.example .env
 ```
 
@@ -111,6 +114,7 @@ npm run preview    # 本地预览 dist/ 产物（同样把 /api 代理到 8010�
 | `npm run diagnose:junctions`                                         | 诊断 A 接近交点 / B 欠伸 / C 过冲（`--fix --write` 可修复） |
 | `npm run validate:network`                                           | 校验网络节点、边与 zone 绑定                                |
 | `npm run test:zones`                                                 | 学区拆分、新建、草稿与生成器 Node 测试                      |
+| `npm run test:e2e`                                                   | Playwright 浏览器集成测试（覆盖首页、查询、政策、FAQ）      |
 | `npm run create:zone -- <payload.json>`                              | 新建学区骨架（默认 dry-run，`--write` 落盘）                |
 | `npm run test:server`                                                | 运行后端测试                                                |
 | `node scripts/new-data-release.mjs <版本号> [--effective-year <年>]` | 生成不可变数据发布包（不自动改指针）                        |
@@ -127,13 +131,13 @@ npm run preview    # 本地预览 dist/ 产物（同样把 /api 代理到 8010�
 
 [.github/workflows/ci.yml](../.github/workflows/ci.yml) 在推送 `main` 和每个 PR 上运行两组任务：
 
-- **前端校验与构建**：`npm ci` → `npm run check` → `npm run test:zones` → `npm run validate:network` → `npm run build` → `npm run check:release`
+- **前端校验与构建**：`npm ci` → `npm run check` → `npm run test:zones` → `npm run validate:network` → `npx playwright install --with-deps chromium` → `npm run test:e2e` → `npm run build` → `npm run check:release`
 - **后端测试**：安装 `server/requirements.txt` 后执行 `npm run test:server`
 
 ESLint 以 0 error 为门禁，既有 warning 不阻断；`check:release` 的拒发问题会阻断合并，提示项不阻断。
 `validate:network` 在 CI 中用默认模式（未绑定 `edgeRefs` 为警告）；v2 整批切换前必须单独跑通
 `npm run validate:network -- --strict`，该模式下未绑定步骤会作为错误阻断。
-本地提交前至少跑通 `npm run check` 与 `npm run test:zones`，改动发布数据时再跑 `npm run check:release`。
+本地提交前至少跑通 `npm run check` 与 `npm run test:zones`；改动前端页面或交互时再跑 `npm run test:e2e`，改动发布数据时再跑 `npm run check:release`。
 
 ---
 

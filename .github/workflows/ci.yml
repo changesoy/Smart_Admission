@@ -32,6 +32,12 @@ jobs:
       - name: 统一边界网络校验
         run: npm run validate:network
 
+      - name: 安装 Playwright 浏览器
+        run: npx playwright install --with-deps chromium
+
+      - name: 浏览器集成测试
+        run: npm run test:e2e
+
       - name: 生产构建
         run: npm run build
 
