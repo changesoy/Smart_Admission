@@ -8,8 +8,11 @@ import { fileURLToPath } from "node:url";
 
 import {
   buildNetwork,
+  indexFeatures,
   serializeJson,
+  validateGeneratedNetwork,
 } from "../lib/network-generator-core.mjs";
+import { createReport } from "../lib/network-schema.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const FIXTURE = path.join(
@@ -189,6 +192,63 @@ test("nonConnecting 端点仍是本要素的切边锚点", () => {
     { from: 0, to: 2 },
   );
   assert.ok(south.length >= 2, "南界应保留完整切边");
+});
+
+test("退役节点允许引用退役要素", () => {
+  const report = createReport();
+  const featureIndex = indexFeatures(
+    {
+      type: "FeatureCollection",
+      features: [
+        {
+          type: "Feature",
+          properties: {
+            featureId: "bf_000001",
+            canonicalName: "退役边界",
+            featureType: "road",
+            lifecycle: "retired",
+            importance: "normal",
+          },
+          geometry: {
+            type: "LineString",
+            coordinates: [
+              [117.1, 36.1],
+              [117.11, 36.1],
+            ],
+          },
+        },
+      ],
+    },
+    report,
+  );
+  validateGeneratedNetwork(
+    {
+      nodes: [
+        {
+          nodeId: "bn_000001",
+          nodeType: "control",
+          connectionType: "connected",
+          derivationType: "geometryIntersection",
+          placements: [{ featureId: "bf_000001", partIndex: 0, vertexIndex: 0 }],
+          label: "退役节点",
+          lifecycle: "retired",
+          supersedes: [],
+          supersededBy: [],
+          createdAt: "2026-11-17",
+          retiredAt: "2026-11-18",
+          verificationStatus: "reviewed",
+        },
+      ],
+      edges: [],
+      registry: {
+        entries: [{ id: "bn_000001", entityType: "networkNode", createdAt: "2026-11-17" }],
+        counters: {},
+      },
+      featureIndex,
+    },
+    report,
+  );
+  assert.deepEqual(report.errors, []);
 });
 
 test("boundaryEligible=false 的要素生成边继承 false", () => {

@@ -681,7 +681,10 @@ export const validateGeneratedNetwork = ({ nodes, edges, registry, featureIndex 
         report.error(section, `${node.nodeId} 引用了不存在的要素 ${placement.featureId}`);
         return;
       }
-      if ((feature.props.lifecycle ?? "active") !== "active") {
+      if (
+        (node.lifecycle ?? "active") === "active" &&
+        (feature.props.lifecycle ?? "active") !== "active"
+      ) {
         report.error(section, `${node.nodeId} 引用了非 active 要素 ${placement.featureId}`);
       }
       const part = feature.parts[placement.partIndex];
