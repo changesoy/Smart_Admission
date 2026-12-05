@@ -408,27 +408,33 @@ export const buildNetwork = (input) => {
 
   // 按 part 切边
   const edgeCandidates = [];
+  // 预建 featureId|partIndex → 节点 placement 索引，避免每个 part 全量扫描节点
+  const placementsByPart = new Map();
+  activeNodes.forEach((node) => {
+    if (node.lifecycle !== "active") return;
+    node.placements.forEach((placement) => {
+      const key = `${placement.featureId}|${placement.partIndex}`;
+      if (!placementsByPart.has(key)) placementsByPart.set(key, []);
+      placementsByPart.get(key).push({ node, placement });
+    });
+  });
   featureIndex.forEach((feature) => {
     if (feature.lifecycle !== "active") return;
     feature.parts.forEach((part, partIndex) => {
       const cutNodes = [];
       // 非 connected 节点不切分内部几何；但如果它落在 part 端点，
       // 仍需作为切边锚点，否则该要素会因为没有端点而整条丢边
-      activeNodes.forEach((node) => {
-        if (node.lifecycle !== "active") return;
+      const placements = placementsByPart.get(`${feature.featureId}|${partIndex}`) ?? [];
+      placements.forEach(({ node, placement }) => {
         const nodeAtEnd = (vertexIndex) =>
           vertexIndex === 0 || vertexIndex === part.length - 1;
-        node.placements.forEach((placement) => {
-          if (placement.featureId !== feature.featureId) return;
-          if (placement.partIndex !== partIndex) return;
-          if (
-            node.connectionType !== "connected" &&
-            !nodeAtEnd(placement.vertexIndex)
-          ) {
-            return;
-          }
-          cutNodes.push({ node, vertexIndex: placement.vertexIndex });
-        });
+        if (
+          node.connectionType !== "connected" &&
+          !nodeAtEnd(placement.vertexIndex)
+        ) {
+          return;
+        }
+        cutNodes.push({ node, vertexIndex: placement.vertexIndex });
       });
       cutNodes.sort((left, right) => left.vertexIndex - right.vertexIndex);
       const deduped = [];
