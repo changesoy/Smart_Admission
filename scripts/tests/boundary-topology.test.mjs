@@ -133,10 +133,12 @@ test("相同输入重复执行保持结果深相等", () => {
       feature("bf_000002", "乙", [[117.001, 35.999], [117.001, 36.001]]),
     ],
   };
-  const first = buildBoundaryTopologyPlan({ features });
-  const second = buildBoundaryTopologyPlan({ features: first.features });
+  const generatedAt = "2026-01-01T00:00:00.000Z";
+  const first = buildBoundaryTopologyPlan({ features, generatedAt });
+  const second = buildBoundaryTopologyPlan({ features, generatedAt });
   assert.deepEqual(second.features, first.features);
   assert.deepEqual(second.decisions, first.decisions);
+  assert.deepEqual(second.report, first.report);
 });
 
 test("真实边界数据保持冻结的交点与 anchor 基线", () => {

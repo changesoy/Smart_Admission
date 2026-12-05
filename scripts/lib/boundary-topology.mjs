@@ -26,7 +26,7 @@ const featureMapOf = (features) =>
     (features.features ?? []).map((feature) => [feature.properties.featureId, feature]),
   );
 
-const prepareIntersections = (features) => {
+const prepareIntersections = (features, { generatedAt = null } = {}) => {
   const originalProperties = new Map(
     (features.features ?? []).map((feature) => [
       feature.properties.featureId,
@@ -48,7 +48,12 @@ const prepareIntersections = (features) => {
       (feature) => (feature.properties.lifecycle ?? "active") === "active",
     ),
   };
-  const built = buildIntersections(activeInput, { tol: 3, candidate: 10, clusterM: 1 });
+  const built = buildIntersections(activeInput, {
+    tol: 3,
+    candidate: 10,
+    clusterM: 1,
+    generatedAt,
+  });
   built.roads.features.forEach((feature) => {
     feature.properties = originalProperties.get(feature.properties.featureId);
   });
@@ -309,9 +314,10 @@ const groupNearbyIntersections = (candidates, radiusM, featureMap) => {
 export const buildBoundaryTopologyPlan = ({
   features,
   anchorRadiusMeters = DEFAULT_ANCHOR_RADIUS_METERS,
+  generatedAt = null,
 }) => {
   const before = discoverConnectionCandidates({ features });
-  const prepared = prepareIntersections(features);
+  const prepared = prepareIntersections(features, { generatedAt });
   const preparedFeatures = prepared.roads;
   const placementRemap = buildPlacementRemap(features, preparedFeatures);
   const after = discoverConnectionCandidates({ features: preparedFeatures });

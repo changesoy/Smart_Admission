@@ -35,7 +35,11 @@ if (!Number.isFinite(anchorRadiusMeters) || anchorRadiusMeters <= 0) {
 
 const raw = fs.readFileSync(featuresPath);
 const features = JSON.parse(raw.toString("utf8"));
-const result = buildBoundaryTopologyPlan({ features, anchorRadiusMeters });
+const result = buildBoundaryTopologyPlan({
+  features,
+  anchorRadiusMeters,
+  generatedAt: new Date().toISOString(),
+});
 const report = {
   ...result.report,
   source: {

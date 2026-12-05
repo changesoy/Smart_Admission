@@ -34,7 +34,7 @@ const round7 = (v) => Number(v.toFixed(7));
  */
 export function buildNetwork(
   roadsGeoJson,
-  { tol = 3, candidate = 10, clusterM = 1 } = {},
+  { tol = 3, candidate = 10, clusterM = 1, generatedAt = null } = {},
 ) {
   const roads = roadsGeoJson;
   const TOL = tol;
@@ -510,7 +510,7 @@ export function buildNetwork(
     .map((f) => f.name);
 
   const report = {
-    generatedAt: new Date().toISOString(),
+    generatedAt,
     source: {
       file: null,
       sha256: null,
