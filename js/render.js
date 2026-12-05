@@ -12,7 +12,9 @@
  *   renderNoMatch()             - 渲染"未匹配学区"提示
  *   renderDefaultResultTip()    - 渲染默认引导提示
  *   renderError(message)        - 渲染加载错误状态
- *   setBoundaryNotice()         - 渲染网站说明/免责声明
+ *   setBoundaryNotice()         - 渲染网站说明与状态标签含义
+ *   dataStatusBadge(status)     - 资料核验状态标签
+ *   accuracyBadge(accuracy)     - 边界精度状态标签
  *   safeText(value)             - XSS 安全的文本转义工具
  *
  * 数据格式:
@@ -125,6 +127,35 @@ const RenderService = (() => {
     legacy: { label: "待补线", cls: "text-bg-secondary" },
   };
 
+  /** 资料核验状态:用于在结果中直接区分官方来源、已核验与待核验内容 */
+  const DATA_STATUS_BADGES = {
+    official: { label: "官方来源", cls: "text-bg-success" },
+    verified: { label: "已核验", cls: "text-bg-success" },
+    estimated: { label: "待核验", cls: "text-bg-warning" },
+    disputed: { label: "有争议", cls: "text-bg-danger" },
+  };
+
+  /** 边界精度状态:说明几何是人工绘制、按边界派生还是实测 */
+  const ACCURACY_BADGES = {
+    manualApproximation: { label: "人工绘制", cls: "text-bg-warning" },
+    "boundary-derived": { label: "边界派生", cls: "text-bg-info" },
+    surveyed: { label: "实测边界", cls: "text-bg-success" },
+  };
+
+  /** 根据状态字典生成标签,未知状态不渲染 */
+  const renderBadge = (badges, key) => {
+    const badge = badges[key];
+    return badge
+      ? `<span class="badge ${badge.cls}">${badge.label}</span>`
+      : "";
+  };
+
+  /** 资料核验状态标签 */
+  const dataStatusBadge = (status) => renderBadge(DATA_STATUS_BADGES, status);
+
+  /** 边界精度状态标签 */
+  const accuracyBadge = (accuracy) => renderBadge(ACCURACY_BADGES, accuracy);
+
   /** 渲染单个学区的详情块:学区名+招生范围+对应学校+关联政策+历年调整记录 */
   const renderZoneBlock = (feature, ctx) => {
     const props = feature.properties;
@@ -148,7 +179,16 @@ const RenderService = (() => {
 
     let html = "";
     html += `<div class="result-zone-name"><i class="bi bi-bookmark-fill text-warning"></i> ${safeText(displayName)}</div>`;
-    html += `<div class="text-muted small mb-2">信息来源年份:${safeText(props.year)}</div>`;
+    html += `<div class="result-meta">`;
+    if (props.sourceName) {
+      html += `<span class="result-meta-item"><i class="bi bi-journal-text"></i>${safeText(props.sourceName)}</span>`;
+    }
+    if (props.year) {
+      html += `<span class="result-meta-item">${safeText(props.year)}年</span>`;
+    }
+    html += dataStatusBadge(props.dataStatus);
+    html += accuracyBadge(props.geometryAccuracy);
+    html += `</div>`;
 
     html += `<div class="result-section-title">招生范围说明</div>`;
     html += `<div class="small">${safeText(props.description)}</div>`;
@@ -180,17 +220,25 @@ const RenderService = (() => {
     }
 
     html += `<div class="result-section-title">对应学校</div>`;
-    html += `<div class="zone-school-card">`;
-    html += `<div class="zone-meta-grid">`;
-    html += `<div><span>学校地址：</span><strong>${safeText(school ? school.address : "—")}</strong></div>`;
-    html += `<div><span>联系电话：</span><strong>${safeText(school ? school.phone : "—")}</strong></div>`;
-    html += `<div><span>所属区县：</span><strong>${safeText(school ? school.district : "—")}</strong></div>`;
-    html += `<div><span>学校类型：</span><strong>${safeText(school ? school.type : "—")}</strong></div>`;
-    html += `</div>`;
-    if (school && school.website) {
-      html += `<div class="zone-school-website"><i class="bi bi-globe"></i><a href="${safeUrl(school.website)}" target="_blank" rel="noopener noreferrer">学校官网</a></div>`;
+    if (!school) {
+      html += `<div class="text-muted small">暂未关联学校信息</div>`;
+    } else {
+      html += `<div class="zone-school-card">`;
+      html += `<div class="zone-school-name">${safeText(school.name)}${dataStatusBadge(school.dataStatus)}</div>`;
+      html += `<div class="zone-meta-grid">`;
+      html += `<div><span>学校地址：</span><strong>${safeText(school.address)}</strong></div>`;
+      html += `<div><span>联系电话：</span><strong>${safeText(school.phone)}</strong></div>`;
+      html += `<div><span>所属区县：</span><strong>${safeText(school.district)}</strong></div>`;
+      html += `<div><span>学校类型：</span><strong>${safeText(school.type)}</strong></div>`;
+      html += `</div>`;
+      if (school.sourceName) {
+        html += `<div class="zone-school-source small text-muted"><i class="bi bi-journal-text"></i> 资料来源：${safeText(school.sourceName)}</div>`;
+      }
+      if (school.website) {
+        html += `<div class="zone-school-website"><i class="bi bi-globe"></i><a href="${safeUrl(school.website)}" target="_blank" rel="noopener noreferrer">学校官网</a></div>`;
+      }
+      html += `</div>`;
     }
-    html += `</div>`;
 
     html += `<div class="result-section-title">关联政策</div>`;
     if (relatedPolicies.length === 0) {
@@ -278,20 +326,19 @@ const RenderService = (() => {
     }
   };
 
-  /** 渲染网站说明/免责声明区块 */
+  /** 渲染网站说明:项目身份、资料来源与状态标签含义 */
   const setBoundaryNotice = () => {
     const container = document.getElementById("boundaryNotice");
     if (!container) return;
     container.innerHTML =
       `<div class="boundary-notice">` +
       `<ul>` +
-      `<li>本网站为泰安市泰山区义务教育入学信息公示平台，旨在为家长提供便捷的入学信息查询服务。</li>` +
-      `<li>网站提供学区查询、学校信息、招生政策、入学条件自查等服务。</li>` +
-      `<li>学区划分信息根据泰山区教育和体育局发布的招生政策编制。</li>` +
-      `<li>入学条件自查根据政策规则提示需要核验的条件与建议准备的材料，不预测录取概率。</li>` +
-      `<li>常见问题解答涵盖入学过程中的各类常见疑问，帮助家长顺利完成报名。</li>` +
-      `<li>留言建议功能为家长提供咨询反馈渠道，您的建议将有助于我们改进服务。</li>` +
-      `<li>最终入学政策以教育主管部门官方发布为准。</li>` +
+      `<li>本站由智慧入学·学区治理课题组维护，汇总泰山区义务教育入学相关的公开政策、学校信息和学区资料。</li>` +
+      `<li>政策卡片标注发布机构、发布日期与原文链接；学区与学校结果标注资料来源、适用年份和核验状态。</li>` +
+      `<li><span class="badge text-bg-success">官方来源</span> / <span class="badge text-bg-success">已核验</span> 表示资料有公开文件或政策依据；<span class="badge text-bg-warning">待核验</span> 表示仍为人工整理或近似内容。</li>` +
+      `<li>入学条件自查依据当年招生工作方案提示需核验的条件和建议材料，不预测录取结果。</li>` +
+      `<li>联系方式来自公开资料；本机记录只保存在当前浏览器，不会发送到任何单位。</li>` +
+      `<li>地址或情形无法判定时，请通过下方联系方式或教育主管部门确认。</li>` +
       `</ul>` +
       `</div>`;
   };
@@ -304,6 +351,8 @@ const RenderService = (() => {
     renderDefaultResultTip,
     renderError,
     setBoundaryNotice,
+    dataStatusBadge,
+    accuracyBadge,
     safeText,
     safeUrl,
   };

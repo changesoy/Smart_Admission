@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "智慧入学信息公示平台",
+  "description": "泰山区义务教育入学信息辅助查询",
   "scripts": {
     "dev": "vite",
     "ui": "vite --open /tools/index.html",

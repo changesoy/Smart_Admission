@@ -3,8 +3,8 @@
  *
  * ⚠️ 修改前必读: CONTRIBUTING.md
  *
- * 功能: 定义智慧入学平台所有组件的视觉样式,包括导航栏、统计卡片、
- *       地图容器、结果面板、政策卡片、入学自查、FAQ、政民互动、
+ * 功能: 定义泰山区义务教育入学信息辅助查询所有组件的视觉样式,包括导航栏、统计卡片、
+ *       地图容器、结果面板、政策卡片、入学自查、FAQ、联系方式与本机记录、
  *       搜索建议、政策对比等模块的布局和交互效果。
  *
  * 设计规范:
@@ -357,6 +357,67 @@ body {
   display: inline-block;
 }
 
+/* 结果中的资料来源与核验状态 */
+.result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.result-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.result-meta .badge,
+.zone-school-name .badge,
+.faq-meta .badge {
+  font-weight: 500;
+}
+
+/* 对应学校信息 */
+.zone-school-card {
+  padding: 0.9rem;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg-color);
+}
+
+.zone-school-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.zone-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.35rem 0.75rem;
+  font-size: 0.88rem;
+}
+
+.zone-meta-grid span {
+  color: var(--text-secondary);
+}
+
+.zone-school-source {
+  margin-top: 0.5rem;
+}
+
+.zone-school-website {
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+}
+
 .result-section-title {
   color: var(--primary-color);
   font-weight: 700;
@@ -697,6 +758,17 @@ body {
   margin-bottom: 0.75rem;
 }
 
+/* FAQ 来源与核验状态 */
+.faq-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin-top: -0.25rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
 .faq-related {
   margin-top: 1rem;
   padding-top: 1rem;
@@ -822,7 +894,7 @@ body {
   }
 }
 
-/* ========== 政民互动 ========== */
+/* ========== 联系方式与本机记录 ========== */
 .contact-section-title {
   color: var(--primary-color);
   font-weight: 700;
@@ -1452,7 +1524,7 @@ body {
   font-size: 0.8rem;
 }
 
-/* ========== 留言列表 ========== */
+/* ========== 本机记录列表 ========== */
 .contact-messages-list {
   max-height: 400px;
   overflow-y: auto;

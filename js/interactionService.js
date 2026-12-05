@@ -1,10 +1,10 @@
 /**
- * interactionService.js - 政民互动服务
+ * interactionService.js - 联系方式与本机记录服务
  *
  * ⚠️ 修改前必读: CONTRIBUTING.md
  *
- * 功能: 渲染联系信息卡片,提供在线留言表单(含字数统计和分类选择),
- *       留言数据持久化到 localStorage,支持 Toast 提示。
+ * 功能: 渲染联系信息卡片,提供本机记录表单(含字数统计和分类选择),
+ *       记录仅持久化到当前浏览器的 localStorage,支持 Toast 提示。
  *
  * 关键接口:
  *   init(data) - 初始化,接收完整数据对象(使用 data.contacts)
@@ -19,7 +19,7 @@ const InteractionService = (() => {
   const STORAGE_KEY = "sa_messages_v1";
   let _contacts = [];
 
-  /** 初始化:渲染联系卡片、绑定留言表单、渲染留言列表 */
+  /** 初始化:渲染联系卡片、绑定本机记录表单、渲染记录列表 */
   const init = (data) => {
     _contacts = data.contacts || [];
     renderContacts();
@@ -61,7 +61,7 @@ const InteractionService = (() => {
     el.innerHTML = html;
   };
 
-  /** 绑定留言表单:字数统计、提交按钮、保存到 localStorage */
+  /** 绑定本机记录表单:字数统计、保存按钮,写入 localStorage */
   const bindMessageForm = () => {
     const content = document.getElementById("msgContent");
     const counter = document.querySelector(".contact-message-counter");
@@ -83,7 +83,7 @@ const InteractionService = (() => {
         ).trim();
 
         if (!contentText) {
-          alert("请填写留言内容");
+          alert("请先填写记录内容");
           return;
         }
 
@@ -98,7 +98,7 @@ const InteractionService = (() => {
         const list = loadMessages();
         list.unshift(msg);
         if (!saveMessages(list)) {
-          showToast("留言保存失败：浏览器可能禁止本地存储");
+          showToast("保存失败：浏览器可能禁止本地存储");
           return;
         }
 
@@ -108,12 +108,12 @@ const InteractionService = (() => {
 
         renderMessages();
 
-        showToast("留言已提交");
+        showToast("已保存到本机");
       });
     }
   };
 
-  /** 渲染留言列表,从 localStorage 读取 */
+  /** 渲染本机记录列表,从 localStorage 读取 */
   const renderMessages = () => {
     const el = document.getElementById("messageList");
     if (!el) return;
@@ -122,7 +122,7 @@ const InteractionService = (() => {
     if (!list.length) {
       el.innerHTML =
         `<div class="contact-message-empty">` +
-        `<i class="bi bi-inbox"></i><div>暂无留言,您可以是第一个留言的人</div>` +
+        `<i class="bi bi-inbox"></i><div>暂无本机记录</div>` +
         `</div>`;
       return;
     }
@@ -143,7 +143,7 @@ const InteractionService = (() => {
     el.innerHTML = html;
   };
 
-  /** 从 localStorage 加载留言列表,解析失败返回空数组 */
+  /** 从 localStorage 加载本机记录,解析失败返回空数组 */
   const loadMessages = () => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -153,7 +153,7 @@ const InteractionService = (() => {
     }
   };
 
-  /** 将留言列表保存到 localStorage,成功返回 true,失败返回 false */
+  /** 将本机记录保存到 localStorage,成功返回 true,失败返回 false */
   const saveMessages = (list) => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));

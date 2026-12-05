@@ -138,6 +138,15 @@ const FaqService = (() => {
       html += `</div>`;
       html += `<div class="faq-answer" id="faq-answer-${safe(faq.faqId)}">`;
       html += `<p>${safe(faq.answer)}</p>`;
+      const status = RenderService.dataStatusBadge(faq.dataStatus);
+      if (faq.sourceName || status) {
+        html += `<div class="faq-meta">`;
+        if (faq.sourceName) {
+          html += `<span>来源：${safe(faq.sourceName)}</span>`;
+        }
+        html += status;
+        html += `</div>`;
+      }
       if (faq.relatedFaqIds && faq.relatedFaqIds.length > 0) {
         html += renderRelatedFaqs(faq.relatedFaqIds);
       }
