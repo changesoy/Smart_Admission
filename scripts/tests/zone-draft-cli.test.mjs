@@ -187,6 +187,81 @@ test("import-zone-draft：--write 只替换 edgeRefs，保留原格式与未改�
   }
 });
 
+test("import-zone-draft：--force 可覆盖业务性错误并写入", () => {
+  const workspace = makeWorkspace();
+  try {
+    const softEdges = structuredClone(edgesFile);
+    softEdges.edges.find((edge) => edge.edgeId === "be_0000003").boundaryEligible = false;
+    const softEdgesPath = path.join(workspace.dir, "edges-soft.json");
+    fs.writeFileSync(softEdgesPath, JSON.stringify(softEdges), "utf-8");
+    const args = (extra) => [
+      workspace.draftPath,
+      "--zone-specs",
+      workspace.zoneSpecsPath,
+      "--nodes",
+      path.join(MOCK, "network_nodes.json"),
+      "--edges",
+      softEdgesPath,
+      "--features",
+      path.join(MOCK, "boundary_features.geojson"),
+      ...extra,
+    ];
+
+    const blocked = run("import-zone-draft.mjs", [
+      ...args(["--write", "--confirm", "draft_zone_900_20261117_01"]),
+    ]);
+    assert.equal(blocked.status, 1, blocked.stderr);
+    assert.match(blocked.stderr, /可覆盖错误/);
+    assert.equal(fs.readFileSync(workspace.zoneSpecsPath, "utf-8"), workspace.specsText);
+
+    const reportPath = path.join(workspace.dir, "force-report.json");
+    const forced = run("import-zone-draft.mjs", [
+      ...args([
+        "--write",
+        "--confirm",
+        "draft_zone_900_20261117_01",
+        "--force",
+        "--report",
+        reportPath,
+      ]),
+    ]);
+    assert.equal(forced.status, 0, forced.stderr);
+    assert.notEqual(fs.readFileSync(workspace.zoneSpecsPath, "utf-8"), workspace.specsText);
+
+    const report = readJson(reportPath);
+    assert.equal(report.force, true);
+    assert.deepEqual(report.hardErrors, []);
+    assert.ok(report.overriddenErrors.length > 0);
+    assert.match(report.overriddenErrors[0].message, /不可作为学区边界/);
+  } finally {
+    fs.rmSync(workspace.dir, { recursive: true, force: true });
+  }
+});
+
+test("import-zone-draft：--force 不能覆盖断链或未闭合", () => {
+  const workspace = makeWorkspace();
+  try {
+    const draft = buildDraft("readyForReview");
+    draft.rings[0].steps[1].edgeRefs[0].direction = "reverse";
+    const brokenPath = path.join(workspace.dir, "broken.json");
+    fs.writeFileSync(brokenPath, serializeDraft(draft), "utf-8");
+
+    const result = run("import-zone-draft.mjs", [
+      brokenPath,
+      ...commonArgs(workspace),
+      "--write",
+      "--confirm",
+      "draft_zone_900_20261117_01",
+      "--force",
+    ]);
+    assert.equal(result.status, 1, result.stderr);
+    assert.match(result.stderr, /不可覆盖错误/);
+    assert.equal(fs.readFileSync(workspace.zoneSpecsPath, "utf-8"), workspace.specsText);
+  } finally {
+    fs.rmSync(workspace.dir, { recursive: true, force: true });
+  }
+});
+
 test("import-zone-draft：非 readyForReview 草稿退出 1 且不写文件", () => {
   const workspace = makeWorkspace();
   try {

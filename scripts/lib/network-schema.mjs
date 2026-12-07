@@ -180,7 +180,8 @@ export const createReport = () => {
   return {
     errors,
     warnings,
-    error: (section, message) => errors.push({ section, message }),
+    error: (section, message, code = null) =>
+      errors.push(code ? { section, message, code } : { section, message }),
     warn: (section, message) => warnings.push({ section, message }),
   };
 };

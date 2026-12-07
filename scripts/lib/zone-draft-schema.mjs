@@ -28,6 +28,7 @@ export const DRAFT_OPERATION_TYPES = [
   "selectEdge",
   "unselectEdge",
   "reverseEdge",
+  "reverseStep",
   "clearStep",
   "clearRing",
 ];
@@ -301,8 +302,12 @@ export const validateZoneDraft = (draft, context = {}) => {
       if (ring.role === "hole" && formalStepMap.get(step.stepId)?.side === "排除") {
         report.error(section, `${stepLabel} 为排除步骤，不得放入 hole 环`);
       }
-      if (status !== "editing" && step.edgeRefs.length === 0) {
-        report.error(section, `${stepLabel} 未绑定边`);
+      const isNote = formalStepMap.get(step.stepId)?.side === "说明";
+      if (isNote && step.edgeRefs.length > 0) {
+        report.error(section, `${stepLabel} 为说明步骤，不得绑定边`);
+      }
+      if (status !== "editing" && !isNote && step.edgeRefs.length === 0) {
+        report.error(section, `${stepLabel} 未绑定边`, "UNBOUND_STEP");
       }
 
       step.edgeRefs.forEach((ref, refIndex) => {
@@ -334,10 +339,18 @@ export const validateZoneDraft = (draft, context = {}) => {
           return;
         }
         if (edge.lifecycle !== "active") {
-          report.error(section, `${refLabel} 边 ${ref.edgeId} 生命周期为 ${edge.lifecycle}`);
+          report.error(
+            section,
+            `${refLabel} 边 ${ref.edgeId} 生命周期为 ${edge.lifecycle}`,
+            "EDGE_NOT_ACTIVE",
+          );
         }
         if (edge.boundaryEligible !== true) {
-          report.error(section, `${refLabel} 边 ${ref.edgeId} 不可作为学区边界`);
+          report.error(
+            section,
+            `${refLabel} 边 ${ref.edgeId} 不可作为学区边界`,
+            "EDGE_NOT_BOUNDARY",
+          );
         }
 
         const forward = ref.direction === "forward";
@@ -348,12 +361,17 @@ export const validateZoneDraft = (draft, context = {}) => {
           const node = nodeMap.get(nodeId);
           if (!node) return;
           if (node.lifecycle && node.lifecycle !== "active") {
-            report.error(section, `${refLabel} 经过的节点 ${nodeId} 已退役`);
+            report.error(
+              section,
+              `${refLabel} 经过的节点 ${nodeId} 已退役`,
+              "NODE_RETIRED",
+            );
           }
           if (node.connectionType && node.connectionType !== "connected") {
             report.error(
               section,
               `${refLabel} 经过的节点 ${nodeId} 不可通行（${node.connectionType}）`,
+              "NODE_NOT_CONNECTED",
             );
           }
         });
@@ -362,9 +380,12 @@ export const validateZoneDraft = (draft, context = {}) => {
       });
     });
 
+    const bindableSteps = ring.steps.filter(
+      (step) => formalStepMap.get(step.stepId)?.side !== "说明",
+    );
     const allBound =
-      ring.steps.length > 0 &&
-      ring.steps.every((step) => (step.edgeRefs ?? []).length > 0);
+      bindableSteps.length > 0 &&
+      bindableSteps.every((step) => (step.edgeRefs ?? []).length > 0);
     const allResolved = allBound && segments.every(Boolean);
     if (allResolved) {
       for (let index = 1; index < segments.length; index += 1) {
@@ -455,3 +476,14 @@ export const validateZoneDraft = (draft, context = {}) => {
 
   return report;
 };
+
+/** 允许人工用 --force 覆盖的业务性错误；结构、几何与格式错误不在其中 */
+export const SOFT_ERROR_CODES = new Set([
+  "UNBOUND_STEP",
+  "EDGE_NOT_ACTIVE",
+  "EDGE_NOT_BOUNDARY",
+  "NODE_RETIRED",
+  "NODE_NOT_CONNECTED",
+]);
+
+export const isOverridableError = (error) => SOFT_ERROR_CODES.has(error?.code);

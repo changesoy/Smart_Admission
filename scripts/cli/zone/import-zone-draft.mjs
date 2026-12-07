@@ -24,7 +24,7 @@ import {
   findSelfIntersections,
   ringMetrics,
 } from "../../lib/draft-core.mjs";
-import { validateZoneDraft } from "../../lib/zone-draft-schema.mjs";
+import { isOverridableError, validateZoneDraft } from "../../lib/zone-draft-schema.mjs";
 import { serializeJson } from "../../lib/network-generator-core.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -50,6 +50,7 @@ const USAGE = `学区草稿导入
   --zones-geojson <path> 现有环几何，默认 ${DEFAULTS.zonesGeojson}（缺失时差异报告为空）
   --report <path>        差异报告输出
   --confirm <draftId>    --write 时必填，必须与草稿 draftId 完全一致
+  --force                允许覆盖业务性错误后写入；断链、未闭合、结构错误不可覆盖
   --write                实际写入 zone_specs；缺省为 dry-run
   --help                 打印本说明
 
@@ -66,6 +67,7 @@ const parseArgs = (argv) => {
     report: null,
     confirm: null,
     write: false,
+    force: false,
     help: false,
   };
   const valueFlags = new Map([
@@ -81,6 +83,10 @@ const parseArgs = (argv) => {
     const arg = argv[index];
     if (arg === "--write") {
       options.write = true;
+      continue;
+    }
+    if (arg === "--force") {
+      options.force = true;
       continue;
     }
     if (arg === "--help" || arg === "-h") {
@@ -432,6 +438,9 @@ const main = () => {
     });
   });
 
+  const overridableErrors = errors.filter(isOverridableError);
+  const hardErrors = errors.filter((error) => !isOverridableError(error));
+
   const report = {
     draftId: draft.draftId,
     zoneId: draft.zoneId,
@@ -439,6 +448,7 @@ const main = () => {
     status: draft.status,
     importedAt: draft.updatedAt,
     write: options.write,
+    force: options.force,
     stepsUpdated: stepRefs.size,
     rings: geometryRings,
     sharedEdges: [...sharedEdges.entries()].map(([edgeId, usedBy]) => ({
@@ -446,6 +456,9 @@ const main = () => {
       usedBy,
     })),
     errors,
+    hardErrors,
+    overridableErrors,
+    overriddenErrors: options.force ? overridableErrors : [],
     warnings,
   };
 
@@ -453,15 +466,30 @@ const main = () => {
   errors.forEach(({ section, message }) => console.error(`错误 [${section}] ${message}`));
   warnings.forEach(({ section, message }) => console.warn(`警告 [${section}] ${message}`));
 
-  if (errors.length > 0) {
+  const failed =
+    hardErrors.length > 0 || (overridableErrors.length > 0 && !options.force);
+  if (failed) {
     console.log(reportText);
-    console.error(`导入失败：${errors.length} 个错误，未写入任何文件`);
+    console.error(
+      `导入失败：${hardErrors.length} 个不可覆盖错误，${overridableErrors.length} 个可覆盖错误，未写入任何文件`,
+    );
+    if (hardErrors.length === 0 && overridableErrors.length > 0) {
+      console.error("如需人工强制写入，请追加 --force 并配合 --confirm 再次执行");
+    }
     if (options.report) {
       const target = resolve(options.report);
       fs.mkdirSync(path.dirname(target), { recursive: true });
       fs.writeFileSync(target, reportText, "utf-8");
     }
     process.exit(1);
+  }
+
+  if (overridableErrors.length > 0) {
+    console.warn(
+      `已按 --force 覆盖 ${overridableErrors.length} 个业务性错误：${overridableErrors
+        .map((error) => error.message)
+        .join("；")}`,
+    );
   }
 
   let patched;
@@ -476,7 +504,11 @@ const main = () => {
   if (!options.write) {
     console.log(reportText);
     console.error(
-      `dry-run：将更新 ${stepRefs.size} 个步骤的 edgeRefs；未修改 ${options.zoneSpecs}`,
+      `dry-run：将更新 ${stepRefs.size} 个步骤的 edgeRefs；未修改 ${options.zoneSpecs}${
+        overridableErrors.length > 0
+          ? `；已按 --force 忽略 ${overridableErrors.length} 个业务性错误`
+          : ""
+      }`,
     );
     if (options.report) {
       const target = resolve(options.report);
@@ -500,8 +532,13 @@ const main = () => {
 
   console.log(reportText);
   console.error(
-    `已导入 ${draft.draftId}：更新 ${stepRefs.size} 个步骤的 edgeRefs；` +
-      `${options.zoneSpecs} 已原子替换`,
+    `已导入 ${draft.draftId}：更新 ${stepRefs.size} 个步骤的 edgeRefs；${
+      options.zoneSpecs
+    } 已原子替换${
+      overridableErrors.length > 0
+        ? `；已按 --force 忽略 ${overridableErrors.length} 个业务性错误`
+        : ""
+    }`,
   );
   process.exit(0);
 };
