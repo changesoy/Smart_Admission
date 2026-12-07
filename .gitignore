@@ -7,6 +7,10 @@ reports/*
 !reports/*.html
 !reports/assets/
 !reports/assets/**
+# 学区预览（本地调试，不入库）
+/tools/zone-preview.html
+/scripts/cli/zone/derive-zone-preview.mjs
+/scripts/lib/zone-preview-derive.mjs
 .venv/
 .env
 storage/
