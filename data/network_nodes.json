@@ -1976,7 +1976,7 @@
         }
       ],
       "derivationType": "featureEndpoint",
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
       "supersededBy": [],
@@ -1996,7 +1996,7 @@
         }
       ],
       "derivationType": "featureEndpoint",
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
       "supersededBy": [],
@@ -2929,7 +2929,12 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000001",
+        "bn_000003",
+        "bn_000036",
+        "bn_000091"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -2977,7 +2982,7 @@
         }
       ],
       "derivationType": "geometryIntersection",
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
       "supersededBy": [],
@@ -3027,7 +3032,7 @@
         }
       ],
       "derivationType": "geometryIntersection",
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
       "supersededBy": [],
@@ -3377,7 +3382,7 @@
         }
       ],
       "derivationType": "geometryIntersection",
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
       "supersededBy": [],
@@ -3784,7 +3789,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000016"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -4034,7 +4041,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000028"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -4109,7 +4118,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000020"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -4332,7 +4343,7 @@
         }
       ],
       "derivationType": "geometryIntersection",
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
       "supersededBy": [],
@@ -4382,7 +4393,7 @@
         }
       ],
       "derivationType": "geometryIntersection",
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
       "supersededBy": [],
@@ -4432,9 +4443,11 @@
         }
       ],
       "derivationType": "geometryIntersection",
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000137"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -4534,7 +4547,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000027"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -4657,9 +4672,11 @@
         }
       ],
       "derivationType": "geometryIntersection",
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000138"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -4784,7 +4801,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000120"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -4834,7 +4853,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000100"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -4859,7 +4880,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000076"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -4959,7 +4982,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000088"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -4984,7 +5009,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000107"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5059,7 +5086,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000089"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5134,7 +5163,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000133"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5184,7 +5215,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000030"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5209,7 +5242,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000031"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5234,7 +5269,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000111"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5259,7 +5296,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000072"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5284,7 +5323,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000065"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5309,7 +5350,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000070"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5334,7 +5377,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000108"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5384,7 +5429,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000074"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5409,7 +5456,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000127"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5439,7 +5488,10 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000080",
+        "bn_000128"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5464,7 +5516,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000083"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5539,7 +5593,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000033"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5714,7 +5770,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000034"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5839,7 +5897,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000069"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5889,7 +5949,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000055"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5964,7 +6026,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000112"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -5989,7 +6053,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000090"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6014,7 +6080,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000064"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6039,7 +6107,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000136"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6064,7 +6134,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000119"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6089,7 +6161,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000084"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6114,7 +6188,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000081"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6214,7 +6290,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000071"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6264,7 +6342,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000115"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6289,7 +6369,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000135"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6314,7 +6396,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000092"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6339,7 +6423,10 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000040",
+        "bn_000132"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6389,7 +6476,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000117"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6489,7 +6578,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000097"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6614,7 +6705,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000103"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6664,7 +6757,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000066"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6714,7 +6809,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000073"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6789,7 +6886,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000049"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6864,7 +6963,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000050"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -6939,7 +7040,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000051"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7062,9 +7165,11 @@
         }
       ],
       "derivationType": "geometryIntersection",
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000052"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7089,7 +7194,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000116"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7114,7 +7221,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000053"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7189,7 +7298,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000054"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7214,7 +7325,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000079"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7264,7 +7377,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000102"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7289,7 +7404,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000057"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7389,7 +7506,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000106"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7414,7 +7533,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000129"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7464,7 +7585,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000126"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7587,7 +7710,7 @@
         }
       ],
       "derivationType": "geometryIntersection",
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
       "supersededBy": [],
@@ -7614,7 +7737,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000093"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7637,7 +7762,7 @@
         }
       ],
       "derivationType": "geometryIntersection",
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
       "supersededBy": [],
@@ -7664,7 +7789,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000122"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7689,7 +7816,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000101"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7739,7 +7868,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000110"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7789,7 +7920,9 @@
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "bn_000121"
+      ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
       "retiredAt": null
@@ -7862,7 +7995,7 @@
         }
       ],
       "derivationType": "geometryIntersection",
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
       "supersededBy": [],

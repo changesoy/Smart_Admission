@@ -1663,7 +1663,7 @@
       "toVertexIndex": 40,
       "lengthM": 1565.4,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000002"
@@ -1682,7 +1682,7 @@
       "toVertexIndex": 63,
       "lengthM": 445.3,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000002"
@@ -1777,7 +1777,7 @@
       "toVertexIndex": 14,
       "lengthM": 1333,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000003"
@@ -1796,7 +1796,7 @@
       "toVertexIndex": 17,
       "lengthM": 952.1,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000003"
@@ -2043,7 +2043,7 @@
       "toVertexIndex": 121,
       "lengthM": 1731,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000007"
@@ -2062,7 +2062,7 @@
       "toVertexIndex": 129,
       "lengthM": 1085.9,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000007"
@@ -2803,7 +2803,7 @@
       "toVertexIndex": 99,
       "lengthM": 507.5,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000010"
@@ -2822,7 +2822,7 @@
       "toVertexIndex": 102,
       "lengthM": 519.9,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000010"
@@ -2955,7 +2955,7 @@
       "toVertexIndex": 18,
       "lengthM": 625,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000011"
@@ -2974,7 +2974,7 @@
       "toVertexIndex": 35,
       "lengthM": 1538.1,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000011"
@@ -3050,7 +3050,7 @@
       "toVertexIndex": 42,
       "lengthM": 3694.7,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000012"
@@ -3069,7 +3069,7 @@
       "toVertexIndex": 44,
       "lengthM": 229.3,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000012"
@@ -3335,7 +3335,7 @@
       "toVertexIndex": 53,
       "lengthM": 663.1,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000014"
@@ -3354,7 +3354,7 @@
       "toVertexIndex": 66,
       "lengthM": 327.5,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000014"
@@ -5862,7 +5862,7 @@
       "toVertexIndex": 63,
       "lengthM": 1043.9,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000026"
@@ -7532,7 +7532,7 @@
       "toVertexIndex": 69,
       "lengthM": 501.8,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000046"
@@ -7551,7 +7551,7 @@
       "toVertexIndex": 91,
       "lengthM": 557,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000046"
@@ -7645,8 +7645,8 @@
       "fromVertexIndex": 0,
       "toVertexIndex": 24,
       "lengthM": 4645.7,
-      "boundaryEligible": false,
-      "verificationStatus": "disputed",
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000048"
@@ -7664,8 +7664,8 @@
       "fromVertexIndex": 24,
       "toVertexIndex": 28,
       "lengthM": 765.9,
-      "boundaryEligible": false,
-      "verificationStatus": "disputed",
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000048"
@@ -7683,8 +7683,8 @@
       "fromVertexIndex": 28,
       "toVertexIndex": 38,
       "lengthM": 2286.4,
-      "boundaryEligible": false,
-      "verificationStatus": "disputed",
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000048"
@@ -7702,8 +7702,8 @@
       "fromVertexIndex": 38,
       "toVertexIndex": 44,
       "lengthM": 1190.1,
-      "boundaryEligible": false,
-      "verificationStatus": "disputed",
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000048"
@@ -7721,8 +7721,8 @@
       "fromVertexIndex": 44,
       "toVertexIndex": 53,
       "lengthM": 1495.5,
-      "boundaryEligible": false,
-      "verificationStatus": "disputed",
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000048"
@@ -7740,8 +7740,8 @@
       "fromVertexIndex": 53,
       "toVertexIndex": 56,
       "lengthM": 231.1,
-      "boundaryEligible": false,
-      "verificationStatus": "disputed",
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000048"
@@ -8888,7 +8888,7 @@
       "toVertexIndex": 3,
       "lengthM": 459.6,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000068"
@@ -8907,7 +8907,7 @@
       "toVertexIndex": 5,
       "lengthM": 488,
       "boundaryEligible": true,
-      "verificationStatus": "disputed",
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000068"
@@ -9001,8 +9001,8 @@
       "fromVertexIndex": 0,
       "toVertexIndex": 5,
       "lengthM": 1605,
-      "boundaryEligible": false,
-      "verificationStatus": "disputed",
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000069"
@@ -9020,8 +9020,8 @@
       "fromVertexIndex": 5,
       "toVertexIndex": 7,
       "lengthM": 842,
-      "boundaryEligible": false,
-      "verificationStatus": "disputed",
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000069"
@@ -9039,8 +9039,8 @@
       "fromVertexIndex": 7,
       "toVertexIndex": 10,
       "lengthM": 2810.3,
-      "boundaryEligible": false,
-      "verificationStatus": "disputed",
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000069"
@@ -9058,8 +9058,8 @@
       "fromVertexIndex": 10,
       "toVertexIndex": 13,
       "lengthM": 692.3,
-      "boundaryEligible": false,
-      "verificationStatus": "disputed",
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000069"
@@ -9077,8 +9077,8 @@
       "fromVertexIndex": 13,
       "toVertexIndex": 14,
       "lengthM": 216.2,
-      "boundaryEligible": false,
-      "verificationStatus": "disputed",
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000069"
@@ -9096,8 +9096,8 @@
       "fromVertexIndex": 14,
       "toVertexIndex": 18,
       "lengthM": 509.6,
-      "boundaryEligible": false,
-      "verificationStatus": "disputed",
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
         "be_0000069"

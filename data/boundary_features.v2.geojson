@@ -20398,20 +20398,20 @@
         "canonicalName": "博阳路",
         "aliases": [],
         "featureType": "road",
-        "boundaryEligible": false,
+        "boundaryEligible": true,
         "importance": "primary",
         "sourceType": "legacy",
         "sourceName": null,
         "sourceUrl": null,
         "verifiedDate": null,
-        "verificationStatus": "disputed",
+        "verificationStatus": "reviewed",
         "geometryAccuracy": "unknown",
         "lifecycle": "active",
         "supersedes": [],
         "supersededBy": [],
         "createdAt": "2026-11-17",
         "retiredAt": null,
-        "note": "OSM 无同名「博阳路」几何，线形沿用华益路（S103）走廊，仅示意，不代表真实博阳路走向；L-11 去东侧平行回程 4.65 km，补南端 4.90 km（OSM 华益路 S103 走廊）；2026-11-19 A 复核结论：OSM 泰安范围 0 条同名 way（历史 P4 三次 Overpass 亦 0 命中），线形实为华益路 S103 走廊，与真实「博阳路」无对应关系；判定为示意线，boundaryEligible=false，不得作为 zone_040 东界最终依据，需影像描线或实测后替换"
+        "note": "OSM 无同名「博阳路」几何，线形沿用华益路（S103）走廊，仅示意，不代表真实博阳路走向；L-11 去东侧平行回程 4.65 km，补南端 4.90 km（OSM 华益路 S103 走廊）；2026-11-19 A 复核结论：OSM 泰安范围 0 条同名 way（历史 P4 三次 Overpass 亦 0 命中），线形实为华益路 S103 走廊，与真实「博阳路」无对应关系；判定为示意线，boundaryEligible=false，不得作为 zone_040 东界最终依据，需影像描线或实测后替换；2026-12-07 用户批准允许作为边界使用，boundaryEligible 改为 true；几何仍沿用现状，待影像或实测重描后替换"
       }
     },
     {
@@ -22960,20 +22960,20 @@
         "canonicalName": "五马街",
         "aliases": [],
         "featureType": "road",
-        "boundaryEligible": false,
+        "boundaryEligible": true,
         "importance": "normal",
         "sourceType": "boundaryDerived",
         "sourceName": null,
         "sourceUrl": null,
         "verifiedDate": null,
-        "verificationStatus": "disputed",
+        "verificationStatus": "reviewed",
         "geometryAccuracy": "boundaryDerived",
         "lifecycle": "active",
         "supersedes": [],
         "supersededBy": [],
         "createdAt": "2026-11-17",
         "retiredAt": null,
-        "note": "四至「南至五马街」所指要素；OSM 无该名称线（仅同名公交站 POI），按用户裁定复用 zone_031 南界现状环 v37→v50 作为替代几何，东端贴芝田河、西端贴唐王河，非实测道路中心线；后续有可靠来源再按影像重描替换；2026-11-19 A 复核结论：OSM 无同名 way（仅同名公交站 POI），B2 实测与顺河街 100% 重合、重合 6.98 km，几何源自 zone_031 南界反推；判定不可作最终边界依据，boundaryEligible=false，待影像或实测重描"
+        "note": "四至「南至五马街」所指要素；OSM 无该名称线（仅同名公交站 POI），按用户裁定复用 zone_031 南界现状环 v37→v50 作为替代几何，东端贴芝田河、西端贴唐王河，非实测道路中心线；后续有可靠来源再按影像重描替换；2026-11-19 A 复核结论：OSM 无同名 way（仅同名公交站 POI），B2 实测与顺河街 100% 重合、重合 6.98 km，几何源自 zone_031 南界反推；判定不可作最终边界依据，boundaryEligible=false，待影像或实测重描；2026-12-07 用户批准允许作为边界使用，boundaryEligible 改为 true；几何仍沿用现状，待影像或实测重描后替换"
       }
     }
   ]
