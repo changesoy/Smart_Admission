@@ -3241,11 +3241,11 @@
       ],
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
       "supersededBy": [],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-07"
     },
     {
       "nodeId": "bn_000152",
@@ -3266,11 +3266,11 @@
       ],
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
       "supersededBy": [],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-07"
     },
     {
       "nodeId": "bn_000153",
@@ -3291,11 +3291,11 @@
       ],
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
       "supersededBy": [],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-07"
     },
     {
       "nodeId": "bn_000154",
@@ -3316,11 +3316,11 @@
       ],
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
       "supersededBy": [],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-07"
     },
     {
       "nodeId": "bn_000155",
@@ -3341,11 +3341,11 @@
       ],
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
       "supersededBy": [],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-07"
     },
     {
       "nodeId": "bn_000156",
@@ -8062,6 +8062,131 @@
         "bn_000044",
         "bn_000131"
       ],
+      "supersededBy": [],
+      "createdAt": "2026-12-07",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000339",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "京沪铁路×万官大街",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 0,
+          "vertexIndex": 101
+        },
+        {
+          "featureId": "bf_000045",
+          "partIndex": 0,
+          "vertexIndex": 55
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-07",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000340",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "京沪铁路×泮河",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 0,
+          "vertexIndex": 117
+        },
+        {
+          "featureId": "bf_000011",
+          "partIndex": 0,
+          "vertexIndex": 8
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-07",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000341",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "京沪铁路×泮河大街",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 0,
+          "vertexIndex": 118
+        },
+        {
+          "featureId": "bf_000019",
+          "partIndex": 0,
+          "vertexIndex": 221
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-07",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000342",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "京沪铁路×望岳东路",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 0,
+          "vertexIndex": 167
+        },
+        {
+          "featureId": "bf_000052",
+          "partIndex": 0,
+          "vertexIndex": 21
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-07",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000343",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "京沪铁路×长城路",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 0,
+          "vertexIndex": 182
+        },
+        {
+          "featureId": "bf_000027",
+          "partIndex": 0,
+          "vertexIndex": 92
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
       "supersededBy": [],
       "createdAt": "2026-12-07",
       "retiredAt": null

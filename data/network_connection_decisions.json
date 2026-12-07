@@ -43,17 +43,17 @@
       "placements": [
         {
           "featureId": "bf_000004",
-          "partIndex": 1,
-          "vertexIndex": 186
+          "partIndex": 0,
+          "vertexIndex": 182
         },
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 91
+          "vertexIndex": 92
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "边界几何交点自动连通；2026-12-07 近邻交点裁定：京沪铁路平行线组只保留东侧 part 0 的交点，西侧 part 1 交点不再保留"
     },
     {
       "decisionId": "ncd_000004",
@@ -187,17 +187,17 @@
       "placements": [
         {
           "featureId": "bf_000004",
-          "partIndex": 1,
-          "vertexIndex": 171
+          "partIndex": 0,
+          "vertexIndex": 167
         },
         {
           "featureId": "bf_000052",
           "partIndex": 0,
-          "vertexIndex": 20
+          "vertexIndex": 21
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "边界几何交点自动连通；2026-12-07 近邻交点裁定：京沪铁路平行线组只保留东侧 part 0 的交点，西侧 part 1 交点不再保留"
     },
     {
       "decisionId": "ncd_000012",
@@ -691,17 +691,17 @@
       "placements": [
         {
           "featureId": "bf_000004",
-          "partIndex": 1,
-          "vertexIndex": 103
+          "partIndex": 0,
+          "vertexIndex": 101
         },
         {
           "featureId": "bf_000045",
           "partIndex": 0,
-          "vertexIndex": 56
+          "vertexIndex": 55
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "边界几何交点自动连通；2026-12-07 近邻交点裁定：京沪铁路平行线组只保留东侧 part 0 的交点，西侧 part 1 交点不再保留"
     },
     {
       "decisionId": "ncd_000040",
@@ -781,17 +781,17 @@
       "placements": [
         {
           "featureId": "bf_000004",
-          "partIndex": 1,
-          "vertexIndex": 123
+          "partIndex": 0,
+          "vertexIndex": 117
         },
         {
           "featureId": "bf_000011",
           "partIndex": 0,
-          "vertexIndex": 7
+          "vertexIndex": 8
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "边界几何交点自动连通；2026-12-07 近邻交点裁定：京沪铁路平行线组只保留东侧 part 0 的交点，西侧 part 1 交点不再保留"
     },
     {
       "decisionId": "ncd_000045",
@@ -799,17 +799,17 @@
       "placements": [
         {
           "featureId": "bf_000004",
-          "partIndex": 1,
-          "vertexIndex": 124
+          "partIndex": 0,
+          "vertexIndex": 118
         },
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 218
+          "vertexIndex": 221
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "边界几何交点自动连通；2026-12-07 近邻交点裁定：京沪铁路平行线组只保留东侧 part 0 的交点，西侧 part 1 交点不再保留"
     },
     {
       "decisionId": "ncd_000046",
