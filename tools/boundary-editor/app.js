@@ -17,10 +17,11 @@ import {
   draftFromState,
   edgeAvailability,
   edgeEndpoints,
+  effectiveRingRefs,
   expandRefsToCoordinates,
   findCandidatePaths,
   findReuseOptions,
-  flattenRingRefs,
+  orderedRingRefs,
   ringDiagnostics,
   selectEdge,
   serializeDraft,
@@ -56,6 +57,7 @@ const ui = {
   exportText: "",
   map: null,
   featureLayer: null,
+  previewLayer: null,
   edgeLayerGroup: null,
   nodeLayerGroup: null,
   edgeLayers: new Map(),
@@ -157,10 +159,25 @@ const noteStepIds = () =>
     ring.steps.filter((step) => step.side === "说明").map((step) => step.stepId),
   );
 
+/** 排除步骤自身组成排除轮廓，不参与外环闭合 */
+const exclusionStepIds = () =>
+  (ui.zoneSpec?.rings ?? []).flatMap((ring) =>
+    ring.steps.filter((step) => step.side === "排除").map((step) => step.stepId),
+  );
+
+const outerSkipStepIds = () => [...noteStepIds(), ...exclusionStepIds()];
+
 const currentEndNodeId = () => {
   const ring = currentRing();
   if (!ring) return null;
-  const refs = flattenRingRefs(ring);
+  const activeSide = formalStepOf(currentStep()?.stepId)?.side;
+  const steps =
+    activeSide === "排除"
+      ? ring.steps.filter((step) => formalStepOf(step.stepId)?.side === "排除")
+      : ring.steps.filter(
+          (step) => !["说明", "排除"].includes(formalStepOf(step.stepId)?.side),
+        );
+  const refs = steps.flatMap((step) => step.edgeRefs ?? []);
   if (refs.length === 0) return null;
   const last = refs[refs.length - 1];
   const edge = ui.edgeMap.get(last.edgeId);
@@ -236,14 +253,23 @@ const zoneCollator = new Intl.Collator("zh-Hans-CN", { sensitivity: "base" });
 const zoneSteps = (zone) => (zone.rings ?? []).flatMap((ring) => ring.steps ?? []);
 
 const zoneBindingState = (zone) => {
-  const steps = zoneSteps(zone);
+  const steps = zoneSteps(zone).filter(
+    (step) => !["说明", "排除"].includes(step.side),
+  );
   const boundSteps = steps.filter((step) => (step.edgeRefs?.length ?? 0) > 0).length;
   if (boundSteps === 0) return { key: "unbound", label: "未绑定" };
   if (boundSteps < steps.length) {
     return { key: "partial", label: `部分绑定 ${boundSteps}/${steps.length}` };
   }
   const outer = (zone.rings ?? []).find((ring) => ring.role === "outer");
-  const coordinates = expandRefsToCoordinates(flattenRingRefs(outer), ui.edges, ui.featureMap);
+  const traversal = orderedRingRefs(outer, ui.edges, {
+    skipStepIds: (outer?.steps ?? [])
+      .filter((step) => ["说明", "排除"].includes(step.side))
+      .map((step) => step.stepId),
+  });
+  const coordinates = traversal.ok
+    ? expandRefsToCoordinates(traversal.refs, ui.edges, ui.featureMap)
+    : [];
   const first = coordinates.at(0);
   const last = coordinates.at(-1);
   const closed =
@@ -564,6 +590,7 @@ const initMap = () => {
   L.tileLayer(vecUrl.replace("{token}", token), tileOptions).addTo(ui.map);
   L.tileLayer(cvaUrl.replace("{token}", token), { ...tileOptions, attribution: "" }).addTo(ui.map);
   ui.featureLayer = L.layerGroup().addTo(ui.map);
+  ui.previewLayer = L.layerGroup().addTo(ui.map);
   ui.edgeLayerGroup = L.layerGroup().addTo(ui.map);
   ui.nodeLayerGroup = L.layerGroup().addTo(ui.map);
 };
@@ -571,6 +598,7 @@ const initMap = () => {
 const drawMap = () => {
   initMap();
   ui.featureLayer.clearLayers();
+  ui.previewLayer.clearLayers();
   ui.edgeLayerGroup.clearLayers();
   ui.nodeLayerGroup.clearLayers();
   ui.edgeLayers.clear();
@@ -613,6 +641,18 @@ const drawMap = () => {
       direction: "top",
     });
     layer.on("click", () => handleEdgeClick(edge.edgeId));
+    const hit = L.polyline(coordinates.map(latLng), {
+      color: "#2563eb",
+      weight: 18,
+      opacity: 0,
+    });
+    hit.bindTooltip(edgeTooltipHtml(edge), {
+      sticky: true,
+      className: "edge-tooltip",
+      direction: "top",
+    });
+    hit.on("click", () => handleEdgeClick(edge.edgeId));
+    hit.addTo(ui.edgeLayerGroup);
     layer.addTo(ui.edgeLayerGroup);
     ui.edgeLayers.set(edge.edgeId, layer);
   });
@@ -680,26 +720,80 @@ const edgeTooltipHtml = (edge) => {
   );
 };
 
-const ringsWithRefs = () =>
-  (ui.editor?.rings ?? []).flatMap((ring) =>
-    (ring.steps ?? []).flatMap((step) => step.edgeRefs ?? []),
-  );
-
 const renderMapColors = () => {
   if (!ui.map || !ui.editor) return;
-  const selected = new Set();
-  ringsWithRefs().forEach((ref) => selected.add(ref.edgeId));
+  const selected = new Map();
+  (ui.editor.rings ?? []).forEach((ring) =>
+    (ring.steps ?? []).forEach((step) => {
+      const side = formalStepOf(step.stepId)?.side ?? null;
+      (step.edgeRefs ?? []).forEach((ref) => {
+        const entry = selected.get(ref.edgeId) ?? {
+          normal: false,
+          exclusion: false,
+          sides: new Set(),
+        };
+        if (side === "排除") entry.exclusion = true;
+        else entry.normal = true;
+        entry.sides.add(side);
+        selected.set(ref.edgeId, entry);
+      });
+    }),
+  );
+
+  ui.previewLayer.clearLayers();
+  (ui.editor.rings ?? []).forEach((ring) => {
+    const effective = effectiveRingRefs(ring, ui.edges, {
+      skipStepIds: outerSkipStepIds(),
+      exclusionStepIds: exclusionStepIds(),
+    });
+    const traversal = effective.ok
+      ? effective
+      : orderedRingRefs(ring, ui.edges, { skipStepIds: outerSkipStepIds() });
+    if (!traversal.ok) return;
+    const coordinates = expandRefsToCoordinates(
+      traversal.refs,
+      ui.edges,
+      ui.featureMap,
+    );
+    if (coordinates.length < 4) return;
+    const holeLatLngs = (traversal.holes ?? [])
+      .map((hole) =>
+        expandRefsToCoordinates(hole, ui.edges, ui.featureMap).map(latLng),
+      )
+      .filter((hole) => hole.length >= 4);
+    L.polygon([coordinates.map(latLng), ...holeLatLngs], {
+      color: ring.role === "hole" ? "#dc2626" : "#15803d",
+      weight: 1,
+      fillColor: ring.role === "hole" ? "#fecaca" : "#86efac",
+      fillOpacity: ring.role === "hole" ? 0.35 : 0.18,
+      interactive: false,
+    }).addTo(ui.previewLayer);
+  });
 
   ui.edgeLayers.forEach((layer, edgeId) => {
     const edge = ui.edgeMap.get(edgeId);
     if (!edge) return;
-    const isSelected = selected.has(edgeId);
+    const entry = selected.get(edgeId);
+    const isSelected = Boolean(entry);
     const availability = edgeAvailability(edge, ui.nodeMap);
     const usedByOther = zoneIndexOf(edgeId).some(
       (item) => item.zoneId !== ui.editor.zoneId,
     );
     if (isSelected) {
-      layer.setStyle({ color: "#16a34a", weight: 6, opacity: 1, dashArray: null });
+      layer.setStyle(
+        entry.exclusion && !entry.normal
+          ? { color: "#dc2626", weight: 6, opacity: 1, dashArray: "10,6" }
+          : { color: "#16a34a", weight: 6, opacity: 1, dashArray: null },
+      );
+      if (entry.normal && entry.exclusion) {
+        L.polyline(edgeCoordinates(edge).map(latLng), {
+          color: "#dc2626",
+          weight: 6,
+          opacity: 1,
+          dashArray: "10,6",
+          interactive: false,
+        }).addTo(ui.previewLayer);
+      }
       layer.bringToFront();
     } else if (!availability.selectable) {
       layer.setStyle({ color: "#94a3b8", weight: 2, opacity: 0.6, dashArray: "5,5" });
@@ -763,7 +857,10 @@ const renderDraftMeta = () => {
     state.className = "state bad";
     return;
   }
-  const diagnostics = ringDiagnostics(ring, ui.edges);
+  const diagnostics = ringDiagnostics(ring, ui.edges, {
+    skipStepIds: outerSkipStepIds(),
+    exclusionStepIds: exclusionStepIds(),
+  });
   if (diagnostics.closed) {
     state.textContent = "已闭合 ✓";
     state.className = "state ok";
@@ -845,7 +942,9 @@ const renderSteps = () => {
       empty.textContent =
         side === "说明"
           ? "说明步骤：不参与边绑定与连续性校验"
-          : "未绑定边：点击地图上的边加入此步骤";
+          : side === "排除"
+            ? "可选：需要挖除时在此绑定整组排除轮廓"
+            : "未绑定边：点击地图上的边加入此步骤";
       chips.append(empty);
     }
 
@@ -905,7 +1004,10 @@ const renderSteps = () => {
     container.append(row);
   });
 
-  const diagnostics = ringDiagnostics(ring, ui.edges);
+  const diagnostics = ringDiagnostics(ring, ui.edges, {
+    skipStepIds: outerSkipStepIds(),
+    exclusionStepIds: exclusionStepIds(),
+  });
   if (diagnostics.breaks.length > 0) {
     const message = document.createElement("div");
     message.className = "message error";
@@ -917,7 +1019,7 @@ const renderSteps = () => {
   if (diagnostics.duplicateEdgeIds.length > 0) {
     const message = document.createElement("div");
     message.className = "message error";
-    message.textContent = `同一环内重复引用：${[...new Set(diagnostics.duplicateEdgeIds)].join("、")}`;
+    message.textContent = `同一类别内重复引用：${[...new Set(diagnostics.duplicateEdgeIds)].join("、")}`;
     container.append(message);
   }
 };
@@ -925,7 +1027,28 @@ const renderSteps = () => {
 const orientRing = ({ silent = false } = {}) => {
   const ring = currentRing();
   if (!ring) return 0;
-  const plan = planRingOrientation(ring, ui.edges, { skipStepIds: noteStepIds() });
+  const outerPlan = planRingOrientation(ring, ui.edges, {
+    skipStepIds: outerSkipStepIds(),
+  });
+  const exclusionIds = exclusionStepIds();
+  const exclusionPlan =
+    exclusionIds.length > 0
+      ? planRingOrientation(
+          {
+            ...ring,
+            steps: ring.steps.filter((step) => exclusionIds.includes(step.stepId)),
+          },
+          ui.edges,
+        )
+      : { ok: true, reversedStepIds: [] };
+  const plan = {
+    ok: outerPlan.ok || exclusionPlan.ok,
+    reason: outerPlan.reason,
+    reversedStepIds: [
+      ...(outerPlan.ok ? outerPlan.reversedStepIds : []),
+      ...(exclusionPlan.ok ? exclusionPlan.reversedStepIds : []),
+    ],
+  };
   if (!plan.ok) {
     if (!silent) showBanner(`自动定向失败：${plan.reason}`, "error");
     return null;
@@ -952,8 +1075,16 @@ const handleEdgeClick = (edgeId) => {
     ring.steps.find((item) =>
       (item.edgeRefs ?? []).some((ref) => ref.edgeId === edgeId),
     ) ?? null;
-  let result;
+  let unselect = Boolean(step);
   if (step) {
+    const activeStep = currentStep();
+    unselect =
+      step.stepId === activeStep?.stepId ||
+      (formalStepOf(step.stepId)?.side === "排除") ===
+        (formalStepOf(activeStep?.stepId)?.side === "排除");
+  }
+  let result;
+  if (unselect) {
     result = unselectEdge(ui.editor, {
       ringIndex: ui.ringIndex,
       stepId: step.stepId,
@@ -985,9 +1116,11 @@ const handleEdgeClick = (edgeId) => {
     showBanner(result.error, "error");
     return;
   }
-  const flipped = step ? 0 : orientRing({ silent: true }) ?? 0;
+  const flipped = unselect ? 0 : orientRing({ silent: true }) ?? 0;
   hideBanner();
-  if (flipped > 0) {
+  if (result.warning) {
+    showBanner(result.warning, "warn");
+  } else if (flipped > 0) {
     showBanner(`已加入 ${edgeId}；自动反转 ${flipped} 个步骤对齐环向`, "success");
   }
   ui.pathResult = null;
@@ -1216,7 +1349,10 @@ const unboundStepCount = (draft) =>
     (sum, ring) =>
       sum +
       (ring.steps ?? []).filter(
-        (step) => noteStepIds().includes(step.stepId) === false && (step.edgeRefs ?? []).length === 0,
+        (step) =>
+          noteStepIds().includes(step.stepId) === false &&
+          exclusionStepIds().includes(step.stepId) === false &&
+          (step.edgeRefs ?? []).length === 0,
       ).length,
     0,
   );
