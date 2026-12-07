@@ -20,6 +20,7 @@ import { fileURLToPath } from "node:url";
 import {
   buildUsageIndex,
   diffRingMetrics,
+  effectiveRingRefs,
   expandRefsToCoordinates,
   findSelfIntersections,
   ringMetrics,
@@ -377,9 +378,33 @@ const main = () => {
       }
     });
 
-    const coordinates = expandRefsToCoordinates(refs, edges, featureIndex);
+    const formalRing = (zoneSpec.rings ?? [])[ringIndex];
+    const exclusionStepIds = (formalRing?.steps ?? [])
+      .filter((step) => step.side === "排除")
+      .map((step) => step.stepId);
+    const skipStepIds = (formalRing?.steps ?? [])
+      .filter((step) => ["说明", "排除"].includes(step.side))
+      .map((step) => step.stepId);
+    const traversal = effectiveRingRefs(ring, edges, { skipStepIds, exclusionStepIds });
+    const geometryRefs = traversal.ok ? traversal.refs : refs;
+    const coordinates = expandRefsToCoordinates(geometryRefs, edges, featureIndex);
+    const holeCoordinates = traversal.ok
+      ? (traversal.holes ?? []).map((holeRefs) =>
+          expandRefsToCoordinates(holeRefs, edges, featureIndex),
+        )
+      : [];
     const metrics = ringMetrics(coordinates);
+    const holeArea = holeCoordinates.reduce(
+      (sum, hole) => sum + Math.abs(ringMetrics(hole).areaM2 ?? 0),
+      0,
+    );
+    if (holeArea > 0) metrics.areaM2 = (metrics.areaM2 ?? 0) - holeArea;
     const selfIntersections = findSelfIntersections(coordinates);
+    holeCoordinates.forEach((hole, index) => {
+      findSelfIntersections(hole).forEach((hit) => {
+        selfIntersections.push({ ...hit, holeIndex: index });
+      });
+    });
     const closed =
       coordinates.length > 2 &&
       coordinates[0][0] === coordinates[coordinates.length - 1][0] &&

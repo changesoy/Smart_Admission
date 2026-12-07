@@ -14,6 +14,7 @@ import {
   diffRingMetrics,
   draftFromState,
   edgeAvailability,
+  effectiveRingRefs,
   expandRefsToCoordinates,
   findCandidatePaths,
   findReuseOptions,
@@ -382,7 +383,7 @@ test("跨步骤绑定不再按正式顺序阻断，可先绑任意步骤", () =>
   assert.equal(skipped.ok, true, skipped.error);
 });
 
-test("整环反向绑定后，自动定向恢复正式步骤顺序并闭合", () => {
+test("整环反向绑定仍按拓扑闭合，无需服从正式步骤数组方向", () => {
   const state = createEditorState({
     zoneSpec: mockZoneSpec(),
     draftId: "draft_zone_900_20261117_01",
@@ -397,14 +398,11 @@ test("整环反向绑定后，自动定向恢复正式步骤顺序并闭合", ()
       decidedAt: "2026-11-17",
     });
   });
-  assert.equal(ringDiagnostics(state.rings[0], edges).closed, false);
+  assert.equal(ringDiagnostics(state.rings[0], edges).closed, true);
 
   const plan = planRingOrientation(state.rings[0], edges);
   assert.equal(plan.ok, true, plan.reason);
-  assert.deepEqual(
-    plan.reversedStepIds.slice().sort(),
-    ["zs_9000001", "zs_9000002", "zs_9000003", "zs_9000004"],
-  );
+  assert.deepEqual(plan.reversedStepIds, []);
   plan.reversedStepIds.forEach((stepId) => {
     reverseStep(state, {
       ringIndex: 0,
@@ -487,7 +485,69 @@ test("顺时针先北后东再南不再断链，自动定向恢复闭合", () =>
       decidedAt: "2026-12-07",
     });
   });
-  assert.equal(ringDiagnostics(state.rings[0], quadEdges).closed, true);
+  assert.equal(
+    ringDiagnostics(state.rings[0], quadEdges, {
+      skipStepIds: ["zs_901005"],
+    }).closed,
+    true,
+  );
+});
+
+test("裁定几何范围外的边只警告不阻断", () => {
+  const zoneSpec = mockZoneSpec();
+  zoneSpec.boundaryRulings = [
+    {
+      rulingId: "br_900001",
+      geometryRefs: { featureIds: ["bf_900001"], edgeIds: [] },
+    },
+  ];
+  zoneSpec.rings[0].steps[0].sourceType = "boundaryRuling";
+  zoneSpec.rings[0].steps[0].rulingIds = ["br_900001"];
+  const bind = (edgeId) => {
+    const state = createEditorState({
+      zoneSpec,
+      draftId: "draft_zone_900_20261117_01",
+      date: "2026-11-17",
+    });
+    return selectEdge(state, { edges, nodes }, {
+      ringIndex: 0,
+      stepId: "zs_9000001",
+      edgeId,
+    });
+  };
+
+  const inside = bind("be_0000001");
+  assert.equal(inside.ok, true, inside.error);
+  assert.equal(inside.warning, null);
+  const outside = bind("be_0000003");
+  assert.equal(outside.ok, true, outside.error);
+  assert.match(outside.warning, /不属于.*裁定几何/);
+});
+
+test("正式步骤非环向排列时按端点拓扑识别闭环", () => {
+  const topologyEdges = [
+    { edgeId: "be_E", fromNodeId: "bn_NE", toNodeId: "bn_SE" },
+    { edgeId: "be_W", fromNodeId: "bn_SW", toNodeId: "bn_NW" },
+    { edgeId: "be_S", fromNodeId: "bn_SE", toNodeId: "bn_SW" },
+    { edgeId: "be_N", fromNodeId: "bn_NW", toNodeId: "bn_NE" },
+  ];
+  const topologyRing = {
+    role: "outer",
+    steps: [
+      { stepId: "zs_E", edgeRefs: [{ edgeId: "be_E", direction: "forward" }] },
+      { stepId: "zs_W", edgeRefs: [{ edgeId: "be_W", direction: "forward" }] },
+      { stepId: "zs_S", edgeRefs: [{ edgeId: "be_S", direction: "forward" }] },
+      { stepId: "zs_N", edgeRefs: [{ edgeId: "be_N", direction: "forward" }] },
+    ],
+  };
+
+  const diagnostics = ringDiagnostics(topologyRing, topologyEdges);
+  assert.equal(diagnostics.closed, true);
+  assert.deepEqual(diagnostics.breaks, []);
+  const plan = planRingOrientation(topologyRing, topologyEdges);
+  assert.equal(plan.ok, true, plan.reason);
+  assert.deepEqual(plan.orderedStepIds, ["zs_E", "zs_S", "zs_W", "zs_N"]);
+  assert.deepEqual(plan.reversedStepIds, []);
 });
 
 test("说明步骤模型不允许绑定边", () => {
@@ -699,4 +759,255 @@ test("派生环自交检测", () => {
     [117.1, 36.1],
   ];
   assert.deepEqual(findSelfIntersections(square), []);
+});
+
+const notchNetwork = () => {
+  const nodes = ["A", "B", "C", "D", "E", "F", "G"].map((nodeId) => ({
+    nodeId,
+    connectionType: "connected",
+    lifecycle: "active",
+  }));
+  const pairs = [
+    ["e1", "A", "B"],
+    ["e2", "B", "C"],
+    ["e3", "C", "F"],
+    ["e4", "F", "D"],
+    ["e5", "D", "E"],
+    ["e6", "E", "A"],
+    ["e7", "F", "G"],
+    ["e8", "G", "E"],
+  ];
+  const edges = pairs.map(([edgeId, fromNodeId, toNodeId]) => ({
+    edgeId,
+    fromNodeId,
+    toNodeId,
+    lifecycle: "active",
+    boundaryEligible: true,
+    featureId: `bf_${edgeId}`,
+    lengthM: 1,
+  }));
+  return { nodes, edges };
+};
+
+test("差集模型：排除步骤允许与正常步骤共用边", () => {
+  const { nodes, edges } = notchNetwork();
+  const zoneSpec = {
+    zoneId: "zone_901",
+    zoneName: "差集测试学区",
+    boundaryText: "测试",
+    boundaryRulings: [],
+    rings: [
+      {
+        ringId: "zr_901001",
+        role: "outer",
+        steps: [
+          { stepId: "s1", side: "北", text: "北界", sourceType: "officialText", rulingIds: [], edgeRefs: [] },
+          { stepId: "s2", side: "南", text: "南界", sourceType: "officialText", rulingIds: [], edgeRefs: [] },
+          { stepId: "x1", side: "排除", text: "排除一", sourceType: "officialText", rulingIds: [], edgeRefs: [] },
+          { stepId: "x2", side: "排除", text: "排除二", sourceType: "officialText", rulingIds: [], edgeRefs: [] },
+        ],
+      },
+    ],
+  };
+  const state = createEditorState({
+    zoneSpec,
+    draftId: "draft_zone_901_20261117_01",
+    date: "2026-11-17",
+  });
+  const bind = (stepId, edgeId) =>
+    selectEdge(state, { edges, nodes }, { ringIndex: 0, stepId, edgeId, decidedBy: "用户" });
+
+  assert.equal(bind("s1", "e1").ok, true);
+  assert.equal(bind("s2", "e1").ok, false);
+  assert.equal(bind("x1", "e1").ok, true);
+});
+
+test("差集模型：公共边连续时用排除轮廓另一段替换外环", () => {
+  const { edges } = notchNetwork();
+  const ring = {
+    ringId: "zr_notch",
+    role: "outer",
+    steps: [
+      {
+        stepId: "s1",
+        edgeRefs: ["e1", "e2", "e3", "e4"].map((edgeId) => ({
+          edgeId,
+          direction: "forward",
+        })),
+      },
+      {
+        stepId: "s2",
+        edgeRefs: ["e5", "e6"].map((edgeId) => ({ edgeId, direction: "forward" })),
+      },
+      { stepId: "x1", edgeRefs: [{ edgeId: "e5", direction: "reverse" }] },
+      {
+        stepId: "x2",
+        edgeRefs: [
+          { edgeId: "e4", direction: "reverse" },
+          { edgeId: "e7", direction: "forward" },
+          { edgeId: "e8", direction: "forward" },
+        ],
+      },
+    ],
+  };
+  const skipStepIds = ["x1", "x2"];
+  const exclusionStepIds = ["x1", "x2"];
+  const diagnostics = ringDiagnostics(ring, edges, {
+    skipStepIds,
+    exclusionStepIds,
+  });
+  assert.equal(diagnostics.closed, true);
+  assert.equal(diagnostics.exclusionClosed, true);
+
+  const effective = effectiveRingRefs(ring, edges, {
+    skipStepIds,
+    exclusionStepIds,
+  });
+  assert.equal(effective.ok, true, effective.reason);
+  assert.deepEqual(
+    effective.refs.map((ref) => ref.edgeId),
+    ["e1", "e2", "e3", "e7", "e8", "e6"],
+  );
+  assert.deepEqual(effective.holes, []);
+});
+
+test("差集模型：完全内嵌且无公共边的排除轮廓输出为洞", () => {
+  const pairs = [
+    ["o1", "A", "B"],
+    ["o2", "B", "C"],
+    ["o3", "C", "D"],
+    ["o4", "D", "A"],
+    ["i1", "H", "I"],
+    ["i2", "I", "J"],
+    ["i3", "J", "K"],
+    ["i4", "K", "H"],
+  ];
+  const edges = pairs.map(([edgeId, fromNodeId, toNodeId]) => ({
+    edgeId,
+    fromNodeId,
+    toNodeId,
+    lifecycle: "active",
+    boundaryEligible: true,
+    featureId: `bf_${edgeId}`,
+    lengthM: 1,
+  }));
+  const ring = {
+    ringId: "zr_hole",
+    role: "outer",
+    steps: [
+      {
+        stepId: "s1",
+        edgeRefs: ["o1", "o2", "o3", "o4"].map((edgeId) => ({
+          edgeId,
+          direction: "forward",
+        })),
+      },
+      {
+        stepId: "x1",
+        edgeRefs: ["i1", "i2", "i3", "i4"].map((edgeId) => ({
+          edgeId,
+          direction: "forward",
+        })),
+      },
+    ],
+  };
+  const effective = effectiveRingRefs(ring, edges, {
+    skipStepIds: ["x1"],
+    exclusionStepIds: ["x1"],
+  });
+  assert.equal(effective.ok, true, effective.reason);
+  assert.deepEqual(
+    effective.refs.map((ref) => ref.edgeId),
+    ["o1", "o2", "o3", "o4"],
+  );
+  assert.equal(effective.holes.length, 1);
+  assert.deepEqual(
+    effective.holes[0].map((ref) => ref.edgeId),
+    ["i1", "i2", "i3", "i4"],
+  );
+});
+
+test("排除步骤为空时按无排除处理", () => {
+  const { edges } = notchNetwork();
+  const ring = {
+    ringId: "zr_empty_exclusion",
+    role: "outer",
+    steps: [
+      {
+        stepId: "s1",
+        edgeRefs: ["e1", "e2", "e3", "e4", "e5", "e6"].map((edgeId) => ({
+          edgeId,
+          direction: "forward",
+        })),
+      },
+      { stepId: "x1", edgeRefs: [] },
+      { stepId: "x2", edgeRefs: [] },
+    ],
+  };
+  const exclusionStepIds = ["x1", "x2"];
+  const diagnostics = ringDiagnostics(ring, edges, {
+    skipStepIds: exclusionStepIds,
+    exclusionStepIds,
+  });
+  assert.equal(diagnostics.closed, true);
+  assert.equal(diagnostics.exclusionClosed, null);
+
+  const effective = effectiveRingRefs(ring, edges, {
+    skipStepIds: exclusionStepIds,
+    exclusionStepIds,
+  });
+  assert.equal(effective.ok, true, effective.reason);
+  assert.deepEqual(
+    effective.refs.map((ref) => ref.edgeId),
+    ["e1", "e2", "e3", "e4", "e5", "e6"],
+  );
+  assert.deepEqual(effective.holes, []);
+});
+
+test("排除步骤可选：空排除通过校验，绑边后必须闭合", () => {
+  const zoneSpec = mockZoneSpec();
+  zoneSpec.rings[0].steps.push({
+    stepId: "zs_9000005",
+    side: "排除",
+    text: "不含某区域",
+    sourceType: "officialText",
+    rulingIds: [],
+    edgeRefs: [],
+  });
+
+  const validState = createEditorState({
+    zoneSpec,
+    draftId: "draft_zone_900_20261117_01",
+    date: "2026-11-17",
+  });
+  selectAll(validState);
+  const valid = validateZoneDraft(
+    draftFromState(validState, { status: "readyForReview" }),
+    { zoneSpec, nodes, edges },
+  );
+  assert.deepEqual(valid.errors, []);
+
+  const partialState = createEditorState({
+    zoneSpec,
+    draftId: "draft_zone_900_20261117_01",
+    date: "2026-11-17",
+  });
+  selectAll(partialState);
+  const bound = selectEdge(partialState, { edges, nodes }, {
+    ringIndex: 0,
+    stepId: "zs_9000005",
+    edgeId: "be_0000001",
+    decidedBy: "用户",
+  });
+  assert.equal(bound.ok, true, bound.error);
+  const partial = validateZoneDraft(
+    draftFromState(partialState, { status: "readyForReview" }),
+    { zoneSpec, nodes, edges },
+  );
+  assert.ok(
+    partial.errors.some((item) =>
+      /排除轮廓未闭合/.test(item.message ?? String(item)),
+    ),
+    JSON.stringify(partial.errors),
+  );
 });

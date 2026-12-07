@@ -128,6 +128,49 @@ test("闭合且完整的草稿通过", () => {
   assert.deepEqual(report.errors, []);
 });
 
+test("正式步骤非环向排列但端点拓扑闭合时通过", () => {
+  const topologyZoneSpec = {
+    zoneId: "zone_006",
+    boundaryText: "东至甲路，西至乙路，南至丙路，北至丁路。",
+    rings: [
+      {
+        ringId: "zr_000001",
+        role: "outer",
+        steps: [
+          step("zs_0000001", "东", "东至甲路"),
+          step("zs_0000002", "西", "西至乙路"),
+          step("zs_0000003", "南", "南至丙路"),
+          step("zs_0000004", "北", "北至丁路"),
+        ],
+      },
+    ],
+  };
+  const topologyEdges = [
+    edge("be_0000001", "bn_000001", "bn_000002"),
+    edge("be_0000002", "bn_000003", "bn_000004"),
+    edge("be_0000003", "bn_000002", "bn_000003"),
+    edge("be_0000004", "bn_000004", "bn_000001"),
+  ];
+  const draft = draftOf({
+    boundaryText: topologyZoneSpec.boundaryText,
+    rings: [
+      ring([
+        { stepId: "zs_0000001", edgeRefs: [{ edgeId: "be_0000001", direction: "forward" }] },
+        { stepId: "zs_0000002", edgeRefs: [{ edgeId: "be_0000002", direction: "forward" }] },
+        { stepId: "zs_0000003", edgeRefs: [{ edgeId: "be_0000003", direction: "forward" }] },
+        { stepId: "zs_0000004", edgeRefs: [{ edgeId: "be_0000004", direction: "forward" }] },
+      ]),
+    ],
+  });
+
+  const report = validateZoneDraft(draft, {
+    zoneSpec: topologyZoneSpec,
+    nodes,
+    edges: topologyEdges,
+  });
+  assert.deepEqual(report.errors, []);
+});
+
 test("editing 允许步骤未绑定边", () => {
   const draft = draftOf({
     status: "editing",
@@ -211,6 +254,28 @@ test("不可作边界的边被拒绝", () => {
   assert.ok(
     messages(run(draft, context)).some((text) => text.includes("不可作为学区边界")),
   );
+});
+
+test("裁定步骤引用裁定几何范围外的边时仅报告警告", () => {
+  const rulingZoneSpec = structuredClone(zoneSpec);
+  rulingZoneSpec.boundaryRulings = [
+    {
+      rulingId: "br_000001",
+      geometryRefs: { featureIds: ["bf_allowed"], edgeIds: [] },
+    },
+  ];
+  rulingZoneSpec.rings[0].steps[0].sourceType = "boundaryRuling";
+  rulingZoneSpec.rings[0].steps[0].rulingIds = ["br_000001"];
+  const report = validateZoneDraft(draftOf(), {
+    zoneSpec: rulingZoneSpec,
+    nodes,
+    edges: edges.map((item) => ({ ...item, featureId: "bf_other" })),
+  });
+  assert.deepEqual(report.errors, []);
+  const mismatch = report.warnings.find((item) =>
+    /不属于步骤裁定的几何范围/.test(item.message),
+  );
+  assert.ok(mismatch);
 });
 
 test("方向错误导致断链被拒绝", () => {

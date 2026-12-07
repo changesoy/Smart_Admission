@@ -8,6 +8,7 @@
  * 不得另抄一套规则。
  */
 import { createReport, isId } from "./network-schema.mjs";
+import { planRingTraversal } from "./draft-core.mjs";
 
 /** 草稿结构版本 */
 export const DRAFT_SCHEMA_VERSION = 1;
@@ -220,6 +221,9 @@ export const validateZoneDraft = (draft, context = {}) => {
   );
   const edgeMap = new Map(edges.map((edge) => [edge.edgeId, edge]));
   const nodeMap = new Map(nodes.map((node) => [node.nodeId, node]));
+  const rulingMap = new Map(
+    (zoneSpec.boundaryRulings ?? []).map((ruling) => [ruling.rulingId, ruling]),
+  );
 
   const rings = Array.isArray(draft.rings) ? draft.rings : [];
   const outerRings = rings.filter((ring) => ring?.role === "outer");
@@ -292,7 +296,8 @@ export const validateZoneDraft = (draft, context = {}) => {
     }
 
     const segments = [];
-    const seenEdges = new Set();
+    const seenNormalEdges = new Set();
+    const seenExclusionEdges = new Set();
     ring.steps.forEach((step) => {
       const stepLabel = `${label} 步骤 ${step?.stepId ?? "?"}`;
       if (!Array.isArray(step?.edgeRefs)) {
@@ -302,11 +307,17 @@ export const validateZoneDraft = (draft, context = {}) => {
       if (ring.role === "hole" && formalStepMap.get(step.stepId)?.side === "排除") {
         report.error(section, `${stepLabel} 为排除步骤，不得放入 hole 环`);
       }
+      const isExclusionStep = formalStepMap.get(step.stepId)?.side === "排除";
       const isNote = formalStepMap.get(step.stepId)?.side === "说明";
       if (isNote && step.edgeRefs.length > 0) {
         report.error(section, `${stepLabel} 为说明步骤，不得绑定边`);
       }
-      if (status !== "editing" && !isNote && step.edgeRefs.length === 0) {
+      if (
+        status !== "editing" &&
+        !isNote &&
+        !isExclusionStep &&
+        step.edgeRefs.length === 0
+      ) {
         report.error(section, `${stepLabel} 未绑定边`, "UNBOUND_STEP");
       }
 
@@ -327,16 +338,37 @@ export const validateZoneDraft = (draft, context = {}) => {
           segments.push(null);
           return;
         }
-        if (seenEdges.has(ref.edgeId)) {
+        const edgeBucket = isExclusionStep ? seenExclusionEdges : seenNormalEdges;
+        if (edgeBucket.has(ref.edgeId)) {
           report.error(section, `${label} 重复引用同一条边 ${ref.edgeId}`);
         }
-        seenEdges.add(ref.edgeId);
+        edgeBucket.add(ref.edgeId);
 
         const edge = edgeMap.get(ref.edgeId);
         if (!edge) {
           report.error(section, `${refLabel} 引用了不存在的边 ${ref.edgeId}`);
           segments.push(null);
           return;
+        }
+        const formalStep = formalStepMap.get(step.stepId);
+        const rulingRefs = (formalStep?.rulingIds ?? [])
+          .map((rulingId) => rulingMap.get(rulingId)?.geometryRefs)
+          .filter(Boolean);
+        const allowedFeatureIds = new Set(
+          rulingRefs.flatMap((geometryRefs) => geometryRefs.featureIds ?? []),
+        );
+        const allowedEdgeIds = new Set(
+          rulingRefs.flatMap((geometryRefs) => geometryRefs.edgeIds ?? []),
+        );
+        if (
+          (allowedFeatureIds.size > 0 || allowedEdgeIds.size > 0) &&
+          !allowedFeatureIds.has(edge.featureId) &&
+          !allowedEdgeIds.has(edge.edgeId)
+        ) {
+          report.warn(
+            section,
+            `${refLabel} 不属于步骤裁定的几何范围（仅提示，不阻断）`,
+          );
         }
         if (edge.lifecycle !== "active") {
           report.error(
@@ -380,32 +412,39 @@ export const validateZoneDraft = (draft, context = {}) => {
       });
     });
 
-    const bindableSteps = ring.steps.filter(
-      (step) => formalStepMap.get(step.stepId)?.side !== "说明",
-    );
+    const bindableSteps = ring.steps.filter((step) => {
+      const side = formalStepMap.get(step.stepId)?.side;
+      return side !== "说明" && side !== "排除";
+    });
     const allBound =
       bindableSteps.length > 0 &&
       bindableSteps.every((step) => (step.edgeRefs ?? []).length > 0);
     const allResolved = allBound && segments.every(Boolean);
     if (allResolved) {
-      for (let index = 1; index < segments.length; index += 1) {
-        const previous = segments[index - 1];
-        const current = segments[index];
-        if (previous.endNodeId !== current.startNodeId) {
+      const traversal = planRingTraversal(ring, edges, {
+        skipStepIds: ring.steps
+          .filter((step) => ["说明", "排除"].includes(formalStepMap.get(step.stepId)?.side))
+          .map((step) => step.stepId),
+      });
+      if (!traversal.ok) {
+        report.error(section, `${label} ${traversal.reason}`);
+      }
+      const exclusionSteps = ring.steps.filter(
+        (step) =>
+          formalStepMap.get(step.stepId)?.side === "排除" &&
+          (step.edgeRefs ?? []).length > 0,
+      );
+      if (exclusionSteps.length > 0) {
+        const exclusionTraversal = planRingTraversal(
+          { ...ring, steps: exclusionSteps },
+          edges,
+        );
+        if (!exclusionTraversal.ok) {
           report.error(
             section,
-            `${label} 在 ${previous.stepId} 与 ${current.stepId} 之间断链：` +
-              `${previous.endNodeId} ≠ ${current.startNodeId}`,
+            `${label} 排除轮廓未闭合：${exclusionTraversal.reason}`,
           );
         }
-      }
-      const first = segments[0];
-      const last = segments[segments.length - 1];
-      if (last.endNodeId !== first.startNodeId) {
-        report.error(
-          section,
-          `${label} 未闭合：末边终点 ${last.endNodeId} ≠ 首边起点 ${first.startNodeId}`,
-        );
       }
     } else if (status !== "editing") {
       report.warn(section, `${label} 存在未绑定或无法解析的边，未做连续性校验`);

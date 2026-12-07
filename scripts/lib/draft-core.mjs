@@ -23,6 +23,39 @@ const collectStepTexts = (zoneSpec) => {
   return map;
 };
 
+const collectStepGeometryRefs = (zoneSpec) => {
+  const rulings = new Map(
+    (zoneSpec?.boundaryRulings ?? []).map((ruling) => [ruling.rulingId, ruling]),
+  );
+  const map = {};
+  (zoneSpec?.rings ?? []).forEach((ring) =>
+    (ring.steps ?? []).forEach((step) => {
+      const featureIds = new Set();
+      const edgeIds = new Set();
+      (step.rulingIds ?? []).forEach((rulingId) => {
+        const refs = rulings.get(rulingId)?.geometryRefs;
+        (refs?.featureIds ?? []).forEach((featureId) => featureIds.add(featureId));
+        (refs?.edgeIds ?? []).forEach((edgeId) => edgeIds.add(edgeId));
+      });
+      map[step.stepId] = {
+        featureIds: [...featureIds],
+        edgeIds: [...edgeIds],
+      };
+    }),
+  );
+  return map;
+};
+
+const collectStepSides = (zoneSpec) => {
+  const map = {};
+  (zoneSpec?.rings ?? []).forEach((ring) =>
+    (ring.steps ?? []).forEach((step) => {
+      map[step.stepId] = step.side ?? null;
+    }),
+  );
+  return map;
+};
+
 /** 判断边能否被学区引用，返回 {selectable, reason} */
 export const edgeAvailability = (edge, nodeMap) => {
   if (!edge) return { selectable: false, reason: "边不存在" };
@@ -557,6 +590,8 @@ export const createEditorState = ({
       rings: clone(draft.rings ?? []),
       operations: clone(draft.operations ?? []),
       stepTexts: collectStepTexts(zoneSpec),
+      stepGeometryRefs: collectStepGeometryRefs(zoneSpec),
+      stepSides: collectStepSides(zoneSpec),
       undoStack: [],
       redoStack: [],
     };
@@ -575,6 +610,8 @@ export const createEditorState = ({
     rings: ringsFromZoneSpec(zoneSpec),
     operations: [],
     stepTexts: collectStepTexts(zoneSpec),
+    stepGeometryRefs: collectStepGeometryRefs(zoneSpec),
+    stepSides: collectStepSides(zoneSpec),
     undoStack: [],
     redoStack: [],
   };
@@ -636,9 +673,33 @@ export const selectEdge = (state, { edges, nodes }, options) => {
   const edge = edgeMap.get(edgeId);
   const availability = edgeAvailability(edge, nodeMap);
   if (!availability.selectable) return { ok: false, error: availability.reason };
+  const geometryRefs = state.stepGeometryRefs?.[stepId];
+  const hasGeometryRefs =
+    (geometryRefs?.featureIds?.length ?? 0) > 0 ||
+    (geometryRefs?.edgeIds?.length ?? 0) > 0;
+  const matchesGeometryRefs =
+    geometryRefs?.edgeIds?.includes(edgeId) ||
+    geometryRefs?.featureIds?.includes(edge.featureId);
+  const warning =
+    hasGeometryRefs && !matchesGeometryRefs
+      ? `边 ${edgeId} 不属于步骤 ${stepId} 的裁定几何（仅提示，不阻断）`
+      : null;
 
-  const duplicates = flattenRingRefs(ring).some((ref) => ref.edgeId === edgeId);
-  if (duplicates) return { ok: false, error: `边 ${edgeId} 已在该环中使用` };
+  const targetIsExclusion = state.stepSides?.[stepId] === "排除";
+  const owningSteps = ring.steps.filter((item) =>
+    (item.edgeRefs ?? []).some((ref) => ref.edgeId === edgeId),
+  );
+  const sameCategoryOwner = owningSteps.find(
+    (item) => (state.stepSides?.[item.stepId] === "排除") === targetIsExclusion,
+  );
+  if (sameCategoryOwner) {
+    return {
+      ok: false,
+      error: `边 ${edgeId} 已在该环的${
+        targetIsExclusion ? "排除" : "正常"
+      }步骤 ${sameCategoryOwner.stepId} 中使用`,
+    };
+  }
 
   const refs = step.edgeRefs ?? [];
   let direction = "forward";
@@ -685,7 +746,7 @@ export const selectEdge = (state, { edges, nodes }, options) => {
     }),
     previousRings,
   );
-  return { ok: true, direction };
+  return { ok: true, direction, warning };
 };
 
 export const unselectEdge = (state, options) => {
@@ -918,25 +979,38 @@ export const redo = (state, { decidedBy = state.createdBy, decidedAt = state.upd
   return { ok: true };
 };
 
-/**
- * 按正式步骤顺序推导整环方向。
- * 每个非说明步骤已绑定边必须自身成链；从首步两种朝向分别向后传播，
- * 返回能让环连续闭合的翻转方案。方向由数据推导，不依赖点击顺序。
- */
-export const planRingOrientation = (ring, edges, { skipStepIds = [] } = {}) => {
+const ringTraversal = (
+  ring,
+  edges,
+  { skipStepIds = [], allowStepReversal = false } = {},
+) => {
   const edgeMap = edgeMapOf(edges);
   const chains = (ring?.steps ?? [])
     .filter((step) => !skipStepIds.includes(step.stepId))
     .map((step) => {
       const refs = step.edgeRefs ?? [];
       if (refs.length === 0) return { stepId: step.stepId, start: null, end: null };
-      const first = edgeMap.get(refs[0].edgeId);
-      const last = edgeMap.get(refs[refs.length - 1].edgeId);
-      if (!first || !last) return { stepId: step.stepId, start: null, end: null };
+      let start = null;
+      let end = null;
+      for (const ref of refs) {
+        const edge = edgeMap.get(ref.edgeId);
+        if (!edge) return { stepId: step.stepId, start: null, end: null };
+        const endpoints = edgeEndpoints(edge, ref.direction);
+        if (end !== null && end !== endpoints.startNodeId) {
+          return {
+            stepId: step.stepId,
+            start: null,
+            end: null,
+            reason: `${step.stepId} 内部断链：${end} ≠ ${endpoints.startNodeId}`,
+          };
+        }
+        if (start === null) start = endpoints.startNodeId;
+        end = endpoints.endNodeId;
+      }
       return {
         stepId: step.stepId,
-        start: edgeEndpoints(first, refs[0].direction).startNodeId,
-        end: edgeEndpoints(last, refs[refs.length - 1].direction).endNodeId,
+        start,
+        end,
       };
     });
 
@@ -944,91 +1018,284 @@ export const planRingOrientation = (ring, edges, { skipStepIds = [] } = {}) => {
   if (unbound.length > 0) {
     return {
       ok: false,
-      reason: `步骤 ${unbound.map((item) => item.stepId).join("、")} 未绑定或边无法解析`,
+      reason:
+        unbound.find((item) => item.reason)?.reason ??
+        `步骤 ${unbound.map((item) => item.stepId).join("、")} 未绑定或边无法解析`,
     };
   }
   if (chains.length === 0) return { ok: false, reason: "环内没有可绑定步骤" };
 
-  const attempt = (flipFirst) => {
-    const reversedStepIds = [];
-    let firstStart = null;
-    let previousEnd = null;
-    for (let index = 0; index < chains.length; index += 1) {
-      const item = chains[index];
-      let { start, end } = item;
-      let flip = index === 0 && flipFirst;
-      if (flip) [start, end] = [end, start];
-      if (index > 0 && start !== previousEnd) {
-        if (end !== previousEnd) {
-          return {
-            ok: false,
-            reason: `${chains[index - 1].stepId} 与 ${item.stepId} 无法衔接：${previousEnd} ≠ ${start}/${end}`,
-          };
-        }
-        [start, end] = [end, start];
-        flip = !flip;
+  const solutions = [];
+  const first = chains[0];
+  const visit = (ordered, unused, firstStart, previousEnd, reversedStepIds) => {
+    if (unused.length === 0) {
+      if (previousEnd === firstStart) {
+        solutions.push({
+          orderedStepIds: ordered.map((item) => item.stepId),
+          reversedStepIds,
+        });
       }
-      if (index === 0) firstStart = start;
-      if (flip) reversedStepIds.push(item.stepId);
-      previousEnd = end;
+      return;
     }
-    if (previousEnd !== firstStart) {
-      return { ok: false, reason: `环未闭合：${previousEnd} ≠ ${firstStart}` };
-    }
-    return { ok: true, reversedStepIds };
+
+    unused.forEach((item, index) => {
+      const orientations = [{ start: item.start, end: item.end, reversed: false }];
+      if (allowStepReversal && item.start !== item.end) {
+        orientations.push({ start: item.end, end: item.start, reversed: true });
+      }
+      orientations.forEach((orientation) => {
+        if (orientation.start !== previousEnd) return;
+        visit(
+          [...ordered, item],
+          [...unused.slice(0, index), ...unused.slice(index + 1)],
+          firstStart,
+          orientation.end,
+          orientation.reversed
+            ? [...reversedStepIds, item.stepId]
+            : reversedStepIds,
+        );
+      });
+    });
   };
 
-  const direct = attempt(false);
-  if (direct.ok) return direct;
-  const flipped = attempt(true);
-  if (flipped.ok) return flipped;
-  return flipped.reason.startsWith("环未闭合") ? direct : flipped;
+  const firstOrientations = [{ start: first.start, end: first.end, reversed: false }];
+  if (allowStepReversal && first.start !== first.end) {
+    firstOrientations.push({ start: first.end, end: first.start, reversed: true });
+  }
+  firstOrientations.forEach((orientation) => {
+    visit(
+      [first],
+      chains.slice(1),
+      orientation.start,
+      orientation.end,
+      orientation.reversed ? [first.stepId] : [],
+    );
+  });
+
+  if (solutions.length === 0) {
+    return { ok: false, reason: "断链/未闭合：已绑定步骤无法组成连续闭环" };
+  }
+
+  const canonicalOrder = (orderedStepIds) => {
+    const [head, ...tail] = orderedStepIds;
+    const reverse = [head, ...tail.slice().reverse()];
+    return [orderedStepIds.join("|"), reverse.join("|")].sort()[0];
+  };
+  const topologies = new Set(solutions.map((item) => canonicalOrder(item.orderedStepIds)));
+  if (topologies.size > 1) {
+    return { ok: false, reason: "已绑定步骤可组成多个闭环，无法唯一确定环向" };
+  }
+
+  solutions.sort((left, right) => {
+    const reversalDelta = left.reversedStepIds.length - right.reversedStepIds.length;
+    if (reversalDelta !== 0) return reversalDelta;
+    return left.orderedStepIds.join("|").localeCompare(right.orderedStepIds.join("|"));
+  });
+  return { ok: true, ...solutions[0] };
+};
+
+export const planRingTraversal = (ring, edges, { skipStepIds = [] } = {}) =>
+  ringTraversal(ring, edges, { skipStepIds });
+
+export const planRingOrientation = (ring, edges, { skipStepIds = [] } = {}) =>
+  ringTraversal(ring, edges, { skipStepIds, allowStepReversal: true });
+
+const refsInTraversalOrder = (ring, orderedStepIds) => {
+  const byId = new Map((ring?.steps ?? []).map((step) => [step.stepId, step]));
+  return orderedStepIds.flatMap((stepId) =>
+    (byId.get(stepId)?.edgeRefs ?? []).map((ref) => ({ ...ref })),
+  );
+};
+
+export const orderedRingRefs = (ring, edges, { skipStepIds = [] } = {}) => {
+  const traversal = planRingTraversal(ring, edges, { skipStepIds });
+  if (!traversal.ok) return traversal;
+  return {
+    ...traversal,
+    refs: refsInTraversalOrder(ring, traversal.orderedStepIds),
+  };
+};
+
+/** 排除步骤自身的闭合轮廓；与正常步骤共用同一条边是允许的 */
+export const exclusionRingRefs = (ring, edges, { exclusionStepIds = [] } = {}) => {
+  const steps = (ring?.steps ?? []).filter(
+    (step) => exclusionStepIds.includes(step.stepId) && (step.edgeRefs ?? []).length > 0,
+  );
+  if (steps.length === 0) return { ok: true, refs: [], orderedStepIds: [] };
+  const subRing = { ...ring, steps };
+  const traversal = planRingTraversal(subRing, edges);
+  if (!traversal.ok) return traversal;
+  return {
+    ...traversal,
+    refs: refsInTraversalOrder(subRing, traversal.orderedStepIds),
+  };
+};
+
+const reverseRefs = (refs) =>
+  refs
+    .slice()
+    .reverse()
+    .map((ref) => ({
+      ...ref,
+      direction: ref.direction === "forward" ? "reverse" : "forward",
+    }));
+
+const rotateToPlainStart = (refs, common) => {
+  const index = refs.findIndex((ref) => !common.has(ref.edgeId));
+  if (index < 0) return null;
+  return [...refs.slice(index), ...refs.slice(0, index)];
+};
+
+const sharedRun = (refs, common) => {
+  const start = refs.findIndex((ref) => common.has(ref.edgeId));
+  if (start < 0) return null;
+  let end = start;
+  while (end + 1 < refs.length && common.has(refs[end + 1].edgeId)) end += 1;
+  if (refs.slice(end + 1).some((ref) => common.has(ref.edgeId))) return { split: true };
+  return { start, end };
+};
+
+/**
+ * 有效外环 = 外环减去排除轮廓（差集模型）。
+ * - 无公共边：排除区完全内嵌，返回外环 + holes；
+ * - 公共边是一段连续子路径：用排除轮廓的另一段替换，得到凹口后的外环。
+ */
+export const effectiveRingRefs = (
+  ring,
+  edges,
+  { skipStepIds = [], exclusionStepIds = [] } = {},
+) => {
+  const outer = orderedRingRefs(ring, edges, { skipStepIds });
+  if (!outer.ok) return outer;
+  if (exclusionStepIds.length === 0) return { ...outer, holes: [] };
+
+  const exclusion = exclusionRingRefs(ring, edges, { exclusionStepIds });
+  if (!exclusion.ok) {
+    return { ok: false, reason: `排除轮廓未闭合：${exclusion.reason}` };
+  }
+  if (exclusion.refs.length === 0) return { ...outer, holes: [] };
+
+  const edgeMap = edgeMapOf(edges);
+  const info = (ref) => {
+    const edge = edgeMap.get(ref.edgeId);
+    if (!edge) return null;
+    const { startNodeId, endNodeId } = edgeEndpoints(edge, ref.direction);
+    return { ref, startNodeId, endNodeId };
+  };
+
+  const outerIds = new Set(outer.refs.map((ref) => ref.edgeId));
+  const exclusionIds = new Set(exclusion.refs.map((ref) => ref.edgeId));
+  const common = new Set([...outerIds].filter((id) => exclusionIds.has(id)));
+
+  if (common.size === 0) {
+    return { ...outer, holes: [exclusion.refs], sharedEdgeIds: [] };
+  }
+
+  const rotatedOuter = rotateToPlainStart(outer.refs, common);
+  const rotatedExclusion = rotateToPlainStart(exclusion.refs, common);
+  if (!rotatedOuter || !rotatedExclusion) {
+    return { ok: false, reason: "排除轮廓与外环完全重合" };
+  }
+  const outerRun = sharedRun(rotatedOuter, common);
+  const exclusionRun = sharedRun(rotatedExclusion, common);
+  if (!outerRun || !exclusionRun || outerRun.split || exclusionRun.split) {
+    return { ok: false, reason: "排除轮廓与外环的公共边不连续，无法确定差集边界" };
+  }
+
+  const outerShared = rotatedOuter.slice(outerRun.start, outerRun.end + 1).map(info);
+  const exclusionShared = rotatedExclusion
+    .slice(exclusionRun.start, exclusionRun.end + 1)
+    .map(info);
+  if (outerShared.some((item) => !item) || exclusionShared.some((item) => !item)) {
+    return { ok: false, reason: "排除轮廓或外环引用了无法解析的边" };
+  }
+
+  const outerNodes = [outerShared[0].startNodeId, ...outerShared.map((item) => item.endNodeId)];
+  const exclusionNodes = [
+    exclusionShared[0].startNodeId,
+    ...exclusionShared.map((item) => item.endNodeId),
+  ];
+  const sameDirection =
+    outerNodes.length === exclusionNodes.length &&
+    outerNodes.every((nodeId, index) => nodeId === exclusionNodes[index]);
+  const oppositeDirection =
+    outerNodes.length === exclusionNodes.length &&
+    outerNodes.every(
+      (nodeId, index) => nodeId === exclusionNodes[exclusionNodes.length - 1 - index],
+    );
+  if (!sameDirection && !oppositeDirection) {
+    return { ok: false, reason: "排除轮廓与外环的公共边走向不一致" };
+  }
+
+  const complementary = [
+    ...rotatedExclusion.slice(exclusionRun.end + 1),
+    ...rotatedExclusion.slice(0, exclusionRun.start),
+  ];
+  if (complementary.length === 0) {
+    return { ok: false, reason: "排除轮廓没有可替换的边" };
+  }
+  const spliced = sameDirection ? reverseRefs(complementary) : complementary;
+  const first = info(spliced[0]);
+  if (!first || first.startNodeId !== outerNodes[0]) {
+    return { ok: false, reason: "排除轮廓无法与外环端点衔接" };
+  }
+
+  return {
+    ok: true,
+    refs: [
+      ...rotatedOuter.slice(0, outerRun.start),
+      ...spliced,
+      ...rotatedOuter.slice(outerRun.end + 1),
+    ],
+    holes: [],
+    sharedEdgeIds: [...common],
+  };
 };
 
 /** 环诊断：断链、未绑定、重复边、闭合 */
-export const ringDiagnostics = (ring, edges) => {
+export const ringDiagnostics = (
+  ring,
+  edges,
+  { skipStepIds = [], exclusionStepIds = [] } = {},
+) => {
   const edgeMap = edgeMapOf(edges);
   const breaks = [];
   let unboundSteps = 0;
-  let previous = null;
-  const seen = new Set();
+  const seenTraversal = new Set();
+  const seenExclusion = new Set();
   const duplicateEdgeIds = [];
 
-  (ring?.steps ?? []).forEach((step) => {
-    if ((step.edgeRefs ?? []).length === 0) unboundSteps += 1;
-    (step.edgeRefs ?? []).forEach((ref) => {
-      if (seen.has(ref.edgeId)) duplicateEdgeIds.push(ref.edgeId);
-      seen.add(ref.edgeId);
-      const edge = edgeMap.get(ref.edgeId);
-      if (!edge) {
-        breaks.push({ afterStepId: step.stepId, reason: `边 ${ref.edgeId} 不存在` });
-        previous = null;
-        return;
-      }
-      const { startNodeId, endNodeId } = edgeEndpoints(edge, ref.direction);
-      if (previous && previous.endNodeId !== startNodeId) {
-        breaks.push({
-          afterStepId: previous.stepId,
-          reason: `${previous.endNodeId} ≠ ${startNodeId}`,
-        });
-      }
-      previous = { stepId: step.stepId, endNodeId };
-    });
-  });
-
-  let closed = false;
-  if (previous) {
-    const refs = flattenRingRefs(ring);
-    const firstEdge = edgeMap.get(refs[0].edgeId);
-    const firstStart = firstEdge
-      ? edgeEndpoints(firstEdge, refs[0].direction).startNodeId
-      : null;
-    closed = firstStart !== null && previous.endNodeId === firstStart;
-    if (!closed) {
-      breaks.push({
-        afterStepId: previous.stepId,
-        reason: `未闭合：${previous.endNodeId} ≠ ${firstStart}`,
+  (ring?.steps ?? [])
+    .filter((step) => !skipStepIds.includes(step.stepId))
+    .forEach((step) => {
+      const isExclusion = exclusionStepIds.includes(step.stepId);
+      if (!isExclusion && (step.edgeRefs ?? []).length === 0) unboundSteps += 1;
+      const seen = isExclusion ? seenExclusion : seenTraversal;
+      (step.edgeRefs ?? []).forEach((ref) => {
+        if (seen.has(ref.edgeId)) duplicateEdgeIds.push(ref.edgeId);
+        seen.add(ref.edgeId);
+        const edge = edgeMap.get(ref.edgeId);
+        if (!edge) {
+          breaks.push({ afterStepId: step.stepId, reason: `边 ${ref.edgeId} 不存在` });
+        }
       });
+    });
+
+  const traversal = planRingTraversal(ring, edges, { skipStepIds });
+  const closed = traversal.ok;
+  if (!closed && unboundSteps === 0) {
+    breaks.push({ afterStepId: null, reason: traversal.reason });
+  }
+
+  let exclusionClosed = null;
+  const hasExclusionEdges = (ring?.steps ?? []).some(
+    (step) => exclusionStepIds.includes(step.stepId) && (step.edgeRefs ?? []).length > 0,
+  );
+  if (hasExclusionEdges) {
+    const exclusion = exclusionRingRefs(ring, edges, { exclusionStepIds });
+    exclusionClosed = exclusion.ok;
+    if (!exclusion.ok) {
+      breaks.push({ afterStepId: null, reason: `排除轮廓：${exclusion.reason}` });
     }
   }
 
@@ -1038,6 +1305,7 @@ export const ringDiagnostics = (ring, edges) => {
     duplicateEdgeIds,
     breaks,
     closed,
+    exclusionClosed,
   };
 };
 
