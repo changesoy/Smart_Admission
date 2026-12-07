@@ -1983,7 +1983,15 @@
               "text": "北至灵山大街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000249", "direction": "reverse" },
+                { "edgeId": "be_0000248", "direction": "reverse" },
+                { "edgeId": "be_0000247", "direction": "reverse" },
+                { "edgeId": "be_0000246", "direction": "reverse" },
+                { "edgeId": "be_0000245", "direction": "reverse" },
+                { "edgeId": "be_0000244", "direction": "reverse" },
+                { "edgeId": "be_0000243", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000154",
@@ -1991,7 +1999,9 @@
               "text": "东至上高东路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000468", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000155",
@@ -1999,7 +2009,12 @@
               "text": "西至梳洗河",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000119", "direction": "forward" },
+                { "edgeId": "be_0000120", "direction": "forward" },
+                { "edgeId": "be_0000121", "direction": "forward" },
+                { "edgeId": "be_0000122", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000156",
@@ -2007,7 +2022,11 @@
               "text": "南至泮河大街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000262", "direction": "forward" },
+                { "edgeId": "be_0000263", "direction": "forward" },
+                { "edgeId": "be_0000466", "direction": "forward" }
+              ]
             }
           ]
         }
