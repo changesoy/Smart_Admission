@@ -116,6 +116,75 @@ test("无方位片段继承上一段，补充说明记为说明", () => {
   );
 });
 
+test("原文只有东、西、南时补空白北界步骤", () => {
+  assert.deepEqual(
+    splitBoundaryText("东至红门路，西至渿河，南至岱宗大街").map((step) => [step.side, step.text]),
+    [
+      ["东", "东至红门路"],
+      ["北", ""],
+      ["西", "西至渿河"],
+      ["南", "南至岱宗大街"],
+    ],
+  );
+  assert.deepEqual(
+    splitBoundaryText("西至渿河，南至岱宗大街，东至红门路").map((step) => [step.side, step.text]),
+    [
+      ["西", "西至渿河"],
+      ["南", "南至岱宗大街"],
+      ["东", "东至红门路"],
+      ["北", ""],
+    ],
+  );
+});
+
+test("创建计划允许空白北界并保留待绑定状态", () => {
+  const result = plan({ boundaryText: "东至甲路，西至乙路，南至丙路。" });
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(
+    result.zone.rings[0].steps.map((step) => [step.side, step.text]),
+    [
+      ["东", "东至甲路"],
+      ["北", ""],
+      ["西", "西至乙路"],
+      ["南", "南至丙路"],
+    ],
+  );
+  assert.deepEqual(
+    result.zone.rings[0].steps.map((step) => step.stepId),
+    ["zs_0000119", "zs_0000120", "zs_0000121", "zs_0000122"],
+  );
+});
+
+test("原文没有可识别方位时补齐四个空白方位步骤", () => {
+  const segments = splitBoundaryText(
+    "自东岳大街与唐王河交界处起，沿唐王河向北接北上高大街，沿北上高大街向西。",
+  );
+  assert.deepEqual(
+    segments.slice(0, 4).map((step) => [step.side, step.text]),
+    [
+      ["东", ""],
+      ["北", ""],
+      ["西", ""],
+      ["南", ""],
+    ],
+  );
+  assert.ok(segments.slice(4).every((step) => step.text.length > 0));
+});
+
+test("创建计划允许四个空白方位步骤", () => {
+  const result = plan({
+    boundaryText: "自甲路与乙河交界处起，沿乙河向北，沿丙路向西。",
+  });
+  assert.deepEqual(result.errors, []);
+  const [ring] = result.zone.rings;
+  const { steps } = ring;
+  assert.deepEqual(
+    steps.slice(0, 4).map((step) => step.side),
+    ["东", "北", "西", "南"],
+  );
+  assert.ok(steps.slice(0, 4).every((step) => step.text === ""));
+});
+
 test("创建计划分配学区、环与步骤 ID", () => {
   const result = plan();
   assert.deepEqual(result.errors, []);

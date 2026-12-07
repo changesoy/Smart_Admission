@@ -78,5 +78,34 @@ export const splitBoundaryText = (text) => {
     steps.push({ side: detected ?? side ?? "说明", text: segment });
   });
 
+  // 原文只写东、西、南三个方位时，北界补一个空白步骤，留待人工绑定。
+  // 北界插在东、西之间可保持步骤顺序为环向顺序；若东、西已相邻则不重复插入。
+  const directions = steps.map((step) => step.side);
+  const present = new Set(directions.filter((item) => ["东", "西", "南", "北"].includes(item)));
+
+  // 原文没有可识别方位时，补齐四个空白方位步骤供人工绑定，原文片段保留为说明。
+  if (present.size === 0 && steps.length >= 3) {
+    steps.unshift(
+      { side: "东", text: "" },
+      { side: "北", text: "" },
+      { side: "西", text: "" },
+      { side: "南", text: "" },
+    );
+  }
+
+  // 原文只写东、西、南三个方位时，北界补一个空白步骤，留待人工绑定。
+  if (present.size === 3 && !present.has("北") && present.has("东") && present.has("西")) {
+    const oppositePair = directions.findIndex(
+      (item, index) =>
+        index > 0 &&
+        ((item === "东" && directions[index - 1] === "西") ||
+          (item === "西" && directions[index - 1] === "东")),
+    );
+    steps.splice(oppositePair > 0 ? oppositePair : steps.length, 0, {
+      side: "北",
+      text: "",
+    });
+  }
+
   return steps;
 };

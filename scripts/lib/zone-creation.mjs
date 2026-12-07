@@ -50,7 +50,10 @@ const validateSteps = (steps, boundaryText, errors) => {
       pushError(errors, "steps", `${at} side 非法: ${JSON.stringify(step.side)}`);
     }
     if (!step.text) {
-      pushError(errors, "steps", `${at} text 为空`);
+      // 原文无可识别方位时，东、西、南、北四个空白方位步骤用于人工补绑。
+      if (!["东", "西", "南", "北"].includes(step.side)) {
+        pushError(errors, "steps", `${at} text 为空`);
+      }
     } else if (!boundaryText.includes(step.text)) {
       pushError(errors, "steps", `${at} text 不是四至原文的连续片段: ${step.text}`);
     }

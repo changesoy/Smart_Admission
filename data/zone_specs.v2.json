@@ -199,6 +199,38 @@
           "role": "outer",
           "steps": [
             {
+              "stepId": "zs_0000120",
+              "side": "东",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000121",
+              "side": "北",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000122",
+              "side": "西",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000123",
+              "side": "南",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
               "stepId": "zs_0000012",
               "side": "说明",
               "text": "自东岳大街与唐王河交界处起，沿唐王河向北接北上高大街",
@@ -323,7 +355,37 @@
               "text": "东至红门路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000351",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000194",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000311",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000312",
+                  "direction": "forward"
+                }
+              ]
+            },
+            {
+              "stepId": "zs_0000119",
+              "side": "北",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000222",
+                  "direction": "reverse"
+                }
+              ]
             },
             {
               "stepId": "zs_0000023",
@@ -331,7 +393,20 @@
               "text": "西至渿河",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000102",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000103",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000104",
+                  "direction": "forward"
+                }
+              ]
             },
             {
               "stepId": "zs_0000024",
@@ -339,7 +414,12 @@
               "text": "南至岱宗大街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000172",
+                  "direction": "forward"
+                }
+              ]
             },
             {
               "stepId": "zs_0000025",
@@ -396,7 +476,16 @@
               "text": "北界：东岳大街以南自东岳大街与温泉路交界处起，沿东岳大街向东、至与唐王河交界处止",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000180",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000181",
+                  "direction": "forward"
+                }
+              ]
             },
             {
               "stepId": "zs_0000027",
@@ -404,7 +493,12 @@
               "text": "西界：温泉路以东自温泉路与东岳大街交界处起，沿温泉路向南、至与东湖路交界处止",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000159",
+                  "direction": "forward"
+                }
+              ]
             },
             {
               "stepId": "zs_0000028",
@@ -412,7 +506,16 @@
               "text": "南界：东湖路以北自东湖路与温泉路交界处起，沿东湖路向东、至与唐王河交界处止",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000280",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000281",
+                  "direction": "forward"
+                }
+              ]
             },
             {
               "stepId": "zs_0000029",
@@ -420,7 +523,12 @@
               "text": "东界：唐王河以西自东湖路与唐王河交界处起，沿唐王河向北、至与东岳大街交界处止",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000328",
+                  "direction": "forward"
+                }
+              ]
             },
             {
               "stepId": "zs_0000030",
@@ -610,10 +718,22 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                { "edgeId": "be_0000290", "direction": "reverse" },
-                { "edgeId": "be_0000289", "direction": "reverse" },
-                { "edgeId": "be_0000288", "direction": "reverse" },
-                { "edgeId": "be_0000287", "direction": "reverse" }
+                {
+                  "edgeId": "be_0000290",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000289",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000288",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000287",
+                  "direction": "reverse"
+                }
               ]
             },
             {
@@ -623,12 +743,30 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                { "edgeId": "be_0000154", "direction": "forward" },
-                { "edgeId": "be_0000155", "direction": "forward" },
-                { "edgeId": "be_0000156", "direction": "forward" },
-                { "edgeId": "be_0000157", "direction": "forward" },
-                { "edgeId": "be_0000158", "direction": "forward" },
-                { "edgeId": "be_0000159", "direction": "forward" }
+                {
+                  "edgeId": "be_0000154",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000155",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000156",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000157",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000158",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000159",
+                  "direction": "forward"
+                }
               ]
             },
             {
@@ -638,9 +776,18 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                { "edgeId": "be_0000279", "direction": "reverse" },
-                { "edgeId": "be_0000278", "direction": "reverse" },
-                { "edgeId": "be_0000277", "direction": "reverse" }
+                {
+                  "edgeId": "be_0000279",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000278",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000277",
+                  "direction": "reverse"
+                }
               ]
             },
             {
@@ -650,10 +797,22 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                { "edgeId": "be_0000380", "direction": "reverse" },
-                { "edgeId": "be_0000379", "direction": "reverse" },
-                { "edgeId": "be_0000378", "direction": "reverse" },
-                { "edgeId": "be_0000377", "direction": "reverse" }
+                {
+                  "edgeId": "be_0000380",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000379",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000378",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000377",
+                  "direction": "reverse"
+                }
               ]
             }
           ]
@@ -1057,6 +1216,38 @@
           "role": "outer",
           "steps": [
             {
+              "stepId": "zs_0000124",
+              "side": "东",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000125",
+              "side": "北",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000126",
+              "side": "西",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000127",
+              "side": "南",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
               "stepId": "zs_0000081",
               "side": "说明",
               "text": "校场街以西",
@@ -1190,6 +1381,38 @@
           "ringId": "zr_000013",
           "role": "outer",
           "steps": [
+            {
+              "stepId": "zs_0000128",
+              "side": "东",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000129",
+              "side": "北",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000130",
+              "side": "西",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000131",
+              "side": "南",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
             {
               "stepId": "zs_0000095",
               "side": "说明",

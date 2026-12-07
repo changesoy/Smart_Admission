@@ -5,7 +5,7 @@
     "networkNode": 336,
     "networkEdge": 464,
     "zoneRing": 14,
-    "zoneStep": 118,
+    "zoneStep": 131,
     "boundaryRuling": 7
   },
   "entries": [
@@ -2163,6 +2163,123 @@
       "id": "zs_0000118",
       "entityType": "zoneStep",
       "createdAt": "2026-11-17"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000119",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000120",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000121",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000122",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000123",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000124",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000125",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000126",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000127",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000128",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000129",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000130",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000131",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
     },
     {
       "lifecycle": "active",
