@@ -651,11 +651,13 @@
       ],
       "derivationType": "featureEndpoint",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "bn_000337"
+      ],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-07"
     },
     {
       "nodeId": "bn_000033",
@@ -899,11 +901,13 @@
       ],
       "derivationType": "featureEndpoint",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "bn_000338"
+      ],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-07"
     },
     {
       "nodeId": "bn_000045",
@@ -2613,11 +2617,13 @@
       ],
       "derivationType": "featureEndpoint",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "bn_000337"
+      ],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-07"
     },
     {
       "nodeId": "bn_000126",
@@ -2741,11 +2747,13 @@
       ],
       "derivationType": "featureEndpoint",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "bn_000338"
+      ],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-07"
     },
     {
       "nodeId": "bn_000132",
@@ -8000,6 +8008,62 @@
       "supersedes": [],
       "supersededBy": [],
       "createdAt": "2026-11-21",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000337",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "岱宗大街×康复路",
+      "placements": [
+        {
+          "featureId": "bf_000014",
+          "partIndex": 0,
+          "vertexIndex": 64
+        },
+        {
+          "featureId": "bf_000055",
+          "partIndex": 0,
+          "vertexIndex": 0
+        }
+      ],
+      "derivationType": "featureEndpoint",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "bn_000032",
+        "bn_000125"
+      ],
+      "supersededBy": [],
+      "createdAt": "2026-12-07",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000338",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "泮河大街×上高东路",
+      "placements": [
+        {
+          "featureId": "bf_000019",
+          "partIndex": 0,
+          "vertexIndex": 315
+        },
+        {
+          "featureId": "bf_000058",
+          "partIndex": 0,
+          "vertexIndex": 0
+        }
+      ],
+      "derivationType": "featureEndpoint",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "bn_000044",
+        "bn_000131"
+      ],
+      "supersededBy": [],
+      "createdAt": "2026-12-07",
       "retiredAt": null
     }
   ]

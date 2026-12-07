@@ -4096,13 +4096,13 @@
       "lengthM": 3.4,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [
         "be_0000016"
       ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-07"
     },
     {
       "edgeId": "be_0000201",
@@ -5312,13 +5312,13 @@
       "lengthM": 21.7,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [
         "be_0000022"
       ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-07"
     },
     {
       "edgeId": "be_0000265",
@@ -8532,11 +8532,11 @@
       "lengthM": 633.5,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
       "supersededBy": [],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-07"
     },
     {
       "edgeId": "be_0000435",
@@ -8796,11 +8796,11 @@
       "lengthM": 1768.2,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
       "supersededBy": [],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-07"
     },
     {
       "edgeId": "be_0000449",
@@ -9104,6 +9104,74 @@
       ],
       "supersededBy": [],
       "createdAt": "2026-11-21",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0000465",
+      "featureId": "bf_000014",
+      "partIndex": 0,
+      "fromNodeId": "bn_000242",
+      "toNodeId": "bn_000337",
+      "fromVertexIndex": 63,
+      "toVertexIndex": 64,
+      "lengthM": 3.4,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-07",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0000466",
+      "featureId": "bf_000019",
+      "partIndex": 0,
+      "fromNodeId": "bn_000286",
+      "toNodeId": "bn_000338",
+      "fromVertexIndex": 314,
+      "toVertexIndex": 315,
+      "lengthM": 21.7,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-07",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0000467",
+      "featureId": "bf_000055",
+      "partIndex": 0,
+      "fromNodeId": "bn_000337",
+      "toNodeId": "bn_000320",
+      "fromVertexIndex": 0,
+      "toVertexIndex": 8,
+      "lengthM": 633.5,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-07",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0000468",
+      "featureId": "bf_000058",
+      "partIndex": 0,
+      "fromNodeId": "bn_000338",
+      "toNodeId": "bn_000275",
+      "fromVertexIndex": 0,
+      "toVertexIndex": 18,
+      "lengthM": 1768.2,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-07",
       "retiredAt": null
     }
   ]

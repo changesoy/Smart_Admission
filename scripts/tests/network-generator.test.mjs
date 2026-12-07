@@ -382,6 +382,38 @@ test("boundaryEligible=false 的要素生成边继承 false", () => {
   auditEdges.forEach((edge) => assert.equal(edge.boundaryEligible, false));
 });
 
+test("不同要素的端点在同一坐标时合并为同一节点", () => {
+  const input = baseInput();
+  const result = buildNetwork({
+    ...input,
+    decisions: { schemaVersion: 1, decisions: [] },
+    previousNodes: { nodes: [] },
+    previousEdges: { edges: [] },
+  });
+  assert.deepEqual(result.report.errors, []);
+
+  const corner = result.nodes.nodes.filter(
+    (node) =>
+      node.lifecycle === "active" &&
+      node.nodeType === "intersection" &&
+      node.label.includes("测试南界") &&
+      node.label.includes("测试东界"),
+  );
+  assert.equal(corner.length, 1);
+  assert.equal(corner[0].placements.length, 2);
+
+  const incident = result.edges.edges.filter(
+    (edge) =>
+      edge.lifecycle === "active" &&
+      (edge.fromNodeId === corner[0].nodeId || edge.toNodeId === corner[0].nodeId),
+  );
+  assert.equal(incident.length, 2);
+  assert.deepEqual(
+    [...new Set(incident.map((edge) => edge.featureId))].sort(),
+    ["bf_900001", "bf_900002"],
+  );
+});
+
 test("输入数组顺序扰动不改变输出字节", () => {
   const input = baseInput();
   const perturbed = {

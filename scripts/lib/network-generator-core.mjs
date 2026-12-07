@@ -17,6 +17,7 @@ import {
   isId,
   LIFECYCLES,
   NODE_TYPES,
+  roundCoord,
   VERIFICATION_STATUSES,
 } from "./network-schema.mjs";
 import {
@@ -113,6 +114,10 @@ const buildNodeCandidates = (featureIndex, decisions, report) => {
   const section = "network_nodes";
   const candidates = [];
   const placementOwners = new Map();
+  // 不同要素的端点落在同一坐标时合并成一个节点，避免“线接上了但 nodeId 不同”导致的假断链
+  const terminalByCoordinate = new Map();
+  const coordinateKey = (coordinate) =>
+    `${roundCoord(coordinate[0])},${roundCoord(coordinate[1])}`;
 
   const register = (candidate) => {
     candidates.push(candidate);
@@ -163,7 +168,33 @@ const buildNodeCandidates = (featureIndex, decisions, report) => {
         [0, last].forEach((vertexIndex) => {
           const placement = { featureId: feature.featureId, partIndex, vertexIndex };
           if (placementOwners.has(placementKey(placement))) return;
-          register({
+
+          const coordinateKeyValue = coordinateKey(part[vertexIndex]);
+          const existing = terminalByCoordinate.get(coordinateKeyValue);
+          if (existing) {
+            existing.placements.push(placement);
+            placementOwners.set(placementKey(placement), existing);
+            const featureIds = [...new Set(existing.placements.map((item) => item.featureId))];
+            const names = [
+              ...new Set(
+                existing.placements.map(
+                  (item) =>
+                    featureIndex.get(item.featureId)?.props.canonicalName ?? item.featureId,
+                ),
+              ),
+            ];
+            existing.nodeType = featureIds.length >= 2 ? "intersection" : "control";
+            existing.label = names.join("×");
+            existing.verificationStatus = lowestVerification(
+              existing.placements.map(
+                (item) =>
+                  featureIndex.get(item.featureId)?.verificationStatus ?? "unreviewed",
+              ),
+            );
+            return;
+          }
+
+          const candidate = register({
             nodeType: "terminal",
             connectionType: "connected",
             derivationType: "featureEndpoint",
@@ -172,6 +203,7 @@ const buildNodeCandidates = (featureIndex, decisions, report) => {
             verificationStatus: feature.verificationStatus,
             decisionId: null,
           });
+          terminalByCoordinate.set(coordinateKeyValue, candidate);
         });
         return;
       }
