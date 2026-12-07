@@ -94,21 +94,34 @@
           "reason": "环东侧 29 个顶点逐点贴 river_007（偏差 0~23.4 m），与 zone_016 东界、zone_031 西界、zone_032 西界共用同一顶点序列；双龙河在该纬段距环 670~1036 m",
           "decidedAt": "2026-10-26",
           "decider": "用户",
-          "lifecycle": "active",
+          "lifecycle": "retired",
           "supersedes": [],
-          "supersededBy": [],
+          "supersededBy": [
+            "br_000008"
+          ],
           "createdAt": "2026-10-26",
-          "retiredAt": null
+          "retiredAt": "2026-12-07"
         },
         {
           "rulingId": "br_000003",
           "edge": "排除",
           "original": "除东湖路以北，温泉路以西区域",
           "adopted": "外环凹口：东湖路自迎春路向东至温泉路，温泉路自东湖路向北至东岳大街",
-          "reason": "该排除区与学区西界迎春路、北界东岳大街相接，未形成独立闭包；按凹口并入外环，不生成洞环。",
+          "reason": "该排除区与学区西界迎春路、北界东岳大街相接，排除轮廓包含公共边；外环保持完整，导入时按差集挖除排除区，不生成洞环。",
           "geometryRefs": {
-            "featureIds": [],
-            "edgeIds": []
+            "featureIds": [
+              "bf_000022",
+              "bf_000028",
+              "bf_000013",
+              "bf_000030"
+            ],
+            "edgeIds": [
+              "be_0000282",
+              "be_0000328",
+              "be_0000345",
+              "be_0000178",
+              "be_0000179"
+            ]
           },
           "decidedAt": "2026-11-17",
           "decider": "用户",
@@ -116,6 +129,28 @@
           "supersedes": [],
           "supersededBy": [],
           "createdAt": "2026-11-17",
+          "retiredAt": null
+        },
+        {
+          "rulingId": "br_000008",
+          "edge": "东",
+          "original": "双龙河",
+          "adopted": "双龙河",
+          "geometryRefs": {
+            "featureIds": [
+              "bf_000008"
+            ],
+            "edgeIds": []
+          },
+          "reason": "原裁定 br_000001 的唐王河结论仅在凤台学校学区（zone_031）生效，其他学区不采信；zone_006 东界按官方原文和步骤文本采用双龙河。",
+          "decidedAt": "2026-12-07",
+          "decider": "用户",
+          "lifecycle": "active",
+          "supersedes": [
+            "br_000001"
+          ],
+          "supersededBy": [],
+          "createdAt": "2026-12-07",
           "retiredAt": null
         }
       ],
@@ -132,7 +167,13 @@
               "rulingIds": [
                 "br_000003"
               ],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000178", "direction": "forward" },
+                { "edgeId": "be_0000179", "direction": "forward" },
+                { "edgeId": "be_0000328", "direction": "reverse" },
+                { "edgeId": "be_0000282", "direction": "forward" },
+                { "edgeId": "be_0000345", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000118",
@@ -150,7 +191,15 @@
               "text": "北至东岳大街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000178", "direction": "forward" },
+                { "edgeId": "be_0000179", "direction": "forward" },
+                { "edgeId": "be_0000180", "direction": "forward" },
+                { "edgeId": "be_0000181", "direction": "forward" },
+                { "edgeId": "be_0000182", "direction": "forward" },
+                { "edgeId": "be_0000183", "direction": "forward" },
+                { "edgeId": "be_0000184", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000007",
@@ -158,9 +207,13 @@
               "text": "东至双龙河",
               "sourceType": "boundaryRuling",
               "rulingIds": [
-                "br_000001"
+                "br_000008"
               ],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000131", "direction": "forward" },
+                { "edgeId": "be_0000132", "direction": "forward" },
+                { "edgeId": "be_0000133", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000010",
@@ -168,7 +221,14 @@
               "text": "南至灵山大街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000246", "direction": "reverse" },
+                { "edgeId": "be_0000245", "direction": "reverse" },
+                { "edgeId": "be_0000244", "direction": "reverse" },
+                { "edgeId": "be_0000243", "direction": "reverse" },
+                { "edgeId": "be_0000242", "direction": "reverse" },
+                { "edgeId": "be_0000241", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000008",
@@ -176,7 +236,11 @@
               "text": "西至迎春路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000343", "direction": "forward" },
+                { "edgeId": "be_0000344", "direction": "forward" },
+                { "edgeId": "be_0000345", "direction": "forward" }
+              ]
             }
           ]
         }
@@ -663,7 +727,11 @@
               "text": "东至芝田河",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000145", "direction": "forward" },
+                { "edgeId": "be_0000459", "direction": "forward" },
+                { "edgeId": "be_0000460", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000039",
@@ -673,7 +741,15 @@
               "rulingIds": [
                 "br_000002"
               ],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000160", "direction": "reverse" },
+                { "edgeId": "be_0000159", "direction": "reverse" },
+                { "edgeId": "be_0000158", "direction": "reverse" },
+                { "edgeId": "be_0000157", "direction": "reverse" },
+                { "edgeId": "be_0000156", "direction": "reverse" },
+                { "edgeId": "be_0000155", "direction": "reverse" },
+                { "edgeId": "be_0000154", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000040",
@@ -681,7 +757,12 @@
               "text": "南至五马街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000461", "direction": "forward" },
+                { "edgeId": "be_0000462", "direction": "forward" },
+                { "edgeId": "be_0000463", "direction": "forward" },
+                { "edgeId": "be_0000464", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000041",
@@ -689,7 +770,17 @@
               "text": "北至谢过城街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000287", "direction": "forward" },
+                { "edgeId": "be_0000288", "direction": "forward" },
+                { "edgeId": "be_0000289", "direction": "forward" },
+                { "edgeId": "be_0000290", "direction": "forward" },
+                { "edgeId": "be_0000376", "direction": "reverse" },
+                { "edgeId": "be_0000076", "direction": "forward" },
+                { "edgeId": "be_0000077", "direction": "forward" },
+                { "edgeId": "be_0000078", "direction": "forward" },
+                { "edgeId": "be_0000079", "direction": "forward" }
+              ]
             }
           ]
         }

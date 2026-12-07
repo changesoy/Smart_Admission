@@ -935,9 +935,11 @@
       "createdAt": "2026-11-17"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-07",
+      "supersededBy": [
+        "br_000008"
+      ],
       "legacyRefs": [
         {
           "namespace": "legacyRuling",
@@ -2316,6 +2318,15 @@
       "id": "br_000007",
       "entityType": "boundaryRuling",
       "createdAt": "2026-11-17"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "br_000008",
+      "entityType": "boundaryRuling",
+      "createdAt": "2026-12-07"
     },
     {
       "lifecycle": "retired",
