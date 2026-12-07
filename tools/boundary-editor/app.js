@@ -36,7 +36,7 @@ import { validateZoneDraft } from "../../scripts/lib/zone-draft-schema.mjs";
 import { splitBoundaryText } from "../../scripts/lib/zone-text.mjs";
 
 const ui = {
-  mode: "mock",
+  mode: "real",
   zoneSpecs: null,
   schools: [],
   zonesGeo: null,
@@ -1729,7 +1729,7 @@ const boot = async () => {
     drawMap();
     initEditorForZone(currentZoneId());
     showBanner(
-      "mock 模式：矩形演示网络。切换「真实 data/」可编辑正式网络（需先运行生成器）。",
+      "真实 data/ 模式：已加载正式学区与网络，可在左上角切换学区开始点选。",
       "info",
     );
   } catch (error) {
