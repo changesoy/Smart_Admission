@@ -4,8 +4,8 @@
     "boundaryFeature": 61,
     "networkNode": 336,
     "networkEdge": 464,
-    "zoneRing": 14,
-    "zoneStep": 131,
+    "zoneRing": 47,
+    "zoneStep": 313,
     "boundaryRuling": 8
   },
   "entries": [
@@ -10108,6 +10108,1941 @@
       "id": "be_0000464",
       "entityType": "networkEdge",
       "createdAt": "2026-11-21"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000015",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000132",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000133",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000134",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000135",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000136",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000137",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000138",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000139",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000140",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000016",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000141",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000142",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000143",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000144",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000017",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000145",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000146",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000147",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000148",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000018",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000149",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000150",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000151",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000152",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000019",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000153",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000154",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000155",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000156",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000020",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000157",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000158",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000159",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000160",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000021",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000161",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000162",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000163",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000164",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000022",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000165",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000166",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000167",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000168",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000169",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000170",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000171",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000172",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000173",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000174",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000175",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000023",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000176",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000177",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000178",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000179",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000024",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000180",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000181",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000182",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000183",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000184",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000185",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000025",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000186",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000187",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000188",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000189",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000190",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000191",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000192",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000193",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000194",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000026",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000195",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000196",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000197",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000198",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000199",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000200",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000201",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000202",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000027",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000203",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000204",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000205",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000206",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000207",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000208",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000028",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000209",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000210",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000211",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000212",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000029",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000213",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000214",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000215",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000216",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000030",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000217",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000218",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000219",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000220",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000031",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000221",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000222",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000223",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000224",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000032",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000225",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000226",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000227",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000228",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000033",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000229",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000230",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000231",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000232",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000034",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000233",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000234",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000235",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000236",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000035",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000237",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000238",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000239",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000240",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000036",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000241",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000242",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000243",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000244",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000037",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000245",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000246",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000247",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000248",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000038",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000249",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000250",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000251",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000252",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000039",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000253",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000254",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000255",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000256",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000257",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000258",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000259",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000260",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000261",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000262",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000263",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000264",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000265",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000266",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000040",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000267",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000268",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000269",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000270",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000041",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000271",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000272",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000273",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000274",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000042",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000275",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000276",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000277",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000278",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000279",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000280",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000281",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000282",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000283",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000284",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000285",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000286",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000287",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000043",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000288",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000289",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000290",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000291",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000044",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000292",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000293",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000294",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000295",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000045",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000296",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000297",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000298",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000299",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000046",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000300",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000301",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000302",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000303",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zr_000047",
+      "entityType": "zoneRing",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000304",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000305",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000306",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000307",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000308",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000309",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000310",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000311",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000312",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "zs_0000313",
+      "entityType": "zoneStep",
+      "createdAt": "2026-12-07"
     }
   ]
 }

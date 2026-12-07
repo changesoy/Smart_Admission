@@ -1674,7 +1674,9 @@
               "text": "东界：博阳路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000391", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000114",
@@ -1682,7 +1684,9 @@
               "text": "西界：明堂路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000385", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000115",
@@ -1690,12 +1694,2133 @@
               "text": "北界：环山东路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000072", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000116",
               "side": "南",
               "text": "南界：谢过城街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": [
+                { "edgeId": "be_0000077", "direction": "forward" },
+                { "edgeId": "be_0000078", "direction": "forward" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_041",
+      "zoneName": "山东省泰安东岳中学（小学部）学区",
+      "schoolId": "school_p_001",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "小学部：东界：自迎暄大街与唐王河交界处起，沿唐王河向北、接岱宗大街、沿岱宗大街向西、至岱道庵路向北、与擂鼓石大街交界处止。西界：自擂鼓石大街与虎山东路交界处起，沿虎山东路向南、过岱宗大街、经三角花园岱东市场、接迎春路、接复退军人精神病院至梳洗河东岸，并沿梳洗河东岸向南至与迎暄大街交界处止。南界：自迎暄大街与梳洗河东岸交界处起，沿迎暄大街向东、至与唐王河交界处止。北界：自岱道庵路与擂鼓石大街交界处起，沿擂鼓石大街向西至与虎山东路交界处止。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000015",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000132",
+              "side": "东",
+              "text": "东界：自迎暄大街与唐王河交界处起",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000133",
+              "side": "东",
+              "text": "沿唐王河向北、接岱宗大街、沿岱宗大街向西、至岱道庵路向北、与擂鼓石大街交界处止",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000134",
+              "side": "西",
+              "text": "西界：自擂鼓石大街与虎山东路交界处起",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000135",
+              "side": "西",
+              "text": "沿虎山东路向南、过岱宗大街、经三角花园岱东市场、接迎春路、接复退军人精神病院至梳洗河东岸",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000136",
+              "side": "西",
+              "text": "并沿梳洗河东岸向南至与迎暄大街交界处止",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000137",
+              "side": "南",
+              "text": "南界：自迎暄大街与梳洗河东岸交界处起",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000138",
+              "side": "南",
+              "text": "沿迎暄大街向东、至与唐王河交界处止",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000139",
+              "side": "北",
+              "text": "北界：自岱道庵路与擂鼓石大街交界处起",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000140",
+              "side": "北",
+              "text": "沿擂鼓石大街向西至与虎山东路交界处止",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_042",
+      "zoneName": "山东省泰安迎春学校（小学部）学区",
+      "schoolId": "school_p_002",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "小学部：北至灵山大街，东至迎春路，南至辛泰铁路，西至迎春西路。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000016",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000141",
+              "side": "北",
+              "text": "北至灵山大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000142",
+              "side": "东",
+              "text": "东至迎春路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000143",
+              "side": "南",
+              "text": "南至辛泰铁路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000144",
+              "side": "西",
+              "text": "西至迎春西路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_043",
+      "zoneName": "泰安市泰山区泰前中学（小学部）学区",
+      "schoolId": "school_p_022",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "小学部：北至艾洼小区，南至北上高大街，东至明堂路，西至岱道庵路。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000017",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000145",
+              "side": "北",
+              "text": "北至艾洼小区",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000146",
+              "side": "南",
+              "text": "南至北上高大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000147",
+              "side": "东",
+              "text": "东至明堂路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000148",
+              "side": "西",
+              "text": "西至岱道庵路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_044",
+      "zoneName": "泰安市泰山区上高学校（初中部）学区",
+      "schoolId": "school_m_014",
+      "stage": "初中",
+      "year": 2025,
+      "boundaryText": "初中部：东至灵山大街，西至博城路，北至东湖路、灵山大街，南至泮河大街。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000018",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000149",
+              "side": "东",
+              "text": "东至灵山大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000150",
+              "side": "西",
+              "text": "西至博城路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000151",
+              "side": "北",
+              "text": "北至东湖路、灵山大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000152",
+              "side": "南",
+              "text": "南至泮河大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_045",
+      "zoneName": "泰安市泰山区上高学校（小学部）学区",
+      "schoolId": "school_p_029",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "小学部：北至灵山大街，东至上高东路，西至梳洗河，南至泮河大街。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000019",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000153",
+              "side": "北",
+              "text": "北至灵山大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000154",
+              "side": "东",
+              "text": "东至上高东路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000155",
+              "side": "西",
+              "text": "西至梳洗河",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000156",
+              "side": "南",
+              "text": "南至泮河大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_046",
+      "zoneName": "泰安市泰山区第二实验学校（小学部）学区",
+      "schoolId": "school_p_030",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "东至博阳路（含博阳路东西张庄村、西张店村），北至谢过城街，西至天烛峰路，南至东岳大街东段。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000020",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000157",
+              "side": "东",
+              "text": "东至博阳路（含博阳路东西张庄村、西张店村）",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000158",
+              "side": "北",
+              "text": "北至谢过城街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000159",
+              "side": "西",
+              "text": "西至天烛峰路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000160",
+              "side": "南",
+              "text": "南至东岳大街东段",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_047",
+      "zoneName": "泰安市泰山区第二实验学校（初中部）学区",
+      "schoolId": "school_p_030",
+      "stage": "初中",
+      "year": 2025,
+      "boundaryText": "东至博阳路（含博阳路东西张庄村、西张店村），北至谢过城街，西至天烛峰路，南至东岳大街东段。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000021",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000161",
+              "side": "东",
+              "text": "东至博阳路（含博阳路东西张庄村、西张店村）",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000162",
+              "side": "北",
+              "text": "北至谢过城街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000163",
+              "side": "西",
+              "text": "西至天烛峰路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000164",
+              "side": "南",
+              "text": "南至东岳大街东段",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_048",
+      "zoneName": "泰安市泰山区梅山路中学学区",
+      "schoolId": "school_m_011",
+      "stage": "初中",
+      "year": 2025,
+      "boundaryText": "自堰东路与万官大街交汇处起，沿堰东路向南至大官庄街，沿大官庄街向西至盛和路，沿盛和路向北至堰岭环路，沿堰岭环路向东至梅山东路，沿梅山东路向南至万官大街，沿万官大街向东至堰东路（万官路学校除外）。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000022",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000165",
+              "side": "东",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000166",
+              "side": "北",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000167",
+              "side": "西",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000168",
+              "side": "南",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000169",
+              "side": "说明",
+              "text": "自堰东路与万官大街交汇处起",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000170",
+              "side": "说明",
+              "text": "沿堰东路向南至大官庄街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000171",
+              "side": "说明",
+              "text": "沿大官庄街向西至盛和路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000172",
+              "side": "说明",
+              "text": "沿盛和路向北至堰岭环路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000173",
+              "side": "说明",
+              "text": "沿堰岭环路向东至梅山东路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000174",
+              "side": "说明",
+              "text": "沿梅山东路向南至万官大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000175",
+              "side": "说明",
+              "text": "沿万官大街向东至堰东路（万官路学校除外）",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_049",
+      "zoneName": "山东省泰安市实验学校学区",
+      "schoolId": "school_p_004",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "西至：渿河东路，北至：金山西街沿线－金山西街－擂鼓石大街－金山东巷（路东）－金山东街－红门路，东至：环山路－虎山路，南至：岱庙北街－仰圣街（路西）－东岳大街。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000023",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000176",
+              "side": "西",
+              "text": "西至：渿河东路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000177",
+              "side": "北",
+              "text": "北至：金山西街沿线－金山西街－擂鼓石大街－金山东巷（路东）－金山东街－红门路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000178",
+              "side": "东",
+              "text": "东至：环山路－虎山路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000179",
+              "side": "南",
+              "text": "南至：岱庙北街－仰圣街（路西）－东岳大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_050",
+      "zoneName": "山东省泰安师范学校附属学校学区",
+      "schoolId": "school_p_005",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "西界：自虎山路与迎暄大街交界处起，沿虎山路向北，过岱宗大街、擂鼓石大街，至环山路交界处止。（含虎山路西、法院街北、仰圣街东、岱庙北街南区域。）南界：自虎山路与迎暄大街交界处起，沿迎暄大街向东至梳洗河西岸交界处止。东界：自梳洗河西岸与迎暄大街交界处起，沿梳洗河西岸向北至优抚医院，接迎春路向西北、到虎山东路交界处，沿虎山东路向北至与环山路交界处止。北界：自梳洗河东岸与环山路交界处起，沿环山路向东，至与虎山东路交界处止。包括东关村一、二队的村民和88医院。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000024",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000180",
+              "side": "西",
+              "text": "西界：自虎山路与迎暄大街交界处起，沿虎山路向北，过岱宗大街、擂鼓石大街，至环山路交界处止",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000181",
+              "side": "说明",
+              "text": "（含虎山路西、法院街北、仰圣街东、岱庙北街南区域。）",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000182",
+              "side": "南",
+              "text": "南界：自虎山路与迎暄大街交界处起，沿迎暄大街向东至梳洗河西岸交界处止",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000183",
+              "side": "东",
+              "text": "东界：自梳洗河西岸与迎暄大街交界处起，沿梳洗河西岸向北至优抚医院，接迎春路向西北、到虎山东路交界处，沿虎山东路向北至与环山路交界处止",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000184",
+              "side": "北",
+              "text": "北界：自梳洗河东岸与环山路交界处起，沿环山路向东，至与虎山东路交界处止",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000185",
+              "side": "说明",
+              "text": "包括东关村一、二队的村民和88医院",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_051",
+      "zoneName": "泰安市第一实验学校通天街校区学区",
+      "schoolId": "school_p_006",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "东界：自虎山路与财源大街交界处起，沿虎山路向北至虎山路与法院街交界处。南界：自虎山路与财源大街交界处起，沿财源大街向西至青年路。西界：自财源大街与青年路交界处起，沿青年路向北至青年路与白玉堂街交界处。北界：自虎山路与法院街交界处起，向西沿法院街—文化街（内部街巷，与法院街首尾相连）至仰圣街；沿岱庙南墙向西经白玉堂街至青年路。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000025",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000186",
+              "side": "东",
+              "text": "东界：自虎山路与财源大街交界处起",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000187",
+              "side": "东",
+              "text": "沿虎山路向北至虎山路与法院街交界处",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000188",
+              "side": "南",
+              "text": "南界：自虎山路与财源大街交界处起",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000189",
+              "side": "南",
+              "text": "沿财源大街向西至青年路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000190",
+              "side": "西",
+              "text": "西界：自财源大街与青年路交界处起",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000191",
+              "side": "西",
+              "text": "沿青年路向北至青年路与白玉堂街交界处",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000192",
+              "side": "北",
+              "text": "北界：自虎山路与法院街交界处起",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000193",
+              "side": "北",
+              "text": "向西沿法院街—文化街（内部街巷，与法院街首尾相连）至仰圣街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000194",
+              "side": "北",
+              "text": "沿岱庙南墙向西经白玉堂街至青年路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_052",
+      "zoneName": "泰安市泰山区温泉路小学学区",
+      "schoolId": "school_p_009",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "梳洗河以西，灵山大街以南，温泉路以东，南湖大街以北区域；南湖大街以南，梳洗河以西，惠丰园西小路以东，辛泰铁路以北区域。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000026",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000195",
+              "side": "西",
+              "text": "梳洗河以西",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000196",
+              "side": "南",
+              "text": "灵山大街以南",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000197",
+              "side": "东",
+              "text": "温泉路以东",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000198",
+              "side": "北",
+              "text": "南湖大街以北区域",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000199",
+              "side": "南",
+              "text": "南湖大街以南",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000200",
+              "side": "西",
+              "text": "梳洗河以西",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000201",
+              "side": "东",
+              "text": "惠丰园西小路以东",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000202",
+              "side": "北",
+              "text": "辛泰铁路以北区域",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_053",
+      "zoneName": "泰安市财源办事处仓库路学校学区",
+      "schoolId": "school_p_010",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "东至龙潭路，北至东岳大街，南至京沪铁路，后七里社区，西至望岳东路，加西边乐园小区、海关宿舍、锦绣园小区。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000027",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000203",
+              "side": "东",
+              "text": "东至龙潭路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000204",
+              "side": "北",
+              "text": "北至东岳大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000205",
+              "side": "南",
+              "text": "南至京沪铁路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000206",
+              "side": "南",
+              "text": "后七里社区",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000207",
+              "side": "西",
+              "text": "西至望岳东路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000208",
+              "side": "说明",
+              "text": "加西边乐园小区、海关宿舍、锦绣园小区",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_054",
+      "zoneName": "泰安市财源办事处西关学校学区",
+      "schoolId": "school_p_012",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "财源大街以北，渿河以西，岱宗大街以南，傲徕峰路以东。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000028",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000209",
+              "side": "北",
+              "text": "财源大街以北",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000210",
+              "side": "西",
+              "text": "渿河以西",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000211",
+              "side": "南",
+              "text": "岱宗大街以南",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000212",
+              "side": "东",
+              "text": "傲徕峰路以东",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_055",
+      "zoneName": "泰安市财源办事处财源学校学区",
+      "schoolId": "school_p_013",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "财源大街以南，龙潭路以西，下河桥以东，灵山大街以北。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000029",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000213",
+              "side": "南",
+              "text": "财源大街以南",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000214",
+              "side": "西",
+              "text": "龙潭路以西",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000215",
+              "side": "东",
+              "text": "下河桥以东",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000216",
+              "side": "北",
+              "text": "灵山大街以北",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_056",
+      "zoneName": "泰安市财源办事处七里埠学校学区",
+      "schoolId": "school_p_014",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "东至荣疗东路，西至长城路，北至东岳大街南侧泰肥铁路，南至泰山大街。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000030",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000217",
+              "side": "东",
+              "text": "东至荣疗东路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000218",
+              "side": "西",
+              "text": "西至长城路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000219",
+              "side": "北",
+              "text": "北至东岳大街南侧泰肥铁路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000220",
+              "side": "南",
+              "text": "南至泰山大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_057",
+      "zoneName": "泰安市泰山区财源实验学校学区",
+      "schoolId": "school_p_015",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "东至龙潭路，南至泮河大街，西至迎胜路，北至灵山大街。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000031",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000221",
+              "side": "东",
+              "text": "东至龙潭路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000222",
+              "side": "南",
+              "text": "南至泮河大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000223",
+              "side": "西",
+              "text": "西至迎胜路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000224",
+              "side": "北",
+              "text": "北至灵山大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_058",
+      "zoneName": "泰安市财源办事处旧镇小学学区",
+      "schoolId": "school_p_016",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "东至渿河，南至泮河大街，西至京沪铁路，北至灵山大街。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000032",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000225",
+              "side": "东",
+              "text": "东至渿河",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000226",
+              "side": "南",
+              "text": "南至泮河大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000227",
+              "side": "西",
+              "text": "西至京沪铁路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000228",
+              "side": "北",
+              "text": "北至灵山大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_059",
+      "zoneName": "泰安市岱庙办事处东关小学学区",
+      "schoolId": "school_p_017",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "东至温泉路，南至东湖路，西至虎山路，北至东岳大街。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000033",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000229",
+              "side": "东",
+              "text": "东至温泉路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000230",
+              "side": "南",
+              "text": "南至东湖路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000231",
+              "side": "西",
+              "text": "西至虎山路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000232",
+              "side": "北",
+              "text": "北至东岳大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_060",
+      "zoneName": "泰安市岱庙办事处南关学校学区",
+      "schoolId": "school_p_018",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "青年路以东，财源大街、东湖路以南，辛泰铁路以北，梳洗河、温泉路以西。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000034",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000233",
+              "side": "东",
+              "text": "青年路以东",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000234",
+              "side": "南",
+              "text": "财源大街、东湖路以南",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000235",
+              "side": "北",
+              "text": "辛泰铁路以北",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000236",
+              "side": "西",
+              "text": "梳洗河、温泉路以西",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_061",
+      "zoneName": "泰安市岱庙办事处粮食市学校学区",
+      "schoolId": "school_p_019",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "青年路以西，东岳大街以南，南湖大街以北，渿河以东。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000035",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000237",
+              "side": "西",
+              "text": "青年路以西",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000238",
+              "side": "南",
+              "text": "东岳大街以南",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000239",
+              "side": "北",
+              "text": "南湖大街以北",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000240",
+              "side": "东",
+              "text": "渿河以东",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_062",
+      "zoneName": "泰安市泰山区岱庙实验学校学区",
+      "schoolId": "school_p_020",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "南关辛泰铁路以南、渿河以东、博城路（原泰良路）以西、泮河以北。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000036",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000241",
+              "side": "南",
+              "text": "南关辛泰铁路以南",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000242",
+              "side": "东",
+              "text": "渿河以东",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000243",
+              "side": "西",
+              "text": "博城路（原泰良路）以西",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000244",
+              "side": "北",
+              "text": "泮河以北",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_063",
+      "zoneName": "泰安市岱庙办事处三友小学学区",
+      "schoolId": "school_p_021",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "东湖路以南，迎春路以东（梳洗河以东），灵山大街以北，唐王河以西（上高教师公寓除外）。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000037",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000245",
+              "side": "南",
+              "text": "东湖路以南",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000246",
+              "side": "东",
+              "text": "迎春路以东（梳洗河以东）",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000247",
+              "side": "北",
+              "text": "灵山大街以北",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000248",
+              "side": "西",
+              "text": "唐王河以西（上高教师公寓除外）",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_064",
+      "zoneName": "泰山冯玉祥小学学区",
+      "schoolId": "school_p_023",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "西至龙潭路，南至文化路－渿河西路（以西）－擂鼓石大街－金山东巷沿线，东至红门路－罗汉崖路沿线。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000038",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000249",
+              "side": "西",
+              "text": "西至龙潭路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000250",
+              "side": "南",
+              "text": "南至文化路－渿河西路（以西）－擂鼓石大街－金山东巷沿线",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000251",
+              "side": "东",
+              "text": "东至红门路－罗汉崖路沿线",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000252",
+              "side": "北",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_065",
+      "zoneName": "泰安市泰山区文化路小学学区",
+      "schoolId": "school_p_024",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "科山路以东；擂鼓石大街以南；龙潭路以西，南行至文化路，东行至渿河西路以南，南行至岱宗大街，西行至康复路以北，接傲徕峰路，至东岳大街，接科山路以北。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000039",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000253",
+              "side": "东",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000254",
+              "side": "北",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000255",
+              "side": "西",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000256",
+              "side": "南",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000257",
+              "side": "说明",
+              "text": "科山路以东",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000258",
+              "side": "说明",
+              "text": "擂鼓石大街以南",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000259",
+              "side": "说明",
+              "text": "龙潭路以西",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000260",
+              "side": "说明",
+              "text": "南行至文化路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000261",
+              "side": "说明",
+              "text": "东行至渿河西路以南",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000262",
+              "side": "说明",
+              "text": "南行至岱宗大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000263",
+              "side": "说明",
+              "text": "西行至康复路以北",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000264",
+              "side": "说明",
+              "text": "接傲徕峰路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000265",
+              "side": "说明",
+              "text": "至东岳大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000266",
+              "side": "说明",
+              "text": "接科山路以北",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_066",
+      "zoneName": "泰安市泰前办事处迎胜小学学区",
+      "schoolId": "school_p_025",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "东至龙潭路，南至擂鼓石大街，西至迎胜路，北至环山路。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000040",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000267",
+              "side": "东",
+              "text": "东至龙潭路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000268",
+              "side": "南",
+              "text": "南至擂鼓石大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000269",
+              "side": "西",
+              "text": "西至迎胜路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000270",
+              "side": "北",
+              "text": "北至环山路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_067",
+      "zoneName": "泰安市泰山区泰前街道办事处御碑楼小学学区",
+      "schoolId": "school_p_026",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "东至科山路西侧，南至东岳大街以北，西至御碑楼路以东，北至环山路。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000041",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000271",
+              "side": "东",
+              "text": "东至科山路西侧",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000272",
+              "side": "南",
+              "text": "南至东岳大街以北",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000273",
+              "side": "西",
+              "text": "西至御碑楼路以东",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000274",
+              "side": "北",
+              "text": "北至环山路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_068",
+      "zoneName": "泰安市泰山区泰前办事处岱道庵小学学区",
+      "schoolId": "school_p_027",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "自王母池南行至环山路向东至虎山路十字路口，沿虎山东路向南到擂鼓石大街十字路口向东，至岱道庵路十字路口向南，自岱道庵路与岱宗大街十字路口向东至花园路，沿花园路向北至花园路与擂鼓石大街十字路口，沿擂鼓石大街向西至唐王河，沿唐王河向北到北上高大街，沿北上高大街西行至岱道庵路，沿岱道庵路向北至环山路。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000042",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000275",
+              "side": "东",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000276",
+              "side": "北",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000277",
+              "side": "西",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000278",
+              "side": "南",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000279",
+              "side": "说明",
+              "text": "自王母池南行至环山路向东至虎山路十字路口",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000280",
+              "side": "说明",
+              "text": "沿虎山东路向南到擂鼓石大街十字路口向东",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000281",
+              "side": "说明",
+              "text": "至岱道庵路十字路口向南",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000282",
+              "side": "说明",
+              "text": "自岱道庵路与岱宗大街十字路口向东至花园路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000283",
+              "side": "说明",
+              "text": "沿花园路向北至花园路与擂鼓石大街十字路口",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000284",
+              "side": "说明",
+              "text": "沿擂鼓石大街向西至唐王河",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000285",
+              "side": "说明",
+              "text": "沿唐王河向北到北上高大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000286",
+              "side": "说明",
+              "text": "沿北上高大街西行至岱道庵路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000287",
+              "side": "说明",
+              "text": "沿岱道庵路向北至环山路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_069",
+      "zoneName": "泰安市泰山区上高街道办事处中心小学学区",
+      "schoolId": "school_p_028",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "东至明堂路，西至双龙河，北至谢过城街，南至繁荣大街（推测为北上高大街）。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000043",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000288",
+              "side": "东",
+              "text": "东至明堂路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000289",
+              "side": "西",
+              "text": "西至双龙河",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000290",
+              "side": "北",
+              "text": "北至谢过城街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000291",
+              "side": "南",
+              "text": "南至繁荣大街（推测为北上高大街）",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_070",
+      "zoneName": "泰安市泰山区徐家楼街道办事处泮河中学学区",
+      "schoolId": "school_m_016",
+      "stage": "初中",
+      "year": 2025,
+      "boundaryText": "东至温泉路，西至长城路，南至万官大街，北至岱阳大街。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000044",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000292",
+              "side": "东",
+              "text": "东至温泉路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000293",
+              "side": "西",
+              "text": "西至长城路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000294",
+              "side": "南",
+              "text": "南至万官大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000295",
+              "side": "北",
+              "text": "北至岱阳大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_071",
+      "zoneName": "泰安市泰山区徐家楼街道办事处大白峪小学学区",
+      "schoolId": "school_p_034",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "东至迎胜路、西至堰东路、南至大白峪社区南界、北至岱阳大街。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000045",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000296",
+              "side": "东",
+              "text": "东至迎胜路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000297",
+              "side": "西",
+              "text": "西至堰东路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000298",
+              "side": "南",
+              "text": "南至大白峪社区南界",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000299",
+              "side": "北",
+              "text": "北至岱阳大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_072",
+      "zoneName": "泰安市泰山区徐家楼街道办事处栗家庄小学学区",
+      "schoolId": "school_p_035",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "东至南关大街，南至万官大街，西至龙潭路，北至泮河大街。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000046",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000300",
+              "side": "东",
+              "text": "东至南关大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000301",
+              "side": "南",
+              "text": "南至万官大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000302",
+              "side": "西",
+              "text": "西至龙潭路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000303",
+              "side": "北",
+              "text": "北至泮河大街",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "zoneId": "zone_073",
+      "zoneName": "泰安市泰山区徐家楼街道办事处白峪店子小学学区",
+      "schoolId": "school_p_038",
+      "stage": "小学",
+      "year": 2025,
+      "boundaryText": "自万官大街和龙潭路的交界处起，沿龙潭路北上至老啤酒厂；沿老啤酒厂与财源新村交界处向西至泮河，沿泮河向西至迎胜路；沿迎胜路向南至万官大街（包含汉和十园）；沿万官大街向东至龙潭路。",
+      "policyIds": [
+        "policy_2025_001"
+      ],
+      "boundaryRulings": [],
+      "rings": [
+        {
+          "ringId": "zr_000047",
+          "role": "outer",
+          "steps": [
+            {
+              "stepId": "zs_0000304",
+              "side": "东",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000305",
+              "side": "北",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000306",
+              "side": "西",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000307",
+              "side": "南",
+              "text": "",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000308",
+              "side": "说明",
+              "text": "自万官大街和龙潭路的交界处起",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000309",
+              "side": "说明",
+              "text": "沿龙潭路北上至老啤酒厂",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000310",
+              "side": "说明",
+              "text": "沿老啤酒厂与财源新村交界处向西至泮河",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000311",
+              "side": "说明",
+              "text": "沿泮河向西至迎胜路",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000312",
+              "side": "说明",
+              "text": "沿迎胜路向南至万官大街（包含汉和十园）",
+              "sourceType": "officialText",
+              "rulingIds": [],
+              "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000313",
+              "side": "说明",
+              "text": "沿万官大街向东至龙潭路",
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": []
