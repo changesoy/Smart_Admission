@@ -92,8 +92,8 @@
           </div>
           <div class="kv"><span>环闭合</span><span id="closure-state" class="state">-</span></div>
           <p class="hint">
-            点击地图上的边加入「当前步骤」；再次点击已选边取消。方向由上一段终点自动判定，
-            不衔接会被阻断。所有选择只写入 edgeRefs，不含任何自由坐标。
+            点击地图上的边加入「当前步骤」；再次点击已选边取消。单步内可任意顺序选边；
+            跨步骤方向不阻断，绑定完成后会自动对齐环向，也可点「自动定向」手动重算。
           </p>
         </section>
 
@@ -105,6 +105,7 @@
           <div class="row">
             <button id="btn-clear-step" type="button">清空当前步骤</button>
             <button id="btn-clear-ring" type="button">清空当前环</button>
+            <button id="btn-orient-ring" type="button">自动定向</button>
           </div>
         </section>
 

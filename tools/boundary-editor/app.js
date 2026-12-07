@@ -25,6 +25,8 @@ import {
   selectEdge,
   serializeDraft,
   reverseEdge,
+  reverseStep,
+  planRingOrientation,
   undo,
   redo,
   unselectEdge,
@@ -148,6 +150,12 @@ const currentStep = () => {
   }
   return ring.steps[0] ?? null;
 };
+
+/** 说明步骤只承载裁定原文，不参与边绑定与连续性校验 */
+const noteStepIds = () =>
+  (ui.zoneSpec?.rings ?? []).flatMap((ring) =>
+    ring.steps.filter((step) => step.side === "说明").map((step) => step.stepId),
+  );
 
 const currentEndNodeId = () => {
   const ring = currentRing();
@@ -834,7 +842,10 @@ const renderSteps = () => {
     if ((step.edgeRefs ?? []).length === 0) {
       const empty = document.createElement("div");
       empty.className = "chip-empty";
-      empty.textContent = "未绑定边：点击地图上的边加入此步骤";
+      empty.textContent =
+        side === "说明"
+          ? "说明步骤：不参与边绑定与连续性校验"
+          : "未绑定边：点击地图上的边加入此步骤";
       chips.append(empty);
     }
 
@@ -911,6 +922,29 @@ const renderSteps = () => {
   }
 };
 
+const orientRing = ({ silent = false } = {}) => {
+  const ring = currentRing();
+  if (!ring) return 0;
+  const plan = planRingOrientation(ring, ui.edges, { skipStepIds: noteStepIds() });
+  if (!plan.ok) {
+    if (!silent) showBanner(`自动定向失败：${plan.reason}`, "error");
+    return null;
+  }
+  plan.reversedStepIds.forEach((stepId) => {
+    reverseStep(ui.editor, {
+      ringIndex: ui.ringIndex,
+      stepId,
+      decidedBy: ui.editor.createdBy,
+      decidedAt: today(),
+    });
+  });
+  if (plan.reversedStepIds.length > 0) {
+    invalidateValidation();
+    renderAll();
+  }
+  return plan.reversedStepIds.length;
+};
+
 const handleEdgeClick = (edgeId) => {
   if (!ui.editor) return;
   const ring = currentRing();
@@ -942,6 +976,7 @@ const handleEdgeClick = (edgeId) => {
         edgeId,
         decidedBy: ui.editor.createdBy,
         decidedAt: today(),
+        skipStepIds: noteStepIds(),
       },
     );
   }
@@ -950,7 +985,11 @@ const handleEdgeClick = (edgeId) => {
     showBanner(result.error, "error");
     return;
   }
+  const flipped = step ? 0 : orientRing({ silent: true }) ?? 0;
   hideBanner();
+  if (flipped > 0) {
+    showBanner(`已加入 ${edgeId}；自动反转 ${flipped} 个步骤对齐环向`, "success");
+  }
   ui.pathResult = null;
   invalidateValidation();
   renderAll();
@@ -1073,6 +1112,7 @@ const applyEdgeSequence = (edgeIds, sourceLabel) => {
         edgeId,
         decidedBy: ui.editor.createdBy,
         decidedAt: today(),
+        skipStepIds: noteStepIds(),
       },
     );
     if (!result.ok) {
@@ -1082,10 +1122,14 @@ const applyEdgeSequence = (edgeIds, sourceLabel) => {
       return false;
     }
   }
+  const flipped = orientRing({ silent: true }) ?? 0;
   hideBanner();
   ui.pathResult = null;
   invalidateValidation();
   renderAll();
+  if (flipped > 0) {
+    showBanner(`${sourceLabel}已应用；自动反转 ${flipped} 个步骤对齐环向`, "success");
+  }
   return true;
 };
 
@@ -1171,7 +1215,9 @@ const unboundStepCount = (draft) =>
   (draft.rings ?? []).reduce(
     (sum, ring) =>
       sum +
-      (ring.steps ?? []).filter((step) => (step.edgeRefs ?? []).length === 0).length,
+      (ring.steps ?? []).filter(
+        (step) => noteStepIds().includes(step.stepId) === false && (step.edgeRefs ?? []).length === 0,
+      ).length,
     0,
   );
 
@@ -1478,6 +1524,17 @@ const bindEvents = () => {
     ui.pathResult = null;
     renderPathPanel();
     renderMapColors();
+  });
+
+  $("btn-orient-ring").addEventListener("click", () => {
+    const flipped = orientRing();
+    if (flipped === null) return;
+    showBanner(
+      flipped > 0
+        ? `已反转 ${flipped} 个步骤，环向已对齐正式步骤顺序`
+        : "环向已与正式步骤顺序一致",
+      "success",
+    );
   });
 
   $("btn-validate").addEventListener("click", () => {

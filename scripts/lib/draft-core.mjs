@@ -588,15 +588,6 @@ const stepOf = (ring, stepId) => (ring?.steps ?? []).find((step) => step.stepId 
 export const flattenRingRefs = (ring) =>
   (ring?.steps ?? []).flatMap((step) => (step.edgeRefs ?? []).map((ref) => ({ ...ref })));
 
-/** 环的最后一条已绑定边终点 */
-const lastEndNode = (edgeMap, ring) => {
-  const refs = flattenRingRefs(ring);
-  if (refs.length === 0) return null;
-  const edge = edgeMap.get(refs[refs.length - 1].edgeId);
-  if (!edge) return null;
-  return edgeEndpoints(edge, refs[refs.length - 1].direction).endNodeId;
-};
-
 const pushOperation = (state, operation) => {
   state.operations.push(operation);
 };
@@ -619,16 +610,26 @@ const makeOperation = ({ type, stepId, edgeId, decidedBy, decidedAt, textRef }) 
 /**
  * 选择一条边：
  * - 只接受 active、boundaryEligible、两端 connected 的边；
- * - 方向由上一条已绑定边的终点自动判定，无法衔接时显式返回错误；
+ * - 只保证当前步骤内首尾相接，允许追加或前置，点击顺序不影响结果；
+ * - 跨步骤方向不在此处推断，由 planRingOrientation 按正式步骤顺序统一推导；
  * - 同一环内禁止重复引用。
  */
 export const selectEdge = (state, { edges, nodes }, options) => {
-  const { ringIndex, stepId, edgeId, decidedBy = state.createdBy, decidedAt = state.updatedAt } =
-    options;
+  const {
+    ringIndex,
+    stepId,
+    edgeId,
+    decidedBy = state.createdBy,
+    decidedAt = state.updatedAt,
+    skipStepIds = [],
+  } = options;
   const ring = ringOf(state, ringIndex);
   if (!ring) return { ok: false, error: "环不存在" };
   const step = stepOf(ring, stepId);
   if (!step) return { ok: false, error: `步骤 ${stepId} 不存在于该环` };
+  if (skipStepIds.includes(stepId)) {
+    return { ok: false, error: `步骤 ${stepId} 为说明步骤，不参与边绑定` };
+  }
 
   const edgeMap = edgeMapOf(edges);
   const nodeMap = nodeMapOf(nodes);
@@ -639,37 +640,39 @@ export const selectEdge = (state, { edges, nodes }, options) => {
   const duplicates = flattenRingRefs(ring).some((ref) => ref.edgeId === edgeId);
   if (duplicates) return { ok: false, error: `边 ${edgeId} 已在该环中使用` };
 
-  const stepIndex = ring.steps.indexOf(step);
-  let expectedStart = null;
-  if ((step.edgeRefs ?? []).length > 0) {
-    expectedStart = lastEndNode(edgeMap, { steps: [step] });
-  } else if (stepIndex > 0) {
-    expectedStart = lastEndNode(edgeMap, { steps: ring.steps.slice(0, stepIndex) });
-  } else {
-    // 环是闭合的：第一步为空时，应以最后一个已绑定步骤的终点为起点。
-    // 否则任意边都能落进第一步，链端一旦错位，后续整条环都无法再接上。
-    const predecessor = [...ring.steps]
-      .reverse()
-      .find((item) => (item.edgeRefs ?? []).length > 0);
-    expectedStart = predecessor
-      ? lastEndNode(edgeMap, { steps: [predecessor] })
-      : null;
-  }
-
+  const refs = step.edgeRefs ?? [];
   let direction = "forward";
-  if (expectedStart) {
-    if (edge.fromNodeId === expectedStart) direction = "forward";
-    else if (edge.toNodeId === expectedStart) direction = "reverse";
-    else {
+  let insertIndex = refs.length;
+
+  if (refs.length > 0) {
+    const firstEdge = edgeMap.get(refs[0].edgeId);
+    const lastEdge = edgeMap.get(refs[refs.length - 1].edgeId);
+    if (!firstEdge || !lastEdge) {
+      return { ok: false, error: `步骤 ${stepId} 内已有边无法解析` };
+    }
+    const firstStart = edgeEndpoints(firstEdge, refs[0].direction).startNodeId;
+    const lastEnd = edgeEndpoints(lastEdge, refs[refs.length - 1].direction).endNodeId;
+    if (edge.fromNodeId === lastEnd) {
+      direction = "forward";
+    } else if (edge.toNodeId === lastEnd) {
+      direction = "reverse";
+    } else if (edge.toNodeId === firstStart) {
+      direction = "forward";
+      insertIndex = 0;
+    } else if (edge.fromNodeId === firstStart) {
+      direction = "reverse";
+      insertIndex = 0;
+    } else {
       return {
         ok: false,
-        error: `断链：${edgeId} 的端点为 ${edge.fromNodeId}/${edge.toNodeId}，当前终点是 ${expectedStart}`,
+        error: `断链：${edgeId} 的端点为 ${edge.fromNodeId}/${edge.toNodeId}，当前步骤链端点为 ${firstStart}/${lastEnd}`,
       };
     }
   }
 
   const previousRings = clone(state.rings);
-  step.edgeRefs.push({ edgeId, direction });
+  step.edgeRefs = [...refs];
+  step.edgeRefs.splice(insertIndex, 0, { edgeId, direction });
   recordMutation(
     state,
     makeOperation({
@@ -747,6 +750,42 @@ export const reverseEdge = (state, options) => {
   return { ok: true, direction: ref.direction };
 };
 
+/**
+ * 反转整个步骤：边顺序倒置并逐条翻转方向。
+ * 多边步骤无法靠单条 reverseEdge 修正整体走向，必须整步反转。
+ */
+export const reverseStep = (state, options) => {
+  const { ringIndex, stepId, decidedBy = state.createdBy, decidedAt = state.updatedAt } =
+    options;
+  const ring = ringOf(state, ringIndex);
+  const step = stepOf(ring, stepId);
+  if (!step) return { ok: false, error: `步骤 ${stepId} 不存在于该环` };
+  const refs = step.edgeRefs ?? [];
+  if (refs.length === 0) return { ok: true };
+
+  const previousRings = clone(state.rings);
+  step.edgeRefs = refs
+    .slice()
+    .reverse()
+    .map((ref) => ({
+      ...ref,
+      direction: ref.direction === "forward" ? "reverse" : "forward",
+    }));
+  recordMutation(
+    state,
+    makeOperation({
+      type: "reverseStep",
+      stepId,
+      edgeId: null,
+      decidedBy,
+      decidedAt,
+      textRef: textOfStep(state, stepId),
+    }),
+    previousRings,
+  );
+  return { ok: true };
+};
+
 export const clearStep = (state, options) => {
   const { ringIndex, stepId, decidedBy = state.createdBy, decidedAt = state.updatedAt } =
     options;
@@ -821,12 +860,12 @@ const compensationOperations = (state, entry, decidedBy, decidedAt) => {
       }),
     ];
   }
-  if (operation.type === "reverseEdge") {
+  if (operation.type === "reverseEdge" || operation.type === "reverseStep") {
     return [
       makeOperation({
-        type: "reverseEdge",
+        type: operation.type,
         stepId: operation.stepId,
-        edgeId: operation.edgeId,
+        edgeId: operation.edgeId ?? null,
         decidedBy,
         decidedAt,
         textRef: textFor(operation.stepId),
@@ -877,6 +916,73 @@ export const redo = (state, { decidedBy = state.createdBy, decidedAt = state.upd
   pushOperation(state, { ...entry.operation, decidedBy, decidedAt });
   state.updatedAt = decidedAt;
   return { ok: true };
+};
+
+/**
+ * 按正式步骤顺序推导整环方向。
+ * 每个非说明步骤已绑定边必须自身成链；从首步两种朝向分别向后传播，
+ * 返回能让环连续闭合的翻转方案。方向由数据推导，不依赖点击顺序。
+ */
+export const planRingOrientation = (ring, edges, { skipStepIds = [] } = {}) => {
+  const edgeMap = edgeMapOf(edges);
+  const chains = (ring?.steps ?? [])
+    .filter((step) => !skipStepIds.includes(step.stepId))
+    .map((step) => {
+      const refs = step.edgeRefs ?? [];
+      if (refs.length === 0) return { stepId: step.stepId, start: null, end: null };
+      const first = edgeMap.get(refs[0].edgeId);
+      const last = edgeMap.get(refs[refs.length - 1].edgeId);
+      if (!first || !last) return { stepId: step.stepId, start: null, end: null };
+      return {
+        stepId: step.stepId,
+        start: edgeEndpoints(first, refs[0].direction).startNodeId,
+        end: edgeEndpoints(last, refs[refs.length - 1].direction).endNodeId,
+      };
+    });
+
+  const unbound = chains.filter((item) => item.start === null || item.end === null);
+  if (unbound.length > 0) {
+    return {
+      ok: false,
+      reason: `步骤 ${unbound.map((item) => item.stepId).join("、")} 未绑定或边无法解析`,
+    };
+  }
+  if (chains.length === 0) return { ok: false, reason: "环内没有可绑定步骤" };
+
+  const attempt = (flipFirst) => {
+    const reversedStepIds = [];
+    let firstStart = null;
+    let previousEnd = null;
+    for (let index = 0; index < chains.length; index += 1) {
+      const item = chains[index];
+      let { start, end } = item;
+      let flip = index === 0 && flipFirst;
+      if (flip) [start, end] = [end, start];
+      if (index > 0 && start !== previousEnd) {
+        if (end !== previousEnd) {
+          return {
+            ok: false,
+            reason: `${chains[index - 1].stepId} 与 ${item.stepId} 无法衔接：${previousEnd} ≠ ${start}/${end}`,
+          };
+        }
+        [start, end] = [end, start];
+        flip = !flip;
+      }
+      if (index === 0) firstStart = start;
+      if (flip) reversedStepIds.push(item.stepId);
+      previousEnd = end;
+    }
+    if (previousEnd !== firstStart) {
+      return { ok: false, reason: `环未闭合：${previousEnd} ≠ ${firstStart}` };
+    }
+    return { ok: true, reversedStepIds };
+  };
+
+  const direct = attempt(false);
+  if (direct.ok) return direct;
+  const flipped = attempt(true);
+  if (flipped.ok) return flipped;
+  return flipped.reason.startsWith("环未闭合") ? direct : flipped;
 };
 
 /** 环诊断：断链、未绑定、重复边、闭合 */

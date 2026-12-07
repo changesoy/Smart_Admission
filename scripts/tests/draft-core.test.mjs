@@ -22,8 +22,10 @@ import {
   holeSupport,
   nextDraftSequence,
   nodeMapOf,
+  planRingOrientation,
   redo,
   reverseEdge,
+  reverseStep,
   ringDiagnostics,
   ringMetrics,
   selectEdge,
@@ -357,7 +359,7 @@ test("断链、重复边和不可用边都阻断选择", () => {
   assert.match(unavailable.error, /不可作为学区边界/);
 });
 
-test("空的第一步以环内最后一个已绑定步骤的终点为起点", () => {
+test("跨步骤绑定不再按正式顺序阻断，可先绑任意步骤", () => {
   const state = createEditorState({
     zoneSpec: mockZoneSpec(),
     draftId: "draft_zone_900_20261117_01",
@@ -371,23 +373,175 @@ test("空的第一步以环内最后一个已绑定步骤的终点为起点", ()
   });
   assert.equal(tail.ok, true, tail.error);
 
-  const wrong = selectEdge(state, { edges, nodes }, {
+  const skipped = selectEdge(state, { edges, nodes }, {
     ringIndex: 0,
-    stepId: "zs_9000001",
+    stepId: "zs_9000002",
     edgeId: "be_0000003",
     decidedBy: "用户",
   });
-  assert.equal(wrong.ok, false);
-  assert.match(wrong.error, /断链/);
+  assert.equal(skipped.ok, true, skipped.error);
+});
 
-  const right = selectEdge(state, { edges, nodes }, {
+test("整环反向绑定后，自动定向恢复正式步骤顺序并闭合", () => {
+  const state = createEditorState({
+    zoneSpec: mockZoneSpec(),
+    draftId: "draft_zone_900_20261117_01",
+    date: "2026-11-17",
+  });
+  selectAll(state);
+  state.rings[0].steps.forEach((step) => {
+    reverseStep(state, {
+      ringIndex: 0,
+      stepId: step.stepId,
+      decidedBy: "用户",
+      decidedAt: "2026-11-17",
+    });
+  });
+  assert.equal(ringDiagnostics(state.rings[0], edges).closed, false);
+
+  const plan = planRingOrientation(state.rings[0], edges);
+  assert.equal(plan.ok, true, plan.reason);
+  assert.deepEqual(
+    plan.reversedStepIds.slice().sort(),
+    ["zs_9000001", "zs_9000002", "zs_9000003", "zs_9000004"],
+  );
+  plan.reversedStepIds.forEach((stepId) => {
+    reverseStep(state, {
+      ringIndex: 0,
+      stepId,
+      decidedBy: "用户",
+      decidedAt: "2026-11-17",
+    });
+  });
+  assert.equal(ringDiagnostics(state.rings[0], edges).closed, true);
+});
+
+test("顺时针先北后东再南不再断链，自动定向恢复闭合", () => {
+  const quadNodes = [
+    { nodeId: "bn_A", connectionType: "connected", lifecycle: "active" },
+    { nodeId: "bn_B", connectionType: "connected", lifecycle: "active" },
+    { nodeId: "bn_C", connectionType: "connected", lifecycle: "active" },
+    { nodeId: "bn_D", connectionType: "connected", lifecycle: "active" },
+    { nodeId: "bn_M", connectionType: "connected", lifecycle: "active" },
+    { nodeId: "bn_N", connectionType: "connected", lifecycle: "active" },
+  ];
+  const quadEdges = [
+    { edgeId: "be_N1", fromNodeId: "bn_A", toNodeId: "bn_M", lifecycle: "active", boundaryEligible: true },
+    { edgeId: "be_N2", fromNodeId: "bn_M", toNodeId: "bn_B", lifecycle: "active", boundaryEligible: true },
+    { edgeId: "be_E", fromNodeId: "bn_B", toNodeId: "bn_D", lifecycle: "active", boundaryEligible: true },
+    { edgeId: "be_S1", fromNodeId: "bn_D", toNodeId: "bn_N", lifecycle: "active", boundaryEligible: true },
+    { edgeId: "be_S2", fromNodeId: "bn_N", toNodeId: "bn_C", lifecycle: "active", boundaryEligible: true },
+    { edgeId: "be_W", fromNodeId: "bn_C", toNodeId: "bn_A", lifecycle: "active", boundaryEligible: true },
+  ];
+  const zoneSpec = {
+    zoneId: "zone_901",
+    zoneName: "顺时针测试学区",
+    schoolId: "school_test",
+    boundaryText: "北至北界，西至西界，南至南界，东至东界。",
+    rings: [
+      {
+        ringId: "zr_901001",
+        role: "outer",
+        steps: [
+          { stepId: "zs_901001", side: "北", text: "北至北界", sourceType: "officialText", rulingIds: [], edgeRefs: [] },
+          { stepId: "zs_901002", side: "西", text: "西至西界", sourceType: "officialText", rulingIds: [], edgeRefs: [] },
+          { stepId: "zs_901003", side: "南", text: "南至南界", sourceType: "officialText", rulingIds: [], edgeRefs: [] },
+          { stepId: "zs_901004", side: "东", text: "东至东界", sourceType: "officialText", rulingIds: [], edgeRefs: [] },
+          { stepId: "zs_901005", side: "说明", text: "说明", sourceType: "boundaryRuling", rulingIds: [], edgeRefs: [] },
+        ],
+      },
+    ],
+  };
+  const state = createEditorState({
+    zoneSpec,
+    draftId: "draft_zone_901_20261207_01",
+    date: "2026-12-07",
+  });
+  const pick = (stepId, edgeId) => {
+    const result = selectEdge(state, { edges: quadEdges, nodes: quadNodes }, {
+      ringIndex: 0,
+      stepId,
+      edgeId,
+      decidedBy: "用户",
+      decidedAt: "2026-12-07",
+      skipStepIds: ["zs_901005"],
+    });
+    assert.equal(result.ok, true, `${stepId} ${edgeId}: ${result.error}`);
+  };
+  pick("zs_901001", "be_N1");
+  pick("zs_901001", "be_N2");
+  pick("zs_901004", "be_E");
+  pick("zs_901003", "be_S1");
+  pick("zs_901003", "be_S2");
+  pick("zs_901002", "be_W");
+
+  const plan = planRingOrientation(state.rings[0], quadEdges, {
+    skipStepIds: ["zs_901005"],
+  });
+  assert.equal(plan.ok, true, plan.reason);
+  plan.reversedStepIds.forEach((stepId) => {
+    reverseStep(state, {
+      ringIndex: 0,
+      stepId,
+      decidedBy: "用户",
+      decidedAt: "2026-12-07",
+    });
+  });
+  assert.equal(ringDiagnostics(state.rings[0], quadEdges).closed, true);
+});
+
+test("说明步骤模型不允许绑定边", () => {
+  const state = createEditorState({
+    zoneSpec: {
+      ...mockZoneSpec(),
+      rings: [
+        {
+          ...mockZoneSpec().rings[0],
+          steps: [
+            ...mockZoneSpec().rings[0].steps,
+            { stepId: "zs_9000005", side: "说明", text: "说明", sourceType: "boundaryRuling", rulingIds: [], edgeRefs: [] },
+          ],
+        },
+      ],
+    },
+    draftId: "draft_zone_900_20261117_01",
+    date: "2026-11-17",
+  });
+  const result = selectEdge(state, { edges, nodes }, {
+    ringIndex: 0,
+    stepId: "zs_9000005",
+    edgeId: "be_0000001",
+    decidedBy: "用户",
+    skipStepIds: ["zs_9000005"],
+  });
+  assert.equal(result.ok, false);
+  assert.match(result.error, /说明步骤/);
+});
+
+test("同一步骤内先点后段边会自动前置", () => {
+  const state = createEditorState({
+    zoneSpec: mockZoneSpec(),
+    draftId: "draft_zone_900_20261117_01",
+    date: "2026-11-17",
+  });
+  const first = selectEdge(state, { edges, nodes }, {
+    ringIndex: 0,
+    stepId: "zs_9000001",
+    edgeId: "be_0000002",
+    decidedBy: "用户",
+  });
+  assert.equal(first.ok, true, first.error);
+  const second = selectEdge(state, { edges, nodes }, {
     ringIndex: 0,
     stepId: "zs_9000001",
     edgeId: "be_0000001",
     decidedBy: "用户",
   });
-  assert.equal(right.ok, true, right.error);
-  assert.equal(right.direction, "forward");
+  assert.equal(second.ok, true, second.error);
+  assert.deepEqual(
+    state.rings[0].steps[0].edgeRefs.map((ref) => ref.edgeId),
+    ["be_0000001", "be_0000002"],
+  );
 });
 
 test("取消、反向、清空、撤销与重做保持一致性", () => {
