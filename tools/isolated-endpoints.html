@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>孤立端点核查台（地图）</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --panel: #ffffff;
+    --line: #e3e6ec;
+    --text: #1f2430;
+    --muted: #6b7280;
+    --need: #dc2626;
+    --skip: #059669;
+    --accent: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+  }
+  .app { display: flex; height: 100vh; }
+  aside {
+    width: 430px;
+    min-width: 430px;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+  }
+  aside > header { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 15px; margin: 0 0 8px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .stats b { color: var(--text); font-size: 14px; }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  button {
+    font: inherit;
+    font-size: 12px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover { border-color: #c7ccd6; }
+  button.active { border-color: var(--accent); color: var(--accent); background: #eff4ff; }
+  #cards { flex: 1; overflow: auto; padding: 10px 12px 40px; }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    background: #fff;
+  }
+  .card:hover { border-color: #c7ccd6; }
+  .card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px #dbe6ff; }
+  .card.need { background: #fef2f2; border-color: #fecaca; }
+  .card.skip { background: #f0fdf4; border-color: #bbf7d0; }
+  .c1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .c1 b { font-size: 13px; }
+  .mono { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--muted); }
+  .c2 { display: flex; justify-content: space-between; align-items: center; margin-top: 5px; font-size: 12px; color: var(--muted); }
+  .dist { font-variant-numeric: tabular-nums; }
+  .dist.near { color: var(--need); font-weight: 600; }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px; }
+  .tag.near { background: #fee2e2; color: var(--need); }
+  .tag.far { background: #eef1f5; color: var(--muted); }
+  .btns { display: flex; gap: 6px; margin-top: 7px; }
+  .btns button { padding: 3px 9px; font-size: 12px; }
+  .btns button.on-need { background: var(--need); border-color: var(--need); color: #fff; }
+  .btns button.on-skip { background: var(--skip); border-color: var(--skip); color: #fff; }
+  #map { flex: 1; background: #e8ecef; }
+  .empty { padding: 30px 18px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.7; }
+  .empty.err { color: var(--need); text-align: left; white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; }
+  .legend {
+    position: absolute; right: 12px; bottom: 22px; z-index: 500;
+    background: rgba(255,255,255,.94); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.9;
+  }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; border: 2px solid #fff; box-shadow: 0 0 0 1px #c7ccd6; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <header>
+      <h1>孤立端点核查台</h1>
+      <div class="stats" id="stats"></div>
+      <div class="actions">
+        <button data-filter="all" class="active">全部</button>
+        <button data-filter="pending">未标记</button>
+        <button data-filter="need">需要补</button>
+        <button data-filter="skip">不需要</button>
+        <button data-filter="near">仅落在路上</button>
+        <span style="flex: 1"></span>
+        <button id="export">导出</button>
+        <button id="clear">清除</button>
+      </div>
+    </header>
+    <div id="cards"><div class="empty">加载中…</div></div>
+  </aside>
+  <div id="map"></div>
+</div>
+<div class="legend">
+  <div><i style="background:#64748b"></i>未标记</div>
+  <div><i style="background:#dc2626"></i>需要补</div>
+  <div><i style="background:#059669"></i>不需要</div>
+  <div style="color:#6b7280">灰线：全部边界要素</div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/config.js"></script>
+<script type="module">
+const STORE_KEY = "isolated-endpoint-review-v1";
+const cardsEl = document.getElementById("cards");
+
+const reportError = (message) => {
+  cardsEl.innerHTML = `<div class="empty err">加载失败：\n${message}</div>`;
+};
+
+window.addEventListener("error", (e) => reportError(e.message || String(e.error)));
+window.addEventListener("unhandledrejection", (e) => reportError(e.reason?.stack || String(e.reason)));
+
+const FALLBACK = {
+  mapCenter: [36.1947, 117.1297],
+  tianditu: {
+    token: "913914b9096fb242c196babc64950515",
+    vecUrl:
+      "https://t{s}.tianditu.gov.cn/vec_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=vec&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk={token}",
+    cvaUrl:
+      "https://t{s}.tianditu.gov.cn/cva_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=cva&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk={token}",
+    subdomains: ["0", "1", "2", "3", "4", "5", "6", "7"],
+    attribution: "© 天地图",
+  },
+};
+
+const state = {
+  filter: "all",
+  marks: JSON.parse(localStorage.getItem(STORE_KEY) || "{}"),
+  rows: [],
+  selectedId: "",
+};
+
+const segDist = (p, a, b) => {
+  const kx = Math.cos((p[1] * Math.PI) / 180) * 111320;
+  const ax = (b[0] - a[0]) * kx;
+  const ay = (b[1] - a[1]) * 110540;
+  const px = (p[0] - a[0]) * kx;
+  const py = (p[1] - a[1]) * 110540;
+  const len = ax * ax + ay * ay;
+  let t = len ? (px * ax + py * ay) / len : 0;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - t * ax, py - t * ay);
+};
+
+const partsOf = (feature) =>
+  feature.geometry.type === "LineString" ? [feature.geometry.coordinates] : feature.geometry.coordinates;
+
+const colorFor = (mark) => (mark === "need" ? "#dc2626" : mark === "skip" ? "#059669" : "#64748b");
+const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(state.marks));
+
+let map, markerLayer, highlightLayer;
+
+const initMap = (cfg) => {
+  map = L.map("map", { zoomControl: true }).setView(cfg.mapCenter, 14);
+  const { token, vecUrl, cvaUrl, subdomains, attribution } = cfg.tianditu;
+  const tileOptions = { subdomains, maxZoom: 18, attribution, crossOrigin: true };
+  L.tileLayer(vecUrl.replace("{token}", token), tileOptions).addTo(map);
+  L.tileLayer(cvaUrl.replace("{token}", token), { ...tileOptions, attribution: "" }).addTo(map);
+  L.layerGroup().addTo(map); // 背景要素层
+  highlightLayer = L.layerGroup().addTo(map);
+  markerLayer = L.layerGroup().addTo(map);
+  return L.layerGroup().addTo(map); // 要素层
+};
+
+const render = () => {
+  const list = cardsEl;
+  list.innerHTML = "";
+  const rows = state.rows.filter(applyFilter);
+  for (const row of rows) {
+    const near = row.nearest.distance < 1;
+    const card = document.createElement("div");
+    card.className = `card ${row.mark} ${row.nodeId === state.selectedId ? "selected" : ""}`;
+    card.dataset.id = row.nodeId;
+    card.innerHTML = `
+      <div class="c1"><b>${row.label}</b><span class="mono">${row.nodeId}</span></div>
+      <div class="c2">
+        <span>最近：${row.nearest.name || "—"} <span class="tag ${near ? "near" : "far"}">${near ? "落在路上" : "空"}</span></span>
+        <span class="dist ${near ? "near" : ""}">${near ? "<1" : Math.round(row.nearest.distance)} m</span>
+      </div>
+      <div class="btns">
+        <button data-act="need" class="${row.mark === "need" ? "on-need" : ""}">需要补</button>
+        <button data-act="skip" class="${row.mark === "skip" ? "on-skip" : ""}">不需要</button>
+      </div>`;
+    card.addEventListener("click", () => select(row.nodeId, true));
+    card.querySelector('[data-act="need"]').addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggle(row.nodeId, "need");
+    });
+    card.querySelector('[data-act="skip"]').addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggle(row.nodeId, "skip");
+    });
+    list.appendChild(card);
+  }
+  if (rows.length === 0) list.innerHTML = '<div class="empty">没有符合当前筛选的记录</div>';
+  syncMarkers();
+  renderStats();
+};
+
+const applyFilter = (row) => {
+  if (state.filter === "all") return true;
+  if (state.filter === "pending") return !row.mark;
+  if (state.filter === "near") return row.nearest.distance < 1;
+  return row.mark === state.filter;
+};
+
+const renderStats = () => {
+  const total = state.rows.length;
+  const need = state.rows.filter((r) => r.mark === "need").length;
+  const skip = state.rows.filter((r) => r.mark === "skip").length;
+  const near = state.rows.filter((r) => r.nearest.distance < 1).length;
+  document.getElementById("stats").innerHTML = `
+    <span>孤立端点 <b>${total}</b></span>
+    <span>落在路上 <b>${near}</b></span>
+    <span>需要补 <b>${need}</b></span>
+    <span>不需要 <b>${skip}</b></span>
+    <span>未标记 <b>${total - need - skip}</b></span>`;
+};
+
+const syncMarkers = () => {
+  if (!markerLayer) return;
+  for (const row of state.rows) {
+    const visible = applyFilter(row);
+    row.marker.setStyle({ fillColor: colorFor(row.mark), radius: row.nodeId === state.selectedId ? 9 : 6 });
+    if (visible && !markerLayer.hasLayer(row.marker)) markerLayer.addLayer(row.marker);
+    if (!visible && markerLayer.hasLayer(row.marker)) markerLayer.removeLayer(row.marker);
+  }
+};
+
+let featureMap;
+const select = (nodeId, fromCard) => {
+  state.selectedId = nodeId;
+  const row = state.rows.find((r) => r.nodeId === nodeId);
+  if (!row) return;
+  highlightLayer.clearLayers();
+  const feature = featureMap.get(row.featureId);
+  if (feature) {
+    for (const part of partsOf(feature)) {
+      L.polyline(part.map((p) => [p[1], p[0]]), { color: "#2563eb", weight: 3, opacity: 0.9 }).addTo(highlightLayer);
+    }
+  }
+  row.marker
+    .bindPopup(
+      `<b>${row.label}</b><br><span style="font-size:12px;color:#6b7280">${row.nodeId}<br>最近：${row.nearest.name} ${row.nearest.distance < 1 ? "<1" : Math.round(row.nearest.distance)} m</span>`
+    )
+    .openPopup();
+  map.flyTo([row.coord[1], row.coord[0]], Math.max(map.getZoom(), 17), { duration: 0.6 });
+  if (!fromCard) {
+    const card = cardsEl.querySelector(`.card[data-id="${nodeId}"]`);
+    if (card) card.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  render();
+};
+
+const toggle = (nodeId, mark) => {
+  const row = state.rows.find((r) => r.nodeId === nodeId);
+  if (!row) return;
+  row.mark = row.mark === mark ? "" : mark;
+  if (row.mark) state.marks[nodeId] = row.mark;
+  else delete state.marks[nodeId];
+  save();
+  render();
+};
+
+const main = async () => {
+  if (typeof L === "undefined") throw new Error("Leaflet 未加载（https://unpkg.com 可能被拦截）");
+  const cfg = typeof AppConfig !== "undefined" && AppConfig?.tianditu ? AppConfig : FALLBACK;
+  initMap(cfg);
+
+  const [features, nodes] = await Promise.all([
+    fetch("/data/boundary_features.v2.geojson").then((r) => r.json()),
+    fetch("/data/network_nodes.json").then((r) => r.json()),
+  ]);
+
+  const activeFeatures = features.features.filter((f) => (f.properties.lifecycle ?? "active") === "active");
+  featureMap = new Map(features.features.map((f) => [f.properties.featureId, f]));
+
+  const background = L.layerGroup().addTo(map);
+  for (const feature of activeFeatures) {
+    for (const part of partsOf(feature)) {
+      L.polyline(part.map((p) => [p[1], p[0]]), {
+        color: "#94a3b8", weight: 1.4, opacity: 0.55, interactive: false,
+      }).addTo(background);
+    }
+  }
+
+  state.rows = nodes.nodes
+    .filter((n) => (n.lifecycle ?? "active") === "active" && n.nodeType !== "intersection")
+    .map((node) => {
+      const placement = node.placements?.[0];
+      if (!placement) return null;
+      const parts = partsOf(featureMap.get(placement.featureId));
+      const coord = parts[placement.partIndex]?.[placement.vertexIndex];
+      if (!coord) return null;
+      let nearest = { distance: Infinity, name: "", featureId: "" };
+      for (const feature of activeFeatures) {
+        if (feature.properties.featureId === placement.featureId) continue;
+        const ps = partsOf(feature);
+        for (let pi = 0; pi < ps.length; pi++) {
+          for (let i = 0; i < ps[pi].length - 1; i++) {
+            const d = segDist(coord, ps[pi][i], ps[pi][i + 1]);
+            if (d < nearest.distance) {
+              nearest = { distance: d, name: feature.properties.canonicalName, featureId: feature.properties.featureId };
+            }
+          }
+        }
+      }
+      return {
+        nodeId: node.nodeId,
+        label: node.label || node.nodeId,
+        featureId: placement.featureId,
+        partIndex: placement.partIndex,
+        vertexIndex: placement.vertexIndex,
+        coord,
+        nearest,
+        mark: state.marks[node.nodeId] || "",
+        marker: null,
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.nearest.distance - b.nearest.distance);
+
+  for (const row of state.rows) {
+    const marker = L.circleMarker([row.coord[1], row.coord[0]], {
+      radius: 6, color: "#fff", weight: 2, fillColor: colorFor(row.mark), fillOpacity: 1,
+    }).addTo(markerLayer);
+    marker.bindTooltip(row.label, { direction: "top" });
+    marker.on("click", () => select(row.nodeId, false));
+    row.marker = marker;
+  }
+
+  document.querySelectorAll("[data-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.filter = btn.dataset.filter;
+      state.selectedId = "";
+      highlightLayer.clearLayers();
+      render();
+    });
+  });
+
+  document.getElementById("export").addEventListener("click", () => {
+    const payload = state.rows
+      .filter((r) => r.mark)
+      .map((r) => ({
+        nodeId: r.nodeId,
+        label: r.label,
+        featureId: r.featureId,
+        partIndex: r.partIndex,
+        vertexIndex: r.vertexIndex,
+        coordinate: r.coord,
+        nearestFeature: r.nearest.name,
+        nearestDistanceM: Math.round(r.nearest.distance * 10) / 10,
+        decision: r.mark,
+      }));
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `isolated-endpoints-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById("clear").addEventListener("click", () => {
+    if (!confirm("确定清除本浏览器里的全部标记？")) return;
+    state.marks = {};
+    save();
+    state.rows.forEach((r) => (r.mark = ""));
+    render();
+  });
+
+  render();
+
+  if (state.rows.length > 0) {
+    const first = state.rows[0];
+    map.setView([first.coord[1], first.coord[0]], 15);
+  }
+};
+
+main().catch((err) => reportError(err?.stack || String(err)));
+</script>
+</body>
+</html>
