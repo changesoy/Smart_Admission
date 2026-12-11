@@ -9270,6 +9270,10 @@
             36.19993
           ],
           [
+            117.067299,
+            36.1996967
+          ],
+          [
             117.06855,
             36.199332
           ],
@@ -10959,6 +10963,10 @@
             [
               117.068694,
               36.208193
+            ],
+            [
+              117.068859,
+              36.208047
             ],
             [
               117.069074,
@@ -24188,6 +24196,82 @@
           [
             117.102074,
             36.171746
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureId": "bf_000069",
+        "canonicalName": "王庄路",
+        "aliases": [],
+        "featureType": "road",
+        "boundaryEligible": true,
+        "importance": "normal",
+        "sourceType": "osm",
+        "sourceName": "OpenStreetMap",
+        "sourceUrl": "https://www.openstreetmap.org/",
+        "verifiedDate": null,
+        "verificationStatus": "reviewed",
+        "geometryAccuracy": "surveyedOrMapped",
+        "lifecycle": "active",
+        "supersedes": [],
+        "supersededBy": [],
+        "createdAt": "2026-12-11",
+        "retiredAt": null,
+        "note": "北起环山路、南至东岳大街，纵穿王家庄社区。中段坐标取自 OSM（road_112，© OpenStreetMap contributors, ODbL）；两端按底图延长至环山路、东岳大街中心线交点。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.067299,
+            36.1996967
+          ],
+          [
+            117.06728,
+            36.199836
+          ],
+          [
+            117.067121,
+            36.200999
+          ],
+          [
+            117.067315,
+            36.202894
+          ],
+          [
+            117.067424,
+            36.204612
+          ],
+          [
+            117.06749,
+            36.204901
+          ],
+          [
+            117.06753,
+            36.2054
+          ],
+          [
+            117.06755,
+            36.206
+          ],
+          [
+            117.0677,
+            36.2065
+          ],
+          [
+            117.068098,
+            36.207
+          ],
+          [
+            117.068316,
+            36.2073
+          ],
+          [
+            117.068859,
+            36.208047
           ]
         ]
       }
