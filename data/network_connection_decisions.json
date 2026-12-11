@@ -584,7 +584,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 93
+          "vertexIndex": 94
         },
         {
           "featureId": "bf_000025",
@@ -746,7 +746,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 213
+          "vertexIndex": 214
         },
         {
           "featureId": "bf_000025",
@@ -787,7 +787,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 222
+          "vertexIndex": 223
         }
       ],
       "rulingIds": [],
@@ -877,7 +877,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 108
+          "vertexIndex": 109
         }
       ],
       "rulingIds": [],
@@ -890,7 +890,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 111
+          "vertexIndex": 112
         },
         {
           "featureId": "bf_000036",
@@ -1031,7 +1031,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 268
+          "vertexIndex": 269
         }
       ],
       "rulingIds": [],
@@ -1067,7 +1067,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 125
+          "vertexIndex": 126
         }
       ],
       "rulingIds": [],
@@ -1080,7 +1080,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 127
+          "vertexIndex": 128
         },
         {
           "featureId": "bf_000035",
@@ -1206,7 +1206,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 137
+          "vertexIndex": 138
         },
         {
           "featureId": "bf_000031",
@@ -1332,7 +1332,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 301
+          "vertexIndex": 302
         },
         {
           "featureId": "bf_000021",
@@ -1440,7 +1440,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 142
+          "vertexIndex": 143
         },
         {
           "featureId": "bf_000038",
@@ -1656,7 +1656,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 154
+          "vertexIndex": 155
         },
         {
           "featureId": "bf_000029",
@@ -1854,7 +1854,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 166
+          "vertexIndex": 167
         },
         {
           "featureId": "bf_000030",
@@ -2088,7 +2088,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 309
+          "vertexIndex": 310
         },
         {
           "featureId": "bf_000028",
@@ -2106,7 +2106,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 175
+          "vertexIndex": 176
         },
         {
           "featureId": "bf_000028",
@@ -2273,7 +2273,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 182
+          "vertexIndex": 183
         }
       ],
       "rulingIds": [],
@@ -2291,7 +2291,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 311
+          "vertexIndex": 312
         }
       ],
       "rulingIds": [],
@@ -2430,7 +2430,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 190
+          "vertexIndex": 191
         },
         {
           "featureId": "bf_000051",
@@ -2615,7 +2615,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 194
+          "vertexIndex": 195
         }
       ],
       "rulingIds": [],
@@ -2759,7 +2759,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 313
+          "vertexIndex": 314
         }
       ],
       "rulingIds": [],
@@ -2772,7 +2772,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 203
+          "vertexIndex": 204
         },
         {
           "featureId": "bf_000060",
@@ -2921,7 +2921,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 210
+          "vertexIndex": 211
         }
       ],
       "rulingIds": [],
@@ -3024,7 +3024,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 315
+          "vertexIndex": 316
         },
         {
           "featureId": "bf_000045",
@@ -3042,7 +3042,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 219
+          "vertexIndex": 220
         },
         {
           "featureId": "bf_000040",
@@ -3173,7 +3173,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 231
+          "vertexIndex": 232
         }
       ],
       "rulingIds": [],
@@ -3232,7 +3232,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 244
+          "vertexIndex": 245
         },
         {
           "featureId": "bf_000058",
@@ -3746,7 +3746,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 219
+          "vertexIndex": 220
         }
       ],
       "rulingIds": [],
