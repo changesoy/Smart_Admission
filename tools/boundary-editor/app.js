@@ -658,6 +658,7 @@ const drawMap = () => {
   });
 
   ui.nodes.forEach((node) => {
+    if (node.lifecycle !== "active") return;
     const placements = node.placements ?? [];
     if (placements.length === 0) return;
     const placement = placements[0];

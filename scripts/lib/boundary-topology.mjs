@@ -286,12 +286,44 @@ const directionRank = (coordinate, center) => {
   return 0;
 };
 
+/**
+ * 同一路口的成员全部由同一组要素构成且含铁路时，只保留最小 partIndex 的交点：
+ * 平行铁路线（如京沪铁路 part 0/1）各建一个交点会导致路口出现两个互不相连的节点，
+ * 因此把所有交点统一到铁路主线 part 0（2026-12-11 业务裁定）。
+ */
+const parallelRailwayScope = (group, featureMap) => {
+  const featureSetKey = (candidate) =>
+    [...new Set(candidate.placements.map((placement) => placement.featureId))]
+      .sort(compareText)
+      .join("|");
+  const isRailway = (placement) =>
+    featureMap.get(placement.featureId)?.properties?.featureType === "railway";
+  // 铁路之间的交点（成员全部为铁路）不参与道路路口的 anchor 取舍
+  const roadScoped = group.filter((candidate) =>
+    candidate.placements.some((placement) => !isRailway(placement)),
+  );
+  const scope = roadScoped.length > 0 ? roadScoped : group;
+  const railwayPartIndex = (candidate) => {
+    const parts = candidate.placements
+      .filter(isRailway)
+      .map((placement) => placement.partIndex ?? 0);
+    return parts.length > 0 ? Math.min(...parts) : Number.POSITIVE_INFINITY;
+  };
+  const sameFeatureSet = new Set(scope.map(featureSetKey)).size === 1;
+  const containsRailway = scope[0].placements.some(isRailway);
+  if (!sameFeatureSet || !containsRailway) return group;
+  const minimum = Math.min(...scope.map(railwayPartIndex));
+  const aligned = scope.filter((candidate) => railwayPartIndex(candidate) === minimum);
+  return aligned.length > 0 ? aligned : group;
+};
+
 const pickAnchor = (group, featureMap) => {
+  const scoped = parallelRailwayScope(group, featureMap);
   const center = [
-    group.reduce((sum, candidate) => sum + candidate.coordinate[0], 0) / group.length,
-    group.reduce((sum, candidate) => sum + candidate.coordinate[1], 0) / group.length,
+    scoped.reduce((sum, candidate) => sum + candidate.coordinate[0], 0) / scoped.length,
+    scoped.reduce((sum, candidate) => sum + candidate.coordinate[1], 0) / scoped.length,
   ];
-  const measured = group.map((candidate) => ({
+  const measured = scoped.map((candidate) => ({
     candidate,
     distanceM: Math.round(approxMeters(candidate.coordinate, center) * 100) / 100,
   }));
@@ -308,7 +340,7 @@ const pickAnchor = (group, featureMap) => {
     return false;
   };
 
-  if (pool.length > 1 && groupHasRiverAndRiversideRoad(group, featureMap)) {
+  if (pool.length > 1 && groupHasRiverAndRiversideRoad(scoped, featureMap)) {
     const rivers = pool.filter((item) => containsRiver(item.candidate, featureMap));
     narrow(rivers, "河优先于河畔路");
   }

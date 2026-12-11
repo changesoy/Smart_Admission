@@ -23,7 +23,10 @@
               "text": "东界：致富路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000636", "direction": "forward" },
+                { "edgeId": "be_0000667", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000002",
@@ -31,7 +34,10 @@
               "text": "荣军医院东路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000622", "direction": "forward" },
+                { "edgeId": "be_0000665", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000003",
@@ -39,7 +45,10 @@
               "text": "西界：佳苑路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000253", "direction": "reverse" },
+                { "edgeId": "be_0000616", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000004",
@@ -47,7 +56,9 @@
               "text": "长城路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000317", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000005",
@@ -55,7 +66,12 @@
               "text": "南界：灵山大街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000641", "direction": "reverse" },
+                { "edgeId": "be_0000514", "direction": "reverse" },
+                { "edgeId": "be_0000501", "direction": "reverse" },
+                { "edgeId": "be_0000231", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000006",
@@ -63,7 +79,11 @@
               "text": "北界：铁路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000611", "direction": "reverse" },
+                { "edgeId": "be_0000609", "direction": "reverse" },
+                { "edgeId": "be_0000618", "direction": "reverse" }
+              ]
             }
           ]
         }
