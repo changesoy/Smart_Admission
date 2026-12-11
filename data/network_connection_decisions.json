@@ -8,7 +8,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 259
+          "vertexIndex": 261
         },
         {
           "featureId": "bf_000013",
@@ -31,7 +31,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 113
+          "vertexIndex": 114
         }
       ],
       "rulingIds": [],
@@ -43,17 +43,17 @@
       "placements": [
         {
           "featureId": "bf_000004",
-          "partIndex": 1,
-          "vertexIndex": 186
+          "partIndex": 0,
+          "vertexIndex": 184
         },
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 91
+          "vertexIndex": 93
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "边界几何交点自动连通；2026-12-07 近邻交点裁定：京沪铁路平行线组只保留东侧 part 0 的交点，西侧 part 1 交点不再保留"
     },
     {
       "decisionId": "ncd_000004",
@@ -62,12 +62,12 @@
         {
           "featureId": "bf_000018",
           "partIndex": 0,
-          "vertexIndex": 52
+          "vertexIndex": 54
         },
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 85
+          "vertexIndex": 86
         }
       ],
       "rulingIds": [],
@@ -103,7 +103,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 67
+          "vertexIndex": 68
         }
       ],
       "rulingIds": [],
@@ -121,7 +121,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 59
+          "vertexIndex": 60
         }
       ],
       "rulingIds": [],
@@ -134,7 +134,7 @@
         {
           "featureId": "bf_000018",
           "partIndex": 0,
-          "vertexIndex": 44
+          "vertexIndex": 46
         },
         {
           "featureId": "bf_000043",
@@ -187,17 +187,17 @@
       "placements": [
         {
           "featureId": "bf_000004",
-          "partIndex": 1,
-          "vertexIndex": 171
+          "partIndex": 0,
+          "vertexIndex": 169
         },
         {
           "featureId": "bf_000052",
           "partIndex": 0,
-          "vertexIndex": 20
+          "vertexIndex": 21
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "边界几何交点自动连通；2026-12-07 近邻交点裁定：京沪铁路平行线组只保留东侧 part 0 的交点，西侧 part 1 交点不再保留"
     },
     {
       "decisionId": "ncd_000012",
@@ -260,7 +260,7 @@
         {
           "featureId": "bf_000018",
           "partIndex": 0,
-          "vertexIndex": 33
+          "vertexIndex": 35
         },
         {
           "featureId": "bf_000052",
@@ -356,24 +356,6 @@
           "featureId": "bf_000044",
           "partIndex": 0,
           "vertexIndex": 2
-        }
-      ],
-      "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
-    },
-    {
-      "decisionId": "ncd_000021",
-      "connectionType": "connected",
-      "placements": [
-        {
-          "featureId": "bf_000044",
-          "partIndex": 1,
-          "vertexIndex": 0
-        },
-        {
-          "featureId": "bf_000045",
-          "partIndex": 0,
-          "vertexIndex": 71
         }
       ],
       "rulingIds": [],
@@ -494,7 +476,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 103
+          "vertexIndex": 104
         },
         {
           "featureId": "bf_000025",
@@ -517,7 +499,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 106
+          "vertexIndex": 107
         }
       ],
       "rulingIds": [],
@@ -602,7 +584,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 91
+          "vertexIndex": 93
         },
         {
           "featureId": "bf_000025",
@@ -620,7 +602,7 @@
         {
           "featureId": "bf_000025",
           "partIndex": 0,
-          "vertexIndex": 89
+          "vertexIndex": 90
         },
         {
           "featureId": "bf_000045",
@@ -691,17 +673,17 @@
       "placements": [
         {
           "featureId": "bf_000004",
-          "partIndex": 1,
-          "vertexIndex": 103
+          "partIndex": 0,
+          "vertexIndex": 101
         },
         {
           "featureId": "bf_000045",
           "partIndex": 0,
-          "vertexIndex": 56
+          "vertexIndex": 55
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "边界几何交点自动连通；2026-12-07 近邻交点裁定：京沪铁路平行线组只保留东侧 part 0 的交点，西侧 part 1 交点不再保留"
     },
     {
       "decisionId": "ncd_000040",
@@ -710,7 +692,7 @@
         {
           "featureId": "bf_000025",
           "partIndex": 0,
-          "vertexIndex": 97
+          "vertexIndex": 98
         },
         {
           "featureId": "bf_000044",
@@ -764,7 +746,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 212
+          "vertexIndex": 213
         },
         {
           "featureId": "bf_000025",
@@ -781,17 +763,17 @@
       "placements": [
         {
           "featureId": "bf_000004",
-          "partIndex": 1,
-          "vertexIndex": 123
+          "partIndex": 0,
+          "vertexIndex": 117
         },
         {
           "featureId": "bf_000011",
           "partIndex": 0,
-          "vertexIndex": 7
+          "vertexIndex": 8
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "边界几何交点自动连通；2026-12-07 近邻交点裁定：京沪铁路平行线组只保留东侧 part 0 的交点，西侧 part 1 交点不再保留"
     },
     {
       "decisionId": "ncd_000045",
@@ -799,17 +781,17 @@
       "placements": [
         {
           "featureId": "bf_000004",
-          "partIndex": 1,
-          "vertexIndex": 124
+          "partIndex": 0,
+          "vertexIndex": 118
         },
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 218
+          "vertexIndex": 222
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "边界几何交点自动连通；2026-12-07 近邻交点裁定：京沪铁路平行线组只保留东侧 part 0 的交点，西侧 part 1 交点不再保留"
     },
     {
       "decisionId": "ncd_000046",
@@ -895,7 +877,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 106
+          "vertexIndex": 108
         }
       ],
       "rulingIds": [],
@@ -908,7 +890,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 109
+          "vertexIndex": 111
         },
         {
           "featureId": "bf_000036",
@@ -1049,7 +1031,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 267
+          "vertexIndex": 268
         }
       ],
       "rulingIds": [],
@@ -1085,7 +1067,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 123
+          "vertexIndex": 125
         }
       ],
       "rulingIds": [],
@@ -1098,7 +1080,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 125
+          "vertexIndex": 127
         },
         {
           "featureId": "bf_000035",
@@ -1152,7 +1134,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 154
+          "vertexIndex": 155
         },
         {
           "featureId": "bf_000026",
@@ -1224,7 +1206,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 135
+          "vertexIndex": 137
         },
         {
           "featureId": "bf_000031",
@@ -1301,7 +1283,7 @@
         {
           "featureId": "bf_000021",
           "partIndex": 0,
-          "vertexIndex": 6
+          "vertexIndex": 7
         }
       ],
       "rulingIds": [],
@@ -1350,12 +1332,12 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 300
+          "vertexIndex": 301
         },
         {
           "featureId": "bf_000021",
           "partIndex": 0,
-          "vertexIndex": 10
+          "vertexIndex": 11
         }
       ],
       "rulingIds": [],
@@ -1386,7 +1368,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 175
+          "vertexIndex": 176
         },
         {
           "featureId": "bf_000029",
@@ -1458,7 +1440,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 140
+          "vertexIndex": 142
         },
         {
           "featureId": "bf_000038",
@@ -1481,7 +1463,7 @@
         {
           "featureId": "bf_000021",
           "partIndex": 0,
-          "vertexIndex": 13
+          "vertexIndex": 14
         }
       ],
       "rulingIds": [],
@@ -1674,7 +1656,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 152
+          "vertexIndex": 154
         },
         {
           "featureId": "bf_000029",
@@ -1764,7 +1746,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 199
+          "vertexIndex": 200
         },
         {
           "featureId": "bf_000049",
@@ -1872,7 +1854,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 164
+          "vertexIndex": 166
         },
         {
           "featureId": "bf_000030",
@@ -1944,7 +1926,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 220
+          "vertexIndex": 221
         },
         {
           "featureId": "bf_000039",
@@ -2075,7 +2057,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 19
+          "vertexIndex": 20
         }
       ],
       "rulingIds": [],
@@ -2093,7 +2075,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 22
+          "vertexIndex": 23
         }
       ],
       "rulingIds": [],
@@ -2106,12 +2088,12 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 308
+          "vertexIndex": 309
         },
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 12
+          "vertexIndex": 13
         }
       ],
       "rulingIds": [],
@@ -2124,12 +2106,12 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 173
+          "vertexIndex": 175
         },
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 26
+          "vertexIndex": 27
         }
       ],
       "rulingIds": [],
@@ -2142,12 +2124,12 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 241
+          "vertexIndex": 242
         },
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 67
+          "vertexIndex": 68
         }
       ],
       "rulingIds": [],
@@ -2165,7 +2147,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 29
+          "vertexIndex": 30
         }
       ],
       "rulingIds": [],
@@ -2183,7 +2165,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 34
+          "vertexIndex": 35
         }
       ],
       "rulingIds": [],
@@ -2201,7 +2183,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 38
+          "vertexIndex": 39
         }
       ],
       "rulingIds": [],
@@ -2214,7 +2196,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 41
+          "vertexIndex": 42
         },
         {
           "featureId": "bf_000057",
@@ -2237,7 +2219,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 46
+          "vertexIndex": 47
         }
       ],
       "rulingIds": [],
@@ -2255,7 +2237,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 48
+          "vertexIndex": 49
         }
       ],
       "rulingIds": [],
@@ -2273,7 +2255,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 59
+          "vertexIndex": 60
         }
       ],
       "rulingIds": [],
@@ -2291,7 +2273,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 180
+          "vertexIndex": 182
         }
       ],
       "rulingIds": [],
@@ -2309,7 +2291,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 310
+          "vertexIndex": 311
         }
       ],
       "rulingIds": [],
@@ -2448,7 +2430,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 188
+          "vertexIndex": 190
         },
         {
           "featureId": "bf_000051",
@@ -2507,7 +2489,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 263
+          "vertexIndex": 264
         }
       ],
       "rulingIds": [],
@@ -2633,7 +2615,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 192
+          "vertexIndex": 194
         }
       ],
       "rulingIds": [],
@@ -2754,7 +2736,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 285
+          "vertexIndex": 286
         },
         {
           "featureId": "bf_000060",
@@ -2777,7 +2759,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 312
+          "vertexIndex": 313
         }
       ],
       "rulingIds": [],
@@ -2790,7 +2772,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 201
+          "vertexIndex": 203
         },
         {
           "featureId": "bf_000060",
@@ -2939,7 +2921,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 208
+          "vertexIndex": 210
         }
       ],
       "rulingIds": [],
@@ -3042,7 +3024,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 314
+          "vertexIndex": 315
         },
         {
           "featureId": "bf_000045",
@@ -3060,7 +3042,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 217
+          "vertexIndex": 219
         },
         {
           "featureId": "bf_000040",
@@ -3191,7 +3173,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 229
+          "vertexIndex": 231
         }
       ],
       "rulingIds": [],
@@ -3232,7 +3214,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 322
+          "vertexIndex": 323
         },
         {
           "featureId": "bf_000040",
@@ -3250,7 +3232,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 242
+          "vertexIndex": 244
         },
         {
           "featureId": "bf_000058",
@@ -3471,7 +3453,7 @@
         {
           "featureId": "bf_000042",
           "partIndex": 0,
-          "vertexIndex": 38
+          "vertexIndex": 39
         }
       ],
       "rulingIds": [],
@@ -3489,7 +3471,7 @@
         {
           "featureId": "bf_000042",
           "partIndex": 0,
-          "vertexIndex": 44
+          "vertexIndex": 45
         }
       ],
       "rulingIds": [],
@@ -3507,7 +3489,7 @@
         {
           "featureId": "bf_000042",
           "partIndex": 0,
-          "vertexIndex": 53
+          "vertexIndex": 54
         }
       ],
       "rulingIds": [],
@@ -3580,6 +3562,227 @@
           "featureId": "bf_000061",
           "partIndex": 0,
           "vertexIndex": 0
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000199",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 1,
+          "vertexIndex": 187
+        },
+        {
+          "featureId": "bf_000027",
+          "partIndex": 0,
+          "vertexIndex": 92
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000200",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 1,
+          "vertexIndex": 172
+        },
+        {
+          "featureId": "bf_000052",
+          "partIndex": 0,
+          "vertexIndex": 20
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000201",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 1,
+          "vertexIndex": 157
+        },
+        {
+          "featureId": "bf_000044",
+          "partIndex": 0,
+          "vertexIndex": 11
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000202",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000018",
+          "partIndex": 0,
+          "vertexIndex": 27
+        },
+        {
+          "featureId": "bf_000044",
+          "partIndex": 0,
+          "vertexIndex": 14
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000203",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000017",
+          "partIndex": 0,
+          "vertexIndex": 72
+        },
+        {
+          "featureId": "bf_000044",
+          "partIndex": 0,
+          "vertexIndex": 17
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000204",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000019",
+          "partIndex": 0,
+          "vertexIndex": 136
+        },
+        {
+          "featureId": "bf_000044",
+          "partIndex": 0,
+          "vertexIndex": 19
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000205",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000044",
+          "partIndex": 0,
+          "vertexIndex": 28
+        },
+        {
+          "featureId": "bf_000044",
+          "partIndex": 1,
+          "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000045",
+          "partIndex": 0,
+          "vertexIndex": 71
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000206",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 1,
+          "vertexIndex": 103
+        },
+        {
+          "featureId": "bf_000045",
+          "partIndex": 0,
+          "vertexIndex": 56
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000207",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 1,
+          "vertexIndex": 123
+        },
+        {
+          "featureId": "bf_000011",
+          "partIndex": 0,
+          "vertexIndex": 7
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000208",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 1,
+          "vertexIndex": 124
+        },
+        {
+          "featureId": "bf_000019",
+          "partIndex": 0,
+          "vertexIndex": 219
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000209",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000007",
+          "partIndex": 0,
+          "vertexIndex": 141
+        },
+        {
+          "featureId": "bf_000011",
+          "partIndex": 0,
+          "vertexIndex": 34
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000210",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000009",
+          "partIndex": 0,
+          "vertexIndex": 131
+        },
+        {
+          "featureId": "bf_000011",
+          "partIndex": 0,
+          "vertexIndex": 44
         }
       ],
       "rulingIds": [],
