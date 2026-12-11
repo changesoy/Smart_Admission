@@ -544,13 +544,24 @@ export const diffRingMetrics = (derived, existing) => ({
   },
 });
 
-/** 创建 empty 环结构（沿用正式 ring 与步骤顺序） */
-export const ringsFromZoneSpec = (zoneSpec) => {
+/**
+ * 创建环结构（沿用正式 ring 与步骤顺序）
+ * preloadEdgeRefs=true 时把正式数据里已绑定的边带入编辑器，便于在既有结果上局部修改。
+ */
+export const ringsFromZoneSpec = (zoneSpec, { preloadEdgeRefs = false } = {}) => {
   const formalOuter = (zoneSpec?.rings ?? []).find((ring) => ring.role === "outer");
   return (zoneSpec?.rings ?? []).map((ring) => ({
     role: ring.role,
     appliesToRingId: ring.role === "hole" ? formalOuter?.ringId ?? null : null,
-    steps: (ring.steps ?? []).map((step) => ({ stepId: step.stepId, edgeRefs: [] })),
+    steps: (ring.steps ?? []).map((step) => ({
+      stepId: step.stepId,
+      edgeRefs: preloadEdgeRefs
+        ? (step.edgeRefs ?? []).map((ref) => ({
+            edgeId: ref.edgeId,
+            direction: ref.direction,
+          }))
+        : [],
+    })),
   }));
 };
 
@@ -574,6 +585,7 @@ export const createEditorState = ({
   draftId = null,
   createdBy = "用户",
   date = null,
+  preloadBoundEdges = false,
 }) => {
   const today = date ?? new Date().toISOString().slice(0, 10);
   if (draft) {
@@ -607,7 +619,7 @@ export const createEditorState = ({
     createdAt: today,
     updatedAt: today,
     rejectReason: null,
-    rings: ringsFromZoneSpec(zoneSpec),
+    rings: ringsFromZoneSpec(zoneSpec, { preloadEdgeRefs: preloadBoundEdges }),
     operations: [],
     stepTexts: collectStepTexts(zoneSpec),
     stepGeometryRefs: collectStepGeometryRefs(zoneSpec),

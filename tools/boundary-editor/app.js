@@ -565,6 +565,7 @@ const initEditorForZone = (zoneId) => {
     draftId: createDraftId({ zoneId, date: today(), sequence: 1 }),
     createdBy: $("created-by").value.trim() || "用户",
     date: today(),
+    preloadBoundEdges: true,
   });
   ui.ringIndex = 0;
   const outer = ui.editor.rings.find((ring) => ring.role === "outer");
@@ -1023,6 +1024,71 @@ const renderSteps = () => {
     message.textContent = `同一类别内重复引用：${[...new Set(diagnostics.duplicateEdgeIds)].join("、")}`;
     container.append(message);
   }
+
+  if (!diagnostics.closed) {
+    const gapDetails = (() => {
+      const map = new Map(ui.edges.map((edge) => [edge.edgeId, edge]));
+      const skipped = outerSkipStepIds();
+      const steps = (ring?.steps ?? []).filter((step) => !skipped.includes(step.stepId));
+      const gaps = [];
+      let prev = null;
+      let firstStart = null;
+      for (const step of steps) {
+        const refs = step.edgeRefs ?? [];
+        if (refs.length === 0) {
+          if (prev) {
+            gaps.push({ kind: "unbound", stepId: step.stepId, prevEdgeId: prev.edgeId, prevNodeId: prev.endNodeId });
+          }
+          prev = null;
+          continue;
+        }
+        for (const ref of refs) {
+          const edge = map.get(ref.edgeId);
+          if (!edge) continue;
+          const startId = ref.direction === "reverse" ? edge.toNodeId : edge.fromNodeId;
+          const endId = ref.direction === "reverse" ? edge.fromNodeId : edge.toNodeId;
+          if (prev && prev.endNodeId !== startId) {
+            gaps.push({
+              kind: "gap",
+              stepId: step.stepId,
+              prevEdgeId: prev.edgeId,
+              prevNodeId: prev.endNodeId,
+              nextEdgeId: edge.edgeId,
+              nextNodeId: startId,
+            });
+          }
+          if (firstStart === null) firstStart = startId;
+          prev = { edgeId: edge.edgeId, endNodeId: endId };
+        }
+      }
+      if (prev && firstStart !== null && prev.endNodeId !== firstStart) {
+        gaps.push({ kind: "closure", prevEdgeId: prev.edgeId, prevNodeId: prev.endNodeId, nextNodeId: firstStart });
+      }
+      return gaps;
+    })();
+
+    if (gapDetails.length > 0) {
+      const nodeLabel = (id) => {
+        const node = (ui.nodes ?? []).find((item) => item.nodeId === id);
+        return node ? `${node.label || "节点"}（${id}）` : id;
+      };
+      const lines = gapDetails.slice(0, 10).map((gap) => {
+        if (gap.kind === "unbound") {
+          return `步骤 ${gap.stepId} 未绑边：上一段 ${gap.prevEdgeId} 止于 ${nodeLabel(gap.prevNodeId)}`;
+        }
+        if (gap.kind === "closure") {
+          return `首尾不接：最后 ${gap.prevEdgeId} 止于 ${nodeLabel(gap.prevNodeId)}，环起点为 ${nodeLabel(gap.nextNodeId)}`;
+        }
+        return `步骤 ${gap.stepId} 前断开：${gap.prevEdgeId} 止于 ${nodeLabel(gap.prevNodeId)}，下一步从 ${nodeLabel(gap.nextNodeId)} 开始`;
+      });
+      const box = document.createElement("div");
+      box.className = "message error";
+      box.innerHTML =
+        `<div>断点 ${gapDetails.length} 处：</div>` +
+        `<div>${lines.map((line) => escapeHtml(line)).join("<br>")}</div>`;
+      container.append(box);
+    }
+  }
 };
 
 const orientRing = ({ silent = false } = {}) => {
@@ -1403,16 +1469,11 @@ const runValidation = ({ render = true } = {}) => {
 
 const ensureExport = () => {
   const result = runValidation();
-  const status = $("status-select").value;
   if (result.errors.length > 0) {
-    if (status !== "editing") {
-      showBanner(
-        `状态为 ${status} 时导出被阻断：${result.errors.length} 个错误。请修正或切回 editing。`,
-        "error",
-      );
-      return null;
-    }
-    showBanner(`草稿存在 ${result.errors.length} 个错误，仍以 editing 状态导出。`, "warn");
+    showBanner(
+      `草稿存在 ${result.errors.length} 个错误，已照常导出供诊断；该草稿仍不允许写入项目。`,
+      "warn",
+    );
   }
   return result.text;
 };

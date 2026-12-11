@@ -675,6 +675,45 @@ test("从已有草稿恢复编辑器状态", () => {
   assert.deepEqual(restored.operations, draft.operations);
 });
 
+test("打开编辑器可带入正式已绑定边，默认仍为空", () => {
+  const zoneSpec = mockZoneSpec();
+  zoneSpec.rings[0].steps[0].edgeRefs = [
+    { edgeId: "be_0000001", direction: "forward" },
+    { edgeId: "be_0000002", direction: "forward" },
+  ];
+
+  const loaded = createEditorState({
+    zoneSpec,
+    draftId: "draft_zone_900_20261117_01",
+    date: "2026-11-17",
+    preloadBoundEdges: true,
+  });
+  assert.deepEqual(loaded.rings[0].steps[0].edgeRefs, [
+    { edgeId: "be_0000001", direction: "forward" },
+    { edgeId: "be_0000002", direction: "forward" },
+  ]);
+  assert.equal(flattenRingRefs(loaded.rings[0]).length, 2);
+
+  const removed = unselectEdge(loaded, {
+    ringIndex: 0,
+    stepId: "zs_9000001",
+    edgeId: "be_0000002",
+    decidedBy: "用户",
+    decidedAt: "2026-11-17",
+  });
+  assert.equal(removed.ok, true, removed.error);
+  assert.deepEqual(loaded.rings[0].steps[0].edgeRefs, [
+    { edgeId: "be_0000001", direction: "forward" },
+  ]);
+
+  const blank = createEditorState({
+    zoneSpec,
+    draftId: "draft_zone_900_20261117_01",
+    date: "2026-11-17",
+  });
+  assert.equal(flattenRingRefs(blank.rings[0]).length, 0);
+});
+
 test("草稿 ID 序号递增", () => {
   assert.equal(
     createDraftId({ zoneId: "zone_006", date: "2026-11-17", sequence: 3 }),
