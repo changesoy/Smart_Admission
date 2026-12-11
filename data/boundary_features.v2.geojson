@@ -12816,6 +12816,10 @@
             36.179149
           ],
           [
+            117.102074,
+            36.179159
+          ],
+          [
             117.104236,
             36.179319
           ],
@@ -15058,6 +15062,10 @@
           [
             117.101393,
             36.171726
+          ],
+          [
+            117.102074,
+            36.171746
           ],
           [
             117.103886,
@@ -24132,6 +24140,54 @@
           [
             117.090432,
             36.202381
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureId": "bf_000068",
+        "canonicalName": "致富路",
+        "aliases": [],
+        "featureType": "road",
+        "boundaryEligible": true,
+        "importance": "normal",
+        "sourceType": "legacy",
+        "sourceName": "天地图底图描线",
+        "sourceUrl": null,
+        "verifiedDate": null,
+        "verificationStatus": "reviewed",
+        "geometryAccuracy": "surveyedOrMapped",
+        "lifecycle": "active",
+        "supersedes": [],
+        "supersededBy": [],
+        "createdAt": "2026-12-11",
+        "retiredAt": null,
+        "note": "按天地图底图补画：北起灵山大街，南至泮河大街，中经丝绸街。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.102074,
+            36.179159
+          ],
+          [
+            117.102124,
+            36.1775
+          ],
+          [
+            117.102104,
+            36.1755
+          ],
+          [
+            117.102084,
+            36.1735
+          ],
+          [
+            117.102074,
+            36.171746
           ]
         ]
       }
