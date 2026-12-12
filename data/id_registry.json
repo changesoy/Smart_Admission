@@ -3,7 +3,7 @@
   "counters": {
     "boundaryFeature": 70,
     "networkNode": 440,
-    "networkEdge": 722,
+    "networkEdge": 726,
     "zoneRing": 47,
     "zoneStep": 313,
     "boundaryRuling": 8
@@ -15436,9 +15436,11 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-12",
+      "supersededBy": [
+        "bn_000229"
+      ],
       "legacyRefs": [],
       "id": "bn_000437",
       "entityType": "networkNode",
@@ -15810,6 +15812,42 @@
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000722",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-12"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000723",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-12"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000724",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-12"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000725",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-12"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000726",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     }

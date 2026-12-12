@@ -5174,7 +5174,7 @@
       "nodeId": "bn_000229",
       "nodeType": "intersection",
       "connectionType": "connected",
-      "label": "东岳大街×天烛峰路",
+      "label": "东岳大街×天烛峰路×五马街",
       "placements": [
         {
           "featureId": "bf_000013",
@@ -5185,6 +5185,11 @@
           "featureId": "bf_000040",
           "partIndex": 0,
           "vertexIndex": 19
+        },
+        {
+          "featureId": "bf_000061",
+          "partIndex": 0,
+          "vertexIndex": 11
         }
       ],
       "derivationType": "geometryIntersection",
@@ -10410,17 +10415,22 @@
     },
     {
       "nodeId": "bn_000434",
-      "nodeType": "terminal",
+      "nodeType": "intersection",
       "connectionType": "connected",
-      "label": "岱宗大街端点",
+      "label": "岱宗大街×花园路",
       "placements": [
         {
           "featureId": "bf_000014",
           "partIndex": 0,
           "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000051",
+          "partIndex": 0,
+          "vertexIndex": 13
         }
       ],
-      "derivationType": "featureEndpoint",
+      "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
@@ -10452,17 +10462,22 @@
     },
     {
       "nodeId": "bn_000436",
-      "nodeType": "terminal",
+      "nodeType": "intersection",
       "connectionType": "connected",
-      "label": "凤台路端点",
+      "label": "环山路×凤台路",
       "placements": [
         {
           "featureId": "bf_000059",
           "partIndex": 0,
           "vertexIndex": 20
+        },
+        {
+          "featureId": "bf_000016",
+          "partIndex": 0,
+          "vertexIndex": 277
         }
       ],
-      "derivationType": "featureEndpoint",
+      "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
@@ -10484,25 +10499,32 @@
       ],
       "derivationType": "featureEndpoint",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "bn_000229"
+      ],
       "createdAt": "2026-12-12",
-      "retiredAt": null
+      "retiredAt": "2026-12-12"
     },
     {
       "nodeId": "bn_000438",
-      "nodeType": "terminal",
+      "nodeType": "intersection",
       "connectionType": "connected",
-      "label": "博城路端点",
+      "label": "泮河大街×博城路",
       "placements": [
         {
           "featureId": "bf_000070",
           "partIndex": 0,
           "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000019",
+          "partIndex": 0,
+          "vertexIndex": 306
         }
       ],
-      "derivationType": "featureEndpoint",
+      "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
@@ -10512,17 +10534,22 @@
     },
     {
       "nodeId": "bn_000439",
-      "nodeType": "terminal",
+      "nodeType": "intersection",
       "connectionType": "connected",
-      "label": "博城路端点",
+      "label": "万官大街×博城路",
       "placements": [
         {
           "featureId": "bf_000070",
           "partIndex": 0,
           "vertexIndex": 6
+        },
+        {
+          "featureId": "bf_000045",
+          "partIndex": 0,
+          "vertexIndex": 41
         }
       ],
-      "derivationType": "featureEndpoint",
+      "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
