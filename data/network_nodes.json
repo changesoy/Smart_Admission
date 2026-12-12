@@ -1243,11 +1243,13 @@
       ],
       "derivationType": "featureEndpoint",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "bn_000440"
+      ],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-12"
     },
     {
       "nodeId": "bn_000061",
@@ -1263,11 +1265,13 @@
       ],
       "derivationType": "featureEndpoint",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "bn_000440"
+      ],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-12"
     },
     {
       "nodeId": "bn_000062",
@@ -10522,6 +10526,34 @@
       "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-12",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000440",
+      "nodeType": "control",
+      "connectionType": "connected",
+      "label": "长城路",
+      "placements": [
+        {
+          "featureId": "bf_000027",
+          "partIndex": 0,
+          "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000027",
+          "partIndex": 1,
+          "vertexIndex": 0
+        }
+      ],
+      "derivationType": "featureEndpoint",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "bn_000059",
+        "bn_000061"
+      ],
       "supersededBy": [],
       "createdAt": "2026-12-12",
       "retiredAt": null
