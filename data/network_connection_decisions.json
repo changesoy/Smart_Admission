@@ -3196,7 +3196,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 9
+          "vertexIndex": 11
         },
         {
           "featureId": "bf_000040",
@@ -3314,7 +3314,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 13
+          "vertexIndex": 15
         },
         {
           "featureId": "bf_000041",
@@ -3350,7 +3350,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 14
+          "vertexIndex": 16
         },
         {
           "featureId": "bf_000009",
@@ -3476,7 +3476,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 20
+          "vertexIndex": 22
         },
         {
           "featureId": "bf_000042",
@@ -3530,7 +3530,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 23
+          "vertexIndex": 25
         },
         {
           "featureId": "bf_000010",
