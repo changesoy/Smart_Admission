@@ -8,7 +8,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 262
+          "vertexIndex": 265
         },
         {
           "featureId": "bf_000013",
@@ -44,7 +44,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 185
+          "vertexIndex": 187
         },
         {
           "featureId": "bf_000027",
@@ -98,7 +98,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 56
+          "vertexIndex": 57
         },
         {
           "featureId": "bf_000027",
@@ -188,7 +188,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 169
+          "vertexIndex": 171
         },
         {
           "featureId": "bf_000052",
@@ -278,7 +278,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 65
+          "vertexIndex": 66
         },
         {
           "featureId": "bf_000052",
@@ -553,7 +553,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 145
+          "vertexIndex": 146
         },
         {
           "featureId": "bf_000025",
@@ -589,7 +589,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 94
+          "vertexIndex": 95
         },
         {
           "featureId": "bf_000025",
@@ -643,7 +643,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 69
+          "vertexIndex": 70
         },
         {
           "featureId": "bf_000025",
@@ -774,7 +774,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 117
+          "vertexIndex": 118
         },
         {
           "featureId": "bf_000011",
@@ -792,7 +792,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 118
+          "vertexIndex": 119
         },
         {
           "featureId": "bf_000019",
@@ -810,7 +810,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 62
+          "vertexIndex": 63
         },
         {
           "featureId": "bf_000036",
@@ -882,12 +882,12 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 135
+          "vertexIndex": 136
         },
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 109
+          "vertexIndex": 110
         }
       ],
       "rulingIds": [],
@@ -900,7 +900,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 112
+          "vertexIndex": 113
         },
         {
           "featureId": "bf_000036",
@@ -936,7 +936,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 54
+          "vertexIndex": 55
         },
         {
           "featureId": "bf_000034",
@@ -982,7 +982,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 52
+          "vertexIndex": 53
         },
         {
           "featureId": "bf_000056",
@@ -1018,7 +1018,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 51
+          "vertexIndex": 52
         },
         {
           "featureId": "bf_000056",
@@ -1077,25 +1077,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 126
-        }
-      ],
-      "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
-    },
-    {
-      "decisionId": "ncd_000061",
-      "connectionType": "connected",
-      "placements": [
-        {
-          "featureId": "bf_000017",
-          "partIndex": 0,
-          "vertexIndex": 128
-        },
-        {
-          "featureId": "bf_000035",
-          "partIndex": 0,
-          "vertexIndex": 0
+          "vertexIndex": 127
         }
       ],
       "rulingIds": [],
@@ -1113,7 +1095,7 @@
         {
           "featureId": "bf_000020",
           "partIndex": 0,
-          "vertexIndex": 34
+          "vertexIndex": 35
         }
       ],
       "rulingIds": [],
@@ -1126,7 +1108,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 43
+          "vertexIndex": 44
         },
         {
           "featureId": "bf_000031",
@@ -1162,7 +1144,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 178
+          "vertexIndex": 181
         },
         {
           "featureId": "bf_000006",
@@ -1198,7 +1180,7 @@
         {
           "featureId": "bf_000020",
           "partIndex": 0,
-          "vertexIndex": 30
+          "vertexIndex": 31
         },
         {
           "featureId": "bf_000031",
@@ -1216,7 +1198,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 138
+          "vertexIndex": 139
         },
         {
           "featureId": "bf_000031",
@@ -1306,7 +1288,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 34
+          "vertexIndex": 35
         },
         {
           "featureId": "bf_000026",
@@ -1396,7 +1378,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 33
+          "vertexIndex": 34
         },
         {
           "featureId": "bf_000047",
@@ -1450,7 +1432,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 143
+          "vertexIndex": 144
         },
         {
           "featureId": "bf_000038",
@@ -1468,7 +1450,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 169
+          "vertexIndex": 172
         },
         {
           "featureId": "bf_000021",
@@ -1486,7 +1468,7 @@
         {
           "featureId": "bf_000020",
           "partIndex": 0,
-          "vertexIndex": 27
+          "vertexIndex": 28
         },
         {
           "featureId": "bf_000038",
@@ -1522,7 +1504,7 @@
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 4
+          "vertexIndex": 5
         },
         {
           "featureId": "bf_000015",
@@ -1558,7 +1540,7 @@
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 12
+          "vertexIndex": 13
         },
         {
           "featureId": "bf_000029",
@@ -1576,7 +1558,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 28
+          "vertexIndex": 29
         },
         {
           "featureId": "bf_000029",
@@ -1594,7 +1576,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 27
+          "vertexIndex": 28
         },
         {
           "featureId": "bf_000029",
@@ -1666,7 +1648,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 155
+          "vertexIndex": 156
         },
         {
           "featureId": "bf_000029",
@@ -1684,7 +1666,7 @@
         {
           "featureId": "bf_000020",
           "partIndex": 0,
-          "vertexIndex": 22
+          "vertexIndex": 23
         },
         {
           "featureId": "bf_000029",
@@ -1702,12 +1684,12 @@
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 23
+          "vertexIndex": 24
         },
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 24
+          "vertexIndex": 25
         }
       ],
       "rulingIds": [],
@@ -1720,12 +1702,12 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 22
+          "vertexIndex": 23
         },
         {
           "featureId": "bf_000030",
           "partIndex": 0,
-          "vertexIndex": 32
+          "vertexIndex": 33
         }
       ],
       "rulingIds": [],
@@ -1738,7 +1720,7 @@
         {
           "featureId": "bf_000011",
           "partIndex": 0,
-          "vertexIndex": 22
+          "vertexIndex": 23
         },
         {
           "featureId": "bf_000045",
@@ -1792,7 +1774,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 19
+          "vertexIndex": 20
         },
         {
           "featureId": "bf_000049",
@@ -1810,7 +1792,7 @@
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 41
+          "vertexIndex": 42
         },
         {
           "featureId": "bf_000013",
@@ -1828,7 +1810,7 @@
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 45
+          "vertexIndex": 46
         },
         {
           "featureId": "bf_000022",
@@ -1846,7 +1828,7 @@
         {
           "featureId": "bf_000030",
           "partIndex": 0,
-          "vertexIndex": 22
+          "vertexIndex": 23
         },
         {
           "featureId": "bf_000057",
@@ -1864,7 +1846,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 167
+          "vertexIndex": 168
         },
         {
           "featureId": "bf_000030",
@@ -1882,12 +1864,12 @@
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 49
+          "vertexIndex": 50
         },
         {
           "featureId": "bf_000030",
           "partIndex": 0,
-          "vertexIndex": 9
+          "vertexIndex": 10
         }
       ],
       "rulingIds": [],
@@ -1905,7 +1887,7 @@
         {
           "featureId": "bf_000030",
           "partIndex": 0,
-          "vertexIndex": 16
+          "vertexIndex": 17
         }
       ],
       "rulingIds": [],
@@ -1923,7 +1905,7 @@
         {
           "featureId": "bf_000030",
           "partIndex": 0,
-          "vertexIndex": 20
+          "vertexIndex": 21
         }
       ],
       "rulingIds": [],
@@ -1990,7 +1972,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 12
+          "vertexIndex": 13
         },
         {
           "featureId": "bf_000039",
@@ -2062,7 +2044,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 157
+          "vertexIndex": 158
         },
         {
           "featureId": "bf_000028",
@@ -2116,7 +2098,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 176
+          "vertexIndex": 177
         },
         {
           "featureId": "bf_000028",
@@ -2139,7 +2121,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 69
+          "vertexIndex": 70
         }
       ],
       "rulingIds": [],
@@ -2152,7 +2134,7 @@
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 54
+          "vertexIndex": 56
         },
         {
           "featureId": "bf_000028",
@@ -2175,7 +2157,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 35
+          "vertexIndex": 36
         }
       ],
       "rulingIds": [],
@@ -2193,7 +2175,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 39
+          "vertexIndex": 40
         }
       ],
       "rulingIds": [],
@@ -2206,7 +2188,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 42
+          "vertexIndex": 43
         },
         {
           "featureId": "bf_000057",
@@ -2224,12 +2206,12 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 6
+          "vertexIndex": 7
         },
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 47
+          "vertexIndex": 48
         }
       ],
       "rulingIds": [],
@@ -2247,7 +2229,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 49
+          "vertexIndex": 50
         }
       ],
       "rulingIds": [],
@@ -2265,7 +2247,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 60
+          "vertexIndex": 61
         }
       ],
       "rulingIds": [],
@@ -2278,12 +2260,12 @@
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 56
+          "vertexIndex": 58
         },
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 183
+          "vertexIndex": 184
         }
       ],
       "rulingIds": [],
@@ -2296,7 +2278,7 @@
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 81
+          "vertexIndex": 83
         },
         {
           "featureId": "bf_000019",
@@ -2332,12 +2314,12 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 154
+          "vertexIndex": 155
         },
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 69
+          "vertexIndex": 71
         }
       ],
       "rulingIds": [],
@@ -2350,7 +2332,7 @@
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 103
+          "vertexIndex": 105
         },
         {
           "featureId": "bf_000045",
@@ -2368,12 +2350,12 @@
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 92
+          "vertexIndex": 94
         },
         {
           "featureId": "bf_000008",
           "partIndex": 0,
-          "vertexIndex": 151
+          "vertexIndex": 152
         }
       ],
       "rulingIds": [],
@@ -2404,12 +2386,12 @@
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 62
+          "vertexIndex": 64
         },
         {
           "featureId": "bf_000012",
           "partIndex": 0,
-          "vertexIndex": 89
+          "vertexIndex": 90
         }
       ],
       "rulingIds": [],
@@ -2422,7 +2404,7 @@
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 64
+          "vertexIndex": 66
         },
         {
           "featureId": "bf_000020",
@@ -2440,7 +2422,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 191
+          "vertexIndex": 192
         },
         {
           "featureId": "bf_000051",
@@ -2463,7 +2445,7 @@
         {
           "featureId": "bf_000051",
           "partIndex": 0,
-          "vertexIndex": 6
+          "vertexIndex": 7
         }
       ],
       "rulingIds": [],
@@ -2481,7 +2463,7 @@
         {
           "featureId": "bf_000051",
           "partIndex": 0,
-          "vertexIndex": 7
+          "vertexIndex": 8
         }
       ],
       "rulingIds": [],
@@ -2499,7 +2481,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 265
+          "vertexIndex": 266
         }
       ],
       "rulingIds": [],
@@ -2512,7 +2494,7 @@
         {
           "featureId": "bf_000051",
           "partIndex": 0,
-          "vertexIndex": 10
+          "vertexIndex": 11
         },
         {
           "featureId": "bf_000057",
@@ -2535,7 +2517,7 @@
         {
           "featureId": "bf_000051",
           "partIndex": 0,
-          "vertexIndex": 15
+          "vertexIndex": 16
         }
       ],
       "rulingIds": [],
@@ -2553,7 +2535,7 @@
         {
           "featureId": "bf_000051",
           "partIndex": 0,
-          "vertexIndex": 19
+          "vertexIndex": 20
         }
       ],
       "rulingIds": [],
@@ -2566,7 +2548,7 @@
         {
           "featureId": "bf_000012",
           "partIndex": 0,
-          "vertexIndex": 16
+          "vertexIndex": 17
         },
         {
           "featureId": "bf_000057",
@@ -2602,7 +2584,7 @@
         {
           "featureId": "bf_000012",
           "partIndex": 0,
-          "vertexIndex": 22
+          "vertexIndex": 23
         },
         {
           "featureId": "bf_000013",
@@ -2620,12 +2602,12 @@
         {
           "featureId": "bf_000012",
           "partIndex": 0,
-          "vertexIndex": 66
+          "vertexIndex": 67
         },
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 195
+          "vertexIndex": 196
         }
       ],
       "rulingIds": [],
@@ -2638,12 +2620,12 @@
         {
           "featureId": "bf_000012",
           "partIndex": 0,
-          "vertexIndex": 53
+          "vertexIndex": 54
         },
         {
           "featureId": "bf_000061",
-          "partIndex": 1,
-          "vertexIndex": 10
+          "partIndex": 0,
+          "vertexIndex": 11
         }
       ],
       "rulingIds": [],
@@ -2656,7 +2638,7 @@
         {
           "featureId": "bf_000012",
           "partIndex": 0,
-          "vertexIndex": 35
+          "vertexIndex": 36
         },
         {
           "featureId": "bf_000022",
@@ -2746,7 +2728,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 286
+          "vertexIndex": 287
         },
         {
           "featureId": "bf_000060",
@@ -2764,7 +2746,7 @@
         {
           "featureId": "bf_000008",
           "partIndex": 0,
-          "vertexIndex": 126
+          "vertexIndex": 127
         },
         {
           "featureId": "bf_000019",
@@ -2782,7 +2764,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 204
+          "vertexIndex": 205
         },
         {
           "featureId": "bf_000060",
@@ -2800,12 +2782,12 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 145
+          "vertexIndex": 146
         },
         {
           "featureId": "bf_000008",
           "partIndex": 0,
-          "vertexIndex": 112
+          "vertexIndex": 113
         }
       ],
       "rulingIds": [],
@@ -2822,8 +2804,8 @@
         },
         {
           "featureId": "bf_000061",
-          "partIndex": 1,
-          "vertexIndex": 6
+          "partIndex": 0,
+          "vertexIndex": 7
         }
       ],
       "rulingIds": [],
@@ -2908,7 +2890,7 @@
         {
           "featureId": "bf_000008",
           "partIndex": 0,
-          "vertexIndex": 67
+          "vertexIndex": 68
         },
         {
           "featureId": "bf_000023",
@@ -2926,12 +2908,12 @@
         {
           "featureId": "bf_000008",
           "partIndex": 0,
-          "vertexIndex": 102
+          "vertexIndex": 103
         },
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 211
+          "vertexIndex": 212
         }
       ],
       "rulingIds": [],
@@ -2944,12 +2926,12 @@
         {
           "featureId": "bf_000008",
           "partIndex": 0,
-          "vertexIndex": 99
+          "vertexIndex": 100
         },
         {
           "featureId": "bf_000061",
-          "partIndex": 1,
-          "vertexIndex": 5
+          "partIndex": 0,
+          "vertexIndex": 6
         }
       ],
       "rulingIds": [],
@@ -2962,7 +2944,7 @@
         {
           "featureId": "bf_000008",
           "partIndex": 0,
-          "vertexIndex": 93
+          "vertexIndex": 94
         },
         {
           "featureId": "bf_000022",
@@ -2980,7 +2962,7 @@
         {
           "featureId": "bf_000008",
           "partIndex": 0,
-          "vertexIndex": 78
+          "vertexIndex": 79
         },
         {
           "featureId": "bf_000015",
@@ -2998,7 +2980,7 @@
         {
           "featureId": "bf_000008",
           "partIndex": 0,
-          "vertexIndex": 88
+          "vertexIndex": 89
         },
         {
           "featureId": "bf_000013",
@@ -3016,7 +2998,7 @@
         {
           "featureId": "bf_000008",
           "partIndex": 0,
-          "vertexIndex": 84
+          "vertexIndex": 85
         },
         {
           "featureId": "bf_000057",
@@ -3052,7 +3034,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 220
+          "vertexIndex": 221
         },
         {
           "featureId": "bf_000040",
@@ -3074,8 +3056,8 @@
         },
         {
           "featureId": "bf_000061",
-          "partIndex": 1,
-          "vertexIndex": 2
+          "partIndex": 0,
+          "vertexIndex": 3
         }
       ],
       "rulingIds": [],
@@ -3178,12 +3160,12 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 139
+          "vertexIndex": 140
         },
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 232
+          "vertexIndex": 233
         }
       ],
       "rulingIds": [],
@@ -3191,12 +3173,12 @@
     },
     {
       "decisionId": "ncd_000178",
-      "connectionType": "nonConnectingCrossing",
+      "connectionType": "connected",
       "placements": [
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 9
+          "vertexIndex": 12
         },
         {
           "featureId": "bf_000040",
@@ -3224,7 +3206,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 323
+          "vertexIndex": 324
         },
         {
           "featureId": "bf_000040",
@@ -3242,12 +3224,17 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 245
+          "vertexIndex": 246
         },
         {
           "featureId": "bf_000058",
           "partIndex": 0,
           "vertexIndex": 18
+        },
+        {
+          "featureId": "bf_000071",
+          "partIndex": 0,
+          "vertexIndex": 0
         }
       ],
       "rulingIds": [],
@@ -3260,7 +3247,7 @@
         {
           "featureId": "bf_000041",
           "partIndex": 0,
-          "vertexIndex": 0
+          "vertexIndex": 1
         },
         {
           "featureId": "bf_000057",
@@ -3283,7 +3270,7 @@
         {
           "featureId": "bf_000041",
           "partIndex": 0,
-          "vertexIndex": 15
+          "vertexIndex": 16
         }
       ],
       "rulingIds": [],
@@ -3301,7 +3288,7 @@
         {
           "featureId": "bf_000041",
           "partIndex": 0,
-          "vertexIndex": 38
+          "vertexIndex": 39
         }
       ],
       "rulingIds": [],
@@ -3309,17 +3296,17 @@
     },
     {
       "decisionId": "ncd_000184",
-      "connectionType": "nonConnectingCrossing",
+      "connectionType": "connected",
       "placements": [
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 13
+          "vertexIndex": 16
         },
         {
           "featureId": "bf_000041",
           "partIndex": 0,
-          "vertexIndex": 25
+          "vertexIndex": 26
         }
       ],
       "rulingIds": [],
@@ -3345,12 +3332,12 @@
     },
     {
       "decisionId": "ncd_000186",
-      "connectionType": "nonConnectingCrossing",
+      "connectionType": "connected",
       "placements": [
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 14
+          "vertexIndex": 17
         },
         {
           "featureId": "bf_000009",
@@ -3407,7 +3394,7 @@
           "vertexIndex": 18
         },
         {
-          "featureId": "bf_000061",
+          "featureId": "bf_000072",
           "partIndex": 0,
           "vertexIndex": 7
         }
@@ -3443,7 +3430,7 @@
           "vertexIndex": 28
         },
         {
-          "featureId": "bf_000061",
+          "featureId": "bf_000072",
           "partIndex": 0,
           "vertexIndex": 5
         }
@@ -3471,12 +3458,12 @@
     },
     {
       "decisionId": "ncd_000193",
-      "connectionType": "nonConnectingCrossing",
+      "connectionType": "connected",
       "placements": [
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 20
+          "vertexIndex": 23
         },
         {
           "featureId": "bf_000042",
@@ -3525,12 +3512,12 @@
     },
     {
       "decisionId": "ncd_000196",
-      "connectionType": "nonConnectingCrossing",
+      "connectionType": "connected",
       "placements": [
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 23
+          "vertexIndex": 26
         },
         {
           "featureId": "bf_000010",
@@ -3569,45 +3556,9 @@
           "vertexIndex": 42
         },
         {
-          "featureId": "bf_000061",
+          "featureId": "bf_000072",
           "partIndex": 0,
           "vertexIndex": 0
-        }
-      ],
-      "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
-    },
-    {
-      "decisionId": "ncd_000199",
-      "connectionType": "connected",
-      "placements": [
-        {
-          "featureId": "bf_000004",
-          "partIndex": 1,
-          "vertexIndex": 187
-        },
-        {
-          "featureId": "bf_000027",
-          "partIndex": 0,
-          "vertexIndex": 92
-        }
-      ],
-      "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
-    },
-    {
-      "decisionId": "ncd_000200",
-      "connectionType": "connected",
-      "placements": [
-        {
-          "featureId": "bf_000004",
-          "partIndex": 1,
-          "vertexIndex": 172
-        },
-        {
-          "featureId": "bf_000052",
-          "partIndex": 0,
-          "vertexIndex": 20
         }
       ],
       "rulingIds": [],
@@ -3620,12 +3571,12 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 154
+          "vertexIndex": 155
         },
         {
           "featureId": "bf_000044",
           "partIndex": 0,
-          "vertexIndex": 11
+          "vertexIndex": 12
         }
       ],
       "rulingIds": [],
@@ -3643,7 +3594,7 @@
         {
           "featureId": "bf_000044",
           "partIndex": 0,
-          "vertexIndex": 14
+          "vertexIndex": 15
         }
       ],
       "rulingIds": [],
@@ -3656,12 +3607,12 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 72
+          "vertexIndex": 73
         },
         {
           "featureId": "bf_000044",
           "partIndex": 0,
-          "vertexIndex": 17
+          "vertexIndex": 18
         }
       ],
       "rulingIds": [],
@@ -3679,7 +3630,7 @@
         {
           "featureId": "bf_000044",
           "partIndex": 0,
-          "vertexIndex": 19
+          "vertexIndex": 20
         }
       ],
       "rulingIds": [],
@@ -3698,64 +3649,15 @@
           "featureId": "bf_000045",
           "partIndex": 0,
           "vertexIndex": 72
-        }
-      ],
-      "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
-    },
-    {
-      "decisionId": "ncd_000206",
-      "connectionType": "connected",
-      "placements": [
-        {
-          "featureId": "bf_000004",
-          "partIndex": 1,
-          "vertexIndex": 103
         },
         {
-          "featureId": "bf_000045",
+          "featureId": "bf_000044",
           "partIndex": 0,
-          "vertexIndex": 57
+          "vertexIndex": 29
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
-    },
-    {
-      "decisionId": "ncd_000207",
-      "connectionType": "connected",
-      "placements": [
-        {
-          "featureId": "bf_000004",
-          "partIndex": 1,
-          "vertexIndex": 123
-        },
-        {
-          "featureId": "bf_000011",
-          "partIndex": 0,
-          "vertexIndex": 7
-        }
-      ],
-      "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
-    },
-    {
-      "decisionId": "ncd_000208",
-      "connectionType": "connected",
-      "placements": [
-        {
-          "featureId": "bf_000004",
-          "partIndex": 1,
-          "vertexIndex": 124
-        },
-        {
-          "featureId": "bf_000019",
-          "partIndex": 0,
-          "vertexIndex": 220
-        }
-      ],
-      "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "迎胜路南北两段同点并入万官大街路口；规则版本 1"
     },
     {
       "decisionId": "ncd_000209",
@@ -3764,12 +3666,12 @@
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 141
+          "vertexIndex": 143
         },
         {
           "featureId": "bf_000011",
           "partIndex": 0,
-          "vertexIndex": 34
+          "vertexIndex": 35
         }
       ],
       "rulingIds": [],
@@ -3787,7 +3689,7 @@
         {
           "featureId": "bf_000011",
           "partIndex": 0,
-          "vertexIndex": 44
+          "vertexIndex": 45
         }
       ],
       "rulingIds": [],
@@ -3908,7 +3810,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 176
+          "vertexIndex": 178
         },
         {
           "featureId": "bf_000043",
@@ -3926,7 +3828,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 148
+          "vertexIndex": 149
         },
         {
           "featureId": "bf_000066",
@@ -3985,7 +3887,7 @@
         {
           "featureId": "bf_000029",
           "partIndex": 1,
-          "vertexIndex": 13
+          "vertexIndex": 14
         }
       ],
       "rulingIds": [],
@@ -4070,7 +3972,7 @@
         {
           "featureId": "bf_000018",
           "partIndex": 0,
-          "vertexIndex": 112
+          "vertexIndex": 113
         },
         {
           "featureId": "bf_000063",
@@ -4111,7 +4013,7 @@
         {
           "featureId": "bf_000064",
           "partIndex": 0,
-          "vertexIndex": 8
+          "vertexIndex": 11
         }
       ],
       "rulingIds": [],
@@ -4142,7 +4044,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 80
+          "vertexIndex": 81
         },
         {
           "featureId": "bf_000066",
@@ -4178,7 +4080,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 89
+          "vertexIndex": 90
         },
         {
           "featureId": "bf_000068",
@@ -4242,6 +4144,551 @@
       ],
       "rulingIds": [],
       "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000239",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000016",
+          "partIndex": 0,
+          "vertexIndex": 262
+        },
+        {
+          "featureId": "bf_000059",
+          "partIndex": 0,
+          "vertexIndex": 28
+        }
+      ],
+      "rulingIds": [],
+      "note": "凤台路北端与环山路交点接入（裁剪 9.1m 过冲）"
+    },
+    {
+      "decisionId": "ncd_000240",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000003",
+          "partIndex": 0,
+          "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000028",
+          "partIndex": 0,
+          "vertexIndex": 67
+        }
+      ],
+      "rulingIds": [],
+      "note": "谢过城街西端落在温泉路上，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000241",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000072",
+          "partIndex": 0,
+          "vertexIndex": 11
+        },
+        {
+          "featureId": "bf_000071",
+          "partIndex": 0,
+          "vertexIndex": 1
+        }
+      ],
+      "rulingIds": [],
+      "note": "博阳路南延段与阜成大街的几何交点"
+    },
+    {
+      "decisionId": "ncd_000242",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000072",
+          "partIndex": 0,
+          "vertexIndex": 8
+        },
+        {
+          "featureId": "bf_000013",
+          "partIndex": 1,
+          "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000041",
+          "partIndex": 0,
+          "vertexIndex": 0
+        }
+      ],
+      "rulingIds": [],
+      "note": "明堂路、泰莱高速、东岳大街在拐角处的三向路口"
+    },
+    {
+      "decisionId": "ncd_000243",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000072",
+          "partIndex": 0,
+          "vertexIndex": 9
+        },
+        {
+          "featureId": "bf_000061",
+          "partIndex": 0,
+          "vertexIndex": 0
+        }
+      ],
+      "rulingIds": [],
+      "note": "真五马街东端接泰莱高速"
+    },
+    {
+      "decisionId": "ncd_000244",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000003",
+          "partIndex": 0,
+          "vertexIndex": 5
+        },
+        {
+          "featureId": "bf_000059",
+          "partIndex": 0,
+          "vertexIndex": 19
+        }
+      ],
+      "rulingIds": [],
+      "note": "谢过城街西段与凤台路相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000245",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000003",
+          "partIndex": 0,
+          "vertexIndex": 6
+        },
+        {
+          "featureId": "bf_000008",
+          "partIndex": 0,
+          "vertexIndex": 46
+        }
+      ],
+      "rulingIds": [],
+      "note": "谢过城街西段跨双龙河，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000246",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000003",
+          "partIndex": 0,
+          "vertexIndex": 8
+        },
+        {
+          "featureId": "bf_000060",
+          "partIndex": 0,
+          "vertexIndex": 16
+        }
+      ],
+      "rulingIds": [],
+      "note": "谢过城街西段与双龙路相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000247",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000070",
+          "partIndex": 0,
+          "vertexIndex": 2
+        },
+        {
+          "featureId": "bf_000005",
+          "partIndex": 0,
+          "vertexIndex": 167
+        }
+      ],
+      "rulingIds": [],
+      "note": "博城路跨辛泰铁路，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000248",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000070",
+          "partIndex": 0,
+          "vertexIndex": 5
+        },
+        {
+          "featureId": "bf_000019",
+          "partIndex": 0,
+          "vertexIndex": 306
+        }
+      ],
+      "rulingIds": [],
+      "note": "博城路与泮河大街相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000249",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000070",
+          "partIndex": 0,
+          "vertexIndex": 7
+        },
+        {
+          "featureId": "bf_000064",
+          "partIndex": 0,
+          "vertexIndex": 9
+        }
+      ],
+      "rulingIds": [],
+      "note": "博城路与岱阳大街相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000250",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 0,
+          "vertexIndex": 157
+        },
+        {
+          "featureId": "bf_000044",
+          "partIndex": 0,
+          "vertexIndex": 10
+        }
+      ],
+      "rulingIds": [],
+      "note": "京沪铁路与迎胜路相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000251",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 0,
+          "vertexIndex": 112
+        },
+        {
+          "featureId": "bf_000064",
+          "partIndex": 0,
+          "vertexIndex": 5
+        }
+      ],
+      "rulingIds": [],
+      "note": "京沪铁路与岱阳大街相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000252",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 0,
+          "vertexIndex": 228
+        },
+        {
+          "featureId": "bf_000065",
+          "partIndex": 0,
+          "vertexIndex": 1
+        }
+      ],
+      "rulingIds": [],
+      "note": "京沪铁路与天平湖路相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000253",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000005",
+          "partIndex": 0,
+          "vertexIndex": 135
+        },
+        {
+          "featureId": "bf_000072",
+          "partIndex": 0,
+          "vertexIndex": 10
+        }
+      ],
+      "rulingIds": [],
+      "note": "辛泰铁路与泰莱高速相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000254",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000007",
+          "partIndex": 0,
+          "vertexIndex": 1
+        },
+        {
+          "featureId": "bf_000029",
+          "partIndex": 1,
+          "vertexIndex": 6
+        }
+      ],
+      "rulingIds": [],
+      "note": "梳洗河与虎山路相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000255",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000007",
+          "partIndex": 0,
+          "vertexIndex": 53
+        },
+        {
+          "featureId": "bf_000061",
+          "partIndex": 0,
+          "vertexIndex": 16
+        }
+      ],
+      "rulingIds": [],
+      "note": "梳洗河与五马街相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000256",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000011",
+          "partIndex": 0,
+          "vertexIndex": 20
+        },
+        {
+          "featureId": "bf_000064",
+          "partIndex": 0,
+          "vertexIndex": 8
+        }
+      ],
+      "rulingIds": [],
+      "note": "泮河与岱阳大街相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000257",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000012",
+          "partIndex": 0,
+          "vertexIndex": 14
+        },
+        {
+          "featureId": "bf_000014",
+          "partIndex": 0,
+          "vertexIndex": 2
+        }
+      ],
+      "rulingIds": [],
+      "note": "唐王河与岱宗大街相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000259",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000014",
+          "partIndex": 0,
+          "vertexIndex": 4
+        },
+        {
+          "featureId": "bf_000051",
+          "partIndex": 0,
+          "vertexIndex": 14
+        }
+      ],
+      "rulingIds": [],
+      "note": "岱宗大街与花园路相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000260",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000017",
+          "partIndex": 0,
+          "vertexIndex": 15
+        },
+        {
+          "featureId": "bf_000065",
+          "partIndex": 0,
+          "vertexIndex": 60
+        }
+      ],
+      "rulingIds": [],
+      "note": "灵山大街与天平湖路相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000261",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000018",
+          "partIndex": 0,
+          "vertexIndex": 104
+        },
+        {
+          "featureId": "bf_000065",
+          "partIndex": 0,
+          "vertexIndex": 44
+        }
+      ],
+      "rulingIds": [],
+      "note": "泰山大街与天平湖路相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000262",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000021",
+          "partIndex": 0,
+          "vertexIndex": 6
+        },
+        {
+          "featureId": "bf_000064",
+          "partIndex": 0,
+          "vertexIndex": 7
+        }
+      ],
+      "rulingIds": [],
+      "note": "南关大街与岱阳大街相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000263",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000025",
+          "partIndex": 0,
+          "vertexIndex": 78
+        },
+        {
+          "featureId": "bf_000064",
+          "partIndex": 0,
+          "vertexIndex": 4
+        }
+      ],
+      "rulingIds": [],
+      "note": "龙潭路与岱阳大街相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000264",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000028",
+          "partIndex": 0,
+          "vertexIndex": 33
+        },
+        {
+          "featureId": "bf_000061",
+          "partIndex": 0,
+          "vertexIndex": 14
+        }
+      ],
+      "rulingIds": [],
+      "note": "温泉路与五马街相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000265",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000030",
+          "partIndex": 0,
+          "vertexIndex": 5
+        },
+        {
+          "featureId": "bf_000061",
+          "partIndex": 0,
+          "vertexIndex": 17
+        }
+      ],
+      "rulingIds": [],
+      "note": "迎春路与五马街相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000267",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000044",
+          "partIndex": 0,
+          "vertexIndex": 24
+        },
+        {
+          "featureId": "bf_000064",
+          "partIndex": 0,
+          "vertexIndex": 2
+        }
+      ],
+      "rulingIds": [],
+      "note": "迎胜路与岱阳大街相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000268",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000051",
+          "partIndex": 0,
+          "vertexIndex": 6
+        },
+        {
+          "featureId": "bf_000061",
+          "partIndex": 0,
+          "vertexIndex": 12
+        }
+      ],
+      "rulingIds": [],
+      "note": "花园路与五马街相交，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000269",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000073",
+          "partIndex": 0,
+          "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000020",
+          "partIndex": 0,
+          "vertexIndex": 22
+        }
+      ],
+      "rulingIds": [],
+      "note": "南关中学东界北端接入南湖大街，补连接裁定"
+    },
+    {
+      "decisionId": "ncd_000270",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000073",
+          "partIndex": 0,
+          "vertexIndex": 1
+        },
+        {
+          "featureId": "bf_000005",
+          "partIndex": 0,
+          "vertexIndex": 163
+        }
+      ],
+      "rulingIds": [],
+      "note": "南关中学东界南端接入辛泰铁路，补连接裁定"
     }
   ]
 }
