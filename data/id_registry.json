@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "counters": {
-    "boundaryFeature": 71,
-    "networkNode": 450,
-    "networkEdge": 743,
+    "boundaryFeature": 75,
+    "networkNode": 502,
+    "networkEdge": 922,
     "zoneRing": 47,
     "zoneStep": 313,
     "boundaryRuling": 8
@@ -525,8 +525,8 @@
       "createdAt": "2026-11-17"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [
         {
@@ -4100,9 +4100,11 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000910"
+      ],
       "legacyRefs": [],
       "id": "be_0000019",
       "entityType": "networkEdge",
@@ -4866,45 +4868,55 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000452"
+      ],
       "legacyRefs": [],
       "id": "bn_000143",
       "entityType": "networkNode",
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000453"
+      ],
       "legacyRefs": [],
       "id": "bn_000144",
       "entityType": "networkNode",
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000454"
+      ],
       "legacyRefs": [],
       "id": "bn_000145",
       "entityType": "networkNode",
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000450"
+      ],
       "legacyRefs": [],
       "id": "bn_000146",
       "entityType": "networkNode",
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000451"
+      ],
       "legacyRefs": [],
       "id": "bn_000147",
       "entityType": "networkNode",
@@ -5640,9 +5652,12 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000448",
+        "bn_000457"
+      ],
       "legacyRefs": [],
       "id": "bn_000229",
       "entityType": "networkNode",
@@ -6056,9 +6071,11 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000466"
+      ],
       "legacyRefs": [],
       "id": "bn_000275",
       "entityType": "networkNode",
@@ -6518,9 +6535,11 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000467"
+      ],
       "legacyRefs": [],
       "id": "bn_000326",
       "entityType": "networkNode",
@@ -6664,45 +6683,55 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000739"
+      ],
       "legacyRefs": [],
       "id": "be_0000075",
       "entityType": "networkEdge",
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000739"
+      ],
       "legacyRefs": [],
       "id": "be_0000076",
       "entityType": "networkEdge",
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000739"
+      ],
       "legacyRefs": [],
       "id": "be_0000077",
       "entityType": "networkEdge",
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000739"
+      ],
       "legacyRefs": [],
       "id": "be_0000078",
       "entityType": "networkEdge",
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000739"
+      ],
       "legacyRefs": [],
       "id": "be_0000079",
       "entityType": "networkEdge",
@@ -6858,9 +6887,12 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000832",
+        "be_0000833"
+      ],
       "legacyRefs": [],
       "id": "be_0000094",
       "entityType": "networkEdge",
@@ -6894,9 +6926,11 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000816"
+      ],
       "legacyRefs": [],
       "id": "be_0000098",
       "entityType": "networkEdge",
@@ -7011,9 +7045,12 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000834",
+        "be_0000835"
+      ],
       "legacyRefs": [],
       "id": "be_0000111",
       "entityType": "networkEdge",
@@ -7065,9 +7102,12 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000836",
+        "be_0000837"
+      ],
       "legacyRefs": [],
       "id": "be_0000117",
       "entityType": "networkEdge",
@@ -7155,9 +7195,11 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000810"
+      ],
       "legacyRefs": [],
       "id": "be_0000127",
       "entityType": "networkEdge",
@@ -7245,18 +7287,22 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000740"
+      ],
       "legacyRefs": [],
       "id": "be_0000137",
       "entityType": "networkEdge",
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000740"
+      ],
       "legacyRefs": [],
       "id": "be_0000138",
       "entityType": "networkEdge",
@@ -7308,18 +7354,22 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000741"
+      ],
       "legacyRefs": [],
       "id": "be_0000144",
       "entityType": "networkEdge",
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000741"
+      ],
       "legacyRefs": [],
       "id": "be_0000145",
       "entityType": "networkEdge",
@@ -7384,9 +7434,12 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000838",
+        "be_0000839"
+      ],
       "legacyRefs": [],
       "id": "be_0000152",
       "entityType": "networkEdge",
@@ -7431,9 +7484,12 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000840",
+        "be_0000841"
+      ],
       "legacyRefs": [],
       "id": "be_0000157",
       "entityType": "networkEdge",
@@ -7574,9 +7630,12 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000842",
+        "be_0000843"
+      ],
       "legacyRefs": [],
       "id": "be_0000172",
       "entityType": "networkEdge",
@@ -8077,9 +8136,12 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000744",
+        "be_0000745"
+      ],
       "legacyRefs": [],
       "id": "be_0000227",
       "entityType": "networkEdge",
@@ -8104,9 +8166,12 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000847",
+        "be_0000848"
+      ],
       "legacyRefs": [],
       "id": "be_0000230",
       "entityType": "networkEdge",
@@ -8161,18 +8226,22 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000903"
+      ],
       "legacyRefs": [],
       "id": "be_0000236",
       "entityType": "networkEdge",
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000903"
+      ],
       "legacyRefs": [],
       "id": "be_0000237",
       "entityType": "networkEdge",
@@ -8278,8 +8347,8 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000249",
@@ -8389,9 +8458,11 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000746"
+      ],
       "legacyRefs": [],
       "id": "be_0000260",
       "entityType": "networkEdge",
@@ -8452,9 +8523,12 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000899",
+        "be_0000900"
+      ],
       "legacyRefs": [],
       "id": "be_0000267",
       "entityType": "networkEdge",
@@ -8905,8 +8979,8 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000316",
@@ -8914,8 +8988,8 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000317",
@@ -9010,9 +9084,12 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000855",
+        "be_0000856"
+      ],
       "legacyRefs": [],
       "id": "be_0000327",
       "entityType": "networkEdge",
@@ -9064,9 +9141,11 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000747"
+      ],
       "legacyRefs": [],
       "id": "be_0000333",
       "entityType": "networkEdge",
@@ -9156,9 +9235,12 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000859",
+        "be_0000860"
+      ],
       "legacyRefs": [],
       "id": "be_0000343",
       "entityType": "networkEdge",
@@ -9330,9 +9412,13 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000861",
+        "be_0000862",
+        "be_0000863"
+      ],
       "legacyRefs": [],
       "id": "be_0000362",
       "entityType": "networkEdge",
@@ -9456,9 +9542,11 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000748"
+      ],
       "legacyRefs": [],
       "id": "be_0000376",
       "entityType": "networkEdge",
@@ -9519,8 +9607,8 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000383",
@@ -9528,18 +9616,22 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000751"
+      ],
       "legacyRefs": [],
       "id": "be_0000384",
       "entityType": "networkEdge",
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000751"
+      ],
       "legacyRefs": [],
       "id": "be_0000385",
       "entityType": "networkEdge",
@@ -9584,18 +9676,22 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000752"
+      ],
       "legacyRefs": [],
       "id": "be_0000390",
       "entityType": "networkEdge",
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000752"
+      ],
       "legacyRefs": [],
       "id": "be_0000391",
       "entityType": "networkEdge",
@@ -9676,9 +9772,11 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000753"
+      ],
       "legacyRefs": [],
       "id": "be_0000400",
       "entityType": "networkEdge",
@@ -9770,9 +9868,12 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000868",
+        "be_0000869"
+      ],
       "legacyRefs": [],
       "id": "be_0000410",
       "entityType": "networkEdge",
@@ -9869,9 +9970,12 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000870",
+        "be_0000871"
+      ],
       "legacyRefs": [],
       "id": "be_0000421",
       "entityType": "networkEdge",
@@ -9896,9 +10000,11 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000754"
+      ],
       "legacyRefs": [],
       "id": "be_0000424",
       "entityType": "networkEdge",
@@ -10089,8 +10195,8 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000445",
@@ -10098,8 +10204,8 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000446",
@@ -10134,9 +10240,11 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000755"
+      ],
       "legacyRefs": [],
       "id": "be_0000450",
       "entityType": "networkEdge",
@@ -10208,27 +10316,33 @@
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000757"
+      ],
       "legacyRefs": [],
       "id": "be_0000458",
       "entityType": "networkEdge",
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000792"
+      ],
       "legacyRefs": [],
       "id": "be_0000459",
       "entityType": "networkEdge",
       "createdAt": "2026-11-21"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000794"
+      ],
       "legacyRefs": [],
       "id": "be_0000460",
       "entityType": "networkEdge",
@@ -12253,8 +12367,8 @@
       "createdAt": "2026-12-07"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000468",
@@ -12316,9 +12430,12 @@
       "createdAt": "2026-12-07"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000826",
+        "be_0000827"
+      ],
       "legacyRefs": [],
       "id": "be_0000470",
       "entityType": "networkEdge",
@@ -12365,9 +12482,12 @@
       "createdAt": "2026-12-07"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000830",
+        "be_0000831"
+      ],
       "legacyRefs": [],
       "id": "be_0000475",
       "entityType": "networkEdge",
@@ -12445,8 +12565,8 @@
       "createdAt": "2026-12-07"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000482",
@@ -12864,9 +12984,12 @@
       "createdAt": "2026-12-09"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000864",
+        "be_0000865"
+      ],
       "legacyRefs": [],
       "id": "be_0000511",
       "entityType": "networkEdge",
@@ -13829,9 +13952,12 @@
       "createdAt": "2026-12-11"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000851",
+        "be_0000852"
+      ],
       "legacyRefs": [],
       "id": "be_0000563",
       "entityType": "networkEdge",
@@ -13865,9 +13991,12 @@
       "createdAt": "2026-12-11"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000853",
+        "be_0000854"
+      ],
       "legacyRefs": [],
       "id": "be_0000567",
       "entityType": "networkEdge",
@@ -14350,9 +14479,12 @@
       "createdAt": "2026-12-11"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000828",
+        "be_0000829"
+      ],
       "legacyRefs": [],
       "id": "be_0000609",
       "entityType": "networkEdge",
@@ -14816,9 +14948,12 @@
       "createdAt": "2026-12-11"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000849",
+        "be_0000850"
+      ],
       "legacyRefs": [],
       "id": "be_0000639",
       "entityType": "networkEdge",
@@ -14881,8 +15016,8 @@
       "createdAt": "2026-12-11"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000646",
@@ -14890,8 +15025,8 @@
       "createdAt": "2026-12-11"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000647",
@@ -14926,9 +15061,12 @@
       "createdAt": "2026-12-11"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000857",
+        "be_0000858"
+      ],
       "legacyRefs": [],
       "id": "be_0000651",
       "entityType": "networkEdge",
@@ -15034,18 +15172,25 @@
       "createdAt": "2026-12-11"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000820"
+      ],
       "legacyRefs": [],
       "id": "be_0000663",
       "entityType": "networkEdge",
       "createdAt": "2026-12-11"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000885",
+        "be_0000886",
+        "be_0000887",
+        "be_0000888"
+      ],
       "legacyRefs": [],
       "id": "be_0000664",
       "entityType": "networkEdge",
@@ -15159,8 +15304,8 @@
       "createdAt": "2026-12-11"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000671",
@@ -15195,17 +15340,19 @@
       "createdAt": "2026-12-11"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000748"
+      ],
       "legacyRefs": [],
       "id": "be_0000675",
       "entityType": "networkEdge",
       "createdAt": "2026-12-11"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000676",
@@ -15213,8 +15360,8 @@
       "createdAt": "2026-12-11"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000677",
@@ -15267,9 +15414,11 @@
       "createdAt": "2026-12-11"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000910"
+      ],
       "legacyRefs": [],
       "id": "be_0000681",
       "entityType": "networkEdge",
@@ -15330,8 +15479,8 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "bn_000425",
@@ -15384,9 +15533,11 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000465"
+      ],
       "legacyRefs": [],
       "id": "bn_000431",
       "entityType": "networkNode",
@@ -15411,8 +15562,8 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "bn_000434",
@@ -15420,9 +15571,11 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000465"
+      ],
       "legacyRefs": [],
       "id": "bn_000435",
       "entityType": "networkNode",
@@ -15440,8 +15593,8 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "bn_000438",
@@ -15449,35 +15602,41 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000458"
+      ],
       "legacyRefs": [],
       "id": "bn_000439",
       "entityType": "networkNode",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000739"
+      ],
       "legacyRefs": [],
       "id": "be_0000685",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000006"
+      ],
       "legacyRefs": [],
       "id": "be_0000686",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000687",
@@ -15485,26 +15644,30 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000891"
+      ],
       "legacyRefs": [],
       "id": "be_0000688",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000891"
+      ],
       "legacyRefs": [],
       "id": "be_0000689",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000690",
@@ -15512,8 +15675,8 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000691",
@@ -15539,18 +15702,22 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000893"
+      ],
       "legacyRefs": [],
       "id": "be_0000694",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000893"
+      ],
       "legacyRefs": [],
       "id": "be_0000695",
       "entityType": "networkEdge",
@@ -15575,45 +15742,55 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000743"
+      ],
       "legacyRefs": [],
       "id": "be_0000698",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000892"
+      ],
       "legacyRefs": [],
       "id": "be_0000699",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000892"
+      ],
       "legacyRefs": [],
       "id": "be_0000700",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000894"
+      ],
       "legacyRefs": [],
       "id": "be_0000701",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000894"
+      ],
       "legacyRefs": [],
       "id": "be_0000702",
       "entityType": "networkEdge",
@@ -15638,8 +15815,8 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000705",
@@ -15647,8 +15824,8 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000706",
@@ -15656,26 +15833,30 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000895"
+      ],
       "legacyRefs": [],
       "id": "be_0000707",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000895"
+      ],
       "legacyRefs": [],
       "id": "be_0000708",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000709",
@@ -15683,8 +15864,8 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000710",
@@ -15692,27 +15873,33 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000896"
+      ],
       "legacyRefs": [],
       "id": "be_0000711",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000896"
+      ],
       "legacyRefs": [],
       "id": "be_0000712",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000756"
+      ],
       "legacyRefs": [],
       "id": "be_0000713",
       "entityType": "networkEdge",
@@ -15737,8 +15924,8 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000716",
@@ -15746,8 +15933,8 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000717",
@@ -15755,8 +15942,8 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000718",
@@ -15764,8 +15951,8 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000719",
@@ -15773,9 +15960,11 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000759"
+      ],
       "legacyRefs": [],
       "id": "be_0000720",
       "entityType": "networkEdge",
@@ -15791,62 +15980,74 @@
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000917"
+      ],
       "legacyRefs": [],
       "id": "be_0000721",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000917"
+      ],
       "legacyRefs": [],
       "id": "be_0000722",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000746"
+      ],
       "legacyRefs": [],
       "id": "be_0000723",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000753"
+      ],
       "legacyRefs": [],
       "id": "be_0000724",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000754"
+      ],
       "legacyRefs": [],
       "id": "be_0000725",
       "entityType": "networkEdge",
       "createdAt": "2026-12-12"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000456"
+      ],
       "legacyRefs": [],
       "id": "bn_000441",
       "entityType": "networkNode",
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "bn_000442",
@@ -15863,17 +16064,19 @@
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000455"
+      ],
       "legacyRefs": [],
       "id": "bn_000444",
       "entityType": "networkNode",
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "bn_000445",
@@ -15881,8 +16084,8 @@
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "bn_000446",
@@ -15890,26 +16093,30 @@
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000755"
+      ],
       "legacyRefs": [],
       "id": "be_0000727",
       "entityType": "networkEdge",
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000743"
+      ],
       "legacyRefs": [],
       "id": "be_0000728",
       "entityType": "networkEdge",
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000729",
@@ -15917,8 +16124,8 @@
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000730",
@@ -15935,9 +16142,11 @@
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000747"
+      ],
       "legacyRefs": [],
       "id": "be_0000732",
       "entityType": "networkEdge",
@@ -15953,72 +16162,77 @@
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000757"
+      ],
       "legacyRefs": [],
       "id": "be_0000734",
       "entityType": "networkEdge",
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000756"
+      ],
       "legacyRefs": [],
       "id": "be_0000735",
       "entityType": "networkEdge",
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000739"
+      ],
       "legacyRefs": [],
       "id": "be_0000736",
       "entityType": "networkEdge",
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000739"
+      ],
       "legacyRefs": [],
       "id": "be_0000737",
       "entityType": "networkEdge",
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000759"
+      ],
       "legacyRefs": [],
       "id": "be_0000738",
       "entityType": "networkEdge",
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000449"
+      ],
       "legacyRefs": [],
       "id": "bn_000447",
       "entityType": "networkNode",
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
-      "legacyRefs": [],
-      "id": "bf_000071",
-      "entityType": "boundaryFeature",
-      "createdAt": "2026-12-13"
-    },
-    {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000499"
+      ],
       "legacyRefs": [],
       "id": "bn_000448",
       "entityType": "networkNode",
@@ -16034,11 +16248,68 @@
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000460"
+      ],
       "legacyRefs": [],
       "id": "bn_000450",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000461"
+      ],
+      "legacyRefs": [],
+      "id": "bn_000451",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000462"
+      ],
+      "legacyRefs": [],
+      "id": "bn_000452",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000463"
+      ],
+      "legacyRefs": [],
+      "id": "bn_000453",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000459"
+      ],
+      "legacyRefs": [],
+      "id": "bn_000454",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000464"
+      ],
+      "legacyRefs": [],
+      "id": "bn_000455",
       "entityType": "networkNode",
       "createdAt": "2026-12-13"
     },
@@ -16047,31 +16318,73 @@
       "retiredAt": null,
       "supersededBy": [],
       "legacyRefs": [],
-      "id": "be_0000739",
-      "entityType": "networkEdge",
+      "id": "bn_000456",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000499"
+      ],
+      "legacyRefs": [],
+      "id": "bn_000457",
+      "entityType": "networkNode",
       "createdAt": "2026-12-13"
     },
     {
       "lifecycle": "active",
       "retiredAt": null,
       "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000458",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000760",
+        "be_0000761",
+        "be_0000762",
+        "be_0000763",
+        "be_0000764",
+        "be_0000765"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000739",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000766",
+        "be_0000767"
+      ],
       "legacyRefs": [],
       "id": "be_0000740",
       "entityType": "networkEdge",
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000768",
+        "be_0000769"
+      ],
       "legacyRefs": [],
       "id": "be_0000741",
       "entityType": "networkEdge",
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000742",
@@ -16079,11 +16392,2131 @@
       "createdAt": "2026-12-13"
     },
     {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000844",
+        "be_0000845",
+        "be_0000846"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000743",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
       "lifecycle": "active",
       "retiredAt": null,
       "supersededBy": [],
       "legacyRefs": [],
-      "id": "be_0000743",
+      "id": "be_0000744",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000745",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000818",
+        "be_0000819"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000746",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000777",
+        "be_0000778"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000747",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000770",
+        "be_0000771"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000748",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000749",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000750",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000772",
+        "be_0000773"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000751",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000774",
+        "be_0000775"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000752",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000753",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000872",
+        "be_0000873"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000754",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000755",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000812",
+        "be_0000813"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000756",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000814",
+        "be_0000815"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000757",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000758",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000822",
+        "be_0000823",
+        "be_0000824"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000759",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000459",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000460",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000461",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000462",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000463",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000760",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000761",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000762",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000763",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000764",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000765",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000766",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000767",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000768",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000769",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000770",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000771",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000772",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000773",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000774",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000775",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000464",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000465",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000806",
+        "be_0000807",
+        "be_0000808"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000776",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000777",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000778",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000866",
+        "be_0000867"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000779",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000780",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000781",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000782",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "id": "bf_000071",
+      "entityType": "boundaryFeature",
+      "lifecycle": "active",
+      "createdAt": "2026-12-13",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": []
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000466",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000467",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000468",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000783",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000784",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000785",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000786",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000787",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000788",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000789",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "id": "bf_000072",
+      "entityType": "boundaryFeature",
+      "lifecycle": "active",
+      "createdAt": "2026-12-13",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": []
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "bn_000471"
+      ],
+      "legacyRefs": [],
+      "id": "bn_000469",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000470",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000790",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000791",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000792",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000793",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000794",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000795",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000874",
+        "be_0000875",
+        "be_0000876",
+        "be_0000877",
+        "be_0000878"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000796",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000797",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000798",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000799",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000800",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000889",
+        "be_0000890"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000801",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000471",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000802",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000803",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000804",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000805",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000472",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000473",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000474",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000806",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000807",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000808",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000809",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000810",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000811",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000812",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000813",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000814",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000815",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000475",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000476",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000477",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000897",
+        "be_0000898"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000816",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000817",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000818",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000819",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000879",
+        "be_0000880",
+        "be_0000881",
+        "be_0000882",
+        "be_0000883",
+        "be_0000884"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000820",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000821",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000822",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000823",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000824",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000825",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000478",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000479",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000480",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000481",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000482",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000483",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000484",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000485",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000486",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000487",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000488",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000489",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000490",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000491",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000492",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000493",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000494",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000495",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000496",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000826",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000827",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000828",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000829",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000830",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000831",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000832",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000833",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000834",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000835",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000836",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000837",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000838",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000839",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000840",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000841",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000902"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000842",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000902"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000843",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000844",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000845",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000846",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000847",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000848",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000849",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000850",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000851",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000852",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000853",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000854",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000855",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000856",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000857",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000858",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000859",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000860",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000861",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000862",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000863",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000864",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000865",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000866",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000867",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000904"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000868",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [
+        "be_0000904"
+      ],
+      "legacyRefs": [],
+      "id": "be_0000869",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000870",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000871",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000872",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000873",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000874",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000875",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000876",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000877",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000878",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000879",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000880",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000881",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000882",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000883",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000884",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000885",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000886",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000887",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000888",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000889",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000890",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000891",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000892",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000893",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000894",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000895",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000896",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "id": "bf_000073",
+      "entityType": "boundaryFeature",
+      "lifecycle": "active",
+      "createdAt": "2026-12-13",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": []
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000497",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000498",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000897",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000898",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000899",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000900",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000901",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000902",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000903",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000904",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000499",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000905",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-13",
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000906",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000907",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000908",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000909",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000910",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000911",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000912",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000913",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000914",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000915",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000916",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000917",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "id": "bf_000074",
+      "entityType": "boundaryFeature",
+      "lifecycle": "active",
+      "createdAt": "2026-12-13",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": []
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bf_000075",
+      "entityType": "boundaryFeature",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000500",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000501",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000502",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000918",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000919",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000920",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000921",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0000922",
       "entityType": "networkEdge",
       "createdAt": "2026-12-13"
     }

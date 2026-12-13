@@ -29,6 +29,7 @@
     "migrate:features": "node scripts/migrations/migrate-boundary-features.mjs",
     "migrate:zone-specs": "node scripts/migrations/migrate-zone-specs-v2.mjs",
     "validate:network": "node scripts/cli/network/validate-network.mjs",
+    "validate:roads": "node scripts/cli/network/validate-road-gate.mjs",
     "generate:network": "node scripts/cli/network/generate-network.mjs",
     "candidates:network": "node scripts/cli/network/build-connection-candidates.mjs",
     "validate:candidate-review": "node scripts/cli/network/validate-candidate-review.mjs",

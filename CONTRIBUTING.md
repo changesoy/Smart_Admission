@@ -167,6 +167,7 @@ export default XxxService;
 | `network_nodes.json`    | 网络生成 / 边界编辑器 | JSON Object               |
 | `network_edges.json`    | 网络生成 / 边界编辑器 | JSON Object               |
 | `network_connection_decisions.json` | 网络生成  | JSON Object               |
+| `road_gate_baseline.json` | 道路门禁        | JSON Object               |
 | `zone_specs.v2.json`    | 网络生成 / 边界编辑器 | JSON Object               |
 | `id_registry.json`      | 各生成脚本         | JSON Object               |
 | `current.json`          | 数据发布           | JSON Object               |
@@ -472,6 +473,22 @@ npm run data:district -- --input reports/datav-370902.json --write
 两个入口共用 `scripts/lib/validate-core.mjs`，校验规则只维护一份。新增规则请改公共核心，
 不要在任一入口里复制一份。
 
+### 4.7 道路几何门禁 `npm run validate:roads`
+
+改路的人（或 AI）对路网几何负责，学区侧只承担只读告警。门禁对 `boundary_features.v2.geojson`
+与 `network_nodes.json` 检查三类问题：
+
+| 类型             | 判定                                                                  |
+| ---------------- | --------------------------------------------------------------------- |
+| 端点落空         | 要素端点距其它要素几何超过 1m，路网在此断开                            |
+| 同名多段不连通   | 同一要素的多个 part 端点互不共点（超过 0.5m），等于把一条路拆成两截    |
+| 同坐标重复节点   | 两个 active 节点坐标相差不足 0.3m 却未合并                            |
+
+历史遗留问题登记在 `data/road_gate_baseline.json`，只有`新增`违规才 `exit 1`。该文件是**存量快照**，
+不允许为了让改动过关而追加条目；修好遗留问题后可用 `--update-baseline` 收敛（只减不增）。
+
+改完道路必须重跑 `generate:network`，再跑 `validate:network` 与 `validate:roads`。
+
 ---
 
 ## 五、地图与坐标规范（极易出错）
@@ -586,6 +603,7 @@ npm run lint:fix    # 自动修复
 
 - [ ] `npm run lint` 无报错
 - [ ] `npm run check` 数据校验通过
+- [ ] 如改动道路几何，`npm run generate:network` 后 `npm run validate:network` 与 `npm run validate:roads` 均通过（见 4.7）
 - [ ] `npm run dev` 启动后页面功能正常（或 `npm run build` 构建成功）
 - [ ] 浏览器控制台无 JS 报错
 - [ ] 如改动 `data/` 下的数据，已生成新的数据发布包并切换 `data/current.json` 指针（见 4.5）
@@ -660,6 +678,7 @@ npm run lint:fix    # 自动修复可修复的问题
 npm run check       # lint + 数据文件完整性校验（引用一致性等）
 npm run test:zones                           # 学区拆分/新建/草稿等 Node 测试
 npm run validate:network                     # 校验网络节点、边与 zone 绑定
+npm run validate:roads                       # 道路几何门禁（端点落空、同名多段断开、同坐标重复节点）
 npm run create:zone -- <payload.json>        # 新建学区骨架，默认 dry-run；加 --write 写盘
 npm run check:release                        # 发布门禁（当前通过，见 4.6）
 node scripts/cli/data/new-data-release.mjs <版本号>   # 生成不可变数据发布包，见 4.5
