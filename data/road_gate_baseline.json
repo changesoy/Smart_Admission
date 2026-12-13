@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "note": "道路门禁基线：历史遗留问题在此豁免，新增违规必须修复，不允许扩充本文件",
+  "violations": [
+    {
+      "key": "dangling:bf_000001:0:end",
+      "type": "端点落空",
+      "detail": "端点距最近要素 明堂路 1656.6m"
+    },
+    {
+      "key": "dangling:bf_000002:0:end",
+      "type": "端点落空",
+      "detail": "端点距最近要素 谢过城街 2804.3m"
+    },
+    {
+      "key": "dangling:bf_000003:0:end",
+      "type": "端点落空",
+      "detail": "端点距最近要素 碧霞大街 2867.5m"
+    },
+    {
+      "key": "dangling:bf_000004:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 长城路 4555m"
+    },
+    {
+      "key": "dangling:bf_000004:0:end",
+      "type": "端点落空",
+      "detail": "端点距最近要素 京沪铁路 1112.2m"
+    },
+    {
+      "key": "dangling:bf_000004:1:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 京沪铁路 266.7m"
+    },
+    {
+      "key": "dangling:bf_000005:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 谢过城街 26039.3m"
+    },
+    {
+      "key": "dangling:bf_000006:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 双龙河 4187.3m"
+    },
+    {
+      "key": "dangling:bf_000008:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 罗汉崖路 1678.7m"
+    },
+    {
+      "key": "dangling:bf_000010:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 明堂路 1323m"
+    },
+    {
+      "key": "dangling:bf_000010:0:end",
+      "type": "端点落空",
+      "detail": "端点距最近要素 辛泰铁路 35m"
+    },
+    {
+      "key": "dangling:bf_000011:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 泮河大街 429.8m"
+    },
+    {
+      "key": "dangling:bf_000011:0:end",
+      "type": "端点落空",
+      "detail": "端点距最近要素 明堂河 2260.3m"
+    },
+    {
+      "key": "dangling:bf_000013:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 京沪铁路 349.5m"
+    },
+    {
+      "key": "dangling:bf_000016:1:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 东岳大街 764.8m"
+    },
+    {
+      "key": "dangling:bf_000017:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 桃花源路 282.7m"
+    },
+    {
+      "key": "dangling:bf_000018:0:end",
+      "type": "端点落空",
+      "detail": "端点距最近要素 桃花源路 5588.9m"
+    },
+    {
+      "key": "dangling:bf_000020:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 梳洗河 233m"
+    },
+    {
+      "key": "dangling:bf_000021:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 京沪铁路 599.5m"
+    },
+    {
+      "key": "dangling:bf_000025:0:end",
+      "type": "端点落空",
+      "detail": "端点距最近要素 长城路 1898.7m"
+    },
+    {
+      "key": "dangling:bf_000027:1:end",
+      "type": "端点落空",
+      "detail": "端点距最近要素 京沪铁路 3861.3m"
+    },
+    {
+      "key": "dangling:bf_000028:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 万官大街 123.8m"
+    },
+    {
+      "key": "dangling:bf_000041:0:end",
+      "type": "端点落空",
+      "detail": "端点距最近要素 芝田河 1012.2m"
+    },
+    {
+      "key": "dangling:bf_000042:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 明堂河 1027.1m"
+    },
+    {
+      "key": "dangling:bf_000050:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 万官大街 274.4m"
+    },
+    {
+      "key": "dangling:bf_000050:0:end",
+      "type": "端点落空",
+      "detail": "端点距最近要素 万官大街 18.5m"
+    },
+    {
+      "key": "dangling:bf_000054:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 红门路 1306.7m"
+    },
+    {
+      "key": "dangling:bf_000061:0:end",
+      "type": "端点落空",
+      "detail": "端点距最近要素 虎山路 166.6m"
+    },
+    {
+      "key": "multipart:bf_000004",
+      "type": "同名多段不连通",
+      "detail": "2 段线位互不共点，最近端点相距 1112.2m"
+    },
+    {
+      "key": "multipart:bf_000029",
+      "type": "同名多段不连通",
+      "detail": "3 段线位互不共点，最近端点相距 412.3m"
+    },
+    {
+      "key": "multipart:bf_000053",
+      "type": "同名多段不连通",
+      "detail": "2 段线位互不共点，最近端点相距 574.3m"
+    },
+    {
+      "key": "dupnode:bn_000448:bn_000457",
+      "type": "同坐标重复节点",
+      "detail": "bn_000448(东岳大街×天烛峰路) 与 bn_000457(东岳大街端点) 相距 0m 未合并"
+    }
+  ]
+}
