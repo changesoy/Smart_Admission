@@ -76,8 +76,8 @@
               "rulingIds": [],
               "edgeRefs": [
                 {
-                  "edgeId": "be_0000317",
-                  "direction": "forward"
+                  "edgeId": "be_0000913",
+                  "direction": "reverse"
                 }
               ]
             },
@@ -1343,11 +1343,11 @@
               "rulingIds": [],
               "edgeRefs": [
                 {
-                  "edgeId": "be_0000750",
+                  "edgeId": "be_0000908",
                   "direction": "reverse"
                 },
                 {
-                  "edgeId": "be_0000749",
+                  "edgeId": "be_0000907",
                   "direction": "reverse"
                 },
                 {
@@ -1388,12 +1388,12 @@
               "rulingIds": [],
               "edgeRefs": [
                 {
-                  "edgeId": "be_0000894",
-                  "direction": "forward"
+                  "edgeId": "be_0000912",
+                  "direction": "reverse"
                 },
                 {
-                  "edgeId": "be_0000482",
-                  "direction": "forward"
+                  "edgeId": "be_0000911",
+                  "direction": "reverse"
                 },
                 {
                   "edgeId": "be_0000679",
@@ -2950,7 +2950,11 @@
               "text": "东至博阳路（含博阳路东西张庄村、西张店村）",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000655", "direction": "forward" },
+                { "edgeId": "be_0000656", "direction": "forward" },
+                { "edgeId": "be_0000774", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000162",
@@ -2958,7 +2962,11 @@
               "text": "北至谢过城街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000763", "direction": "reverse" },
+                { "edgeId": "be_0000762", "direction": "reverse" },
+                { "edgeId": "be_0000761", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000163",
@@ -2966,7 +2974,12 @@
               "text": "西至天烛峰路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000771", "direction": "forward" },
+                { "edgeId": "be_0000377", "direction": "forward" },
+                { "edgeId": "be_0000378", "direction": "forward" },
+                { "edgeId": "be_0000907", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000164",
@@ -2974,7 +2987,11 @@
               "text": "南至东岳大街东段",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000909", "direction": "forward" },
+                { "edgeId": "be_0000804", "direction": "reverse" },
+                { "edgeId": "be_0000798", "direction": "reverse" }
+              ]
             }
           ]
         }
@@ -4954,8 +4971,8 @@
               "rulingIds": [],
               "edgeRefs": [
                 {
-                  "edgeId": "be_0000646",
-                  "direction": "forward"
+                  "edgeId": "be_0000916",
+                  "direction": "reverse"
                 }
               ]
             },

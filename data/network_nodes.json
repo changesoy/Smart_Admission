@@ -670,33 +670,6 @@
       "retiredAt": "2026-11-21"
     },
     {
-      "nodeId": "bn_000035",
-      "nodeType": "control",
-      "connectionType": "connected",
-      "label": "环山路",
-      "placements": [
-        {
-          "featureId": "bf_000016",
-          "partIndex": 0,
-          "vertexIndex": 0
-        },
-        {
-          "featureId": "bf_000016",
-          "partIndex": 1,
-          "vertexIndex": 71
-        }
-      ],
-      "derivationType": "featureEndpoint",
-      "verificationStatus": "reviewed",
-      "lifecycle": "active",
-      "supersedes": [
-        "bn_000038"
-      ],
-      "supersededBy": [],
-      "createdAt": "2026-11-21",
-      "retiredAt": null
-    },
-    {
       "nodeId": "bn_000036",
       "nodeType": "terminal",
       "connectionType": "connected",
@@ -705,7 +678,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 324
+          "vertexIndex": 395
         }
       ],
       "derivationType": "featureEndpoint",
@@ -726,7 +699,7 @@
       "placements": [
         {
           "featureId": "bf_000016",
-          "partIndex": 1,
+          "partIndex": 0,
           "vertexIndex": 0
         }
       ],
@@ -746,7 +719,7 @@
       "placements": [
         {
           "featureId": "bf_000016",
-          "partIndex": 1,
+          "partIndex": 0,
           "vertexIndex": 61
         }
       ],
@@ -1200,7 +1173,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 0
+          "vertexIndex": 114
         }
       ],
       "derivationType": "featureEndpoint",
@@ -1221,8 +1194,8 @@
       "placements": [
         {
           "featureId": "bf_000027",
-          "partIndex": 1,
-          "vertexIndex": 0
+          "partIndex": 0,
+          "vertexIndex": 114
         }
       ],
       "derivationType": "featureEndpoint",
@@ -1243,8 +1216,8 @@
       "placements": [
         {
           "featureId": "bf_000027",
-          "partIndex": 1,
-          "vertexIndex": 105
+          "partIndex": 0,
+          "vertexIndex": 219
         }
       ],
       "derivationType": "featureEndpoint",
@@ -2045,8 +2018,8 @@
       "placements": [
         {
           "featureId": "bf_000044",
-          "partIndex": 1,
-          "vertexIndex": 0
+          "partIndex": 0,
+          "vertexIndex": 29
         }
       ],
       "derivationType": "featureEndpoint",
@@ -2067,8 +2040,8 @@
       "placements": [
         {
           "featureId": "bf_000044",
-          "partIndex": 1,
-          "vertexIndex": 26
+          "partIndex": 0,
+          "vertexIndex": 55
         }
       ],
       "derivationType": "featureEndpoint",
@@ -2483,8 +2456,8 @@
       "label": "御碑楼路端点",
       "placements": [
         {
-          "featureId": "bf_000053",
-          "partIndex": 1,
+          "featureId": "bf_000074",
+          "partIndex": 0,
           "vertexIndex": 0
         }
       ],
@@ -2505,8 +2478,8 @@
       "label": "御碑楼路端点",
       "placements": [
         {
-          "featureId": "bf_000053",
-          "partIndex": 1,
+          "featureId": "bf_000074",
+          "partIndex": 0,
           "vertexIndex": 8
         }
       ],
@@ -2865,7 +2838,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 324
+          "vertexIndex": 395
         },
         {
           "featureId": "bf_000040",
@@ -3410,7 +3383,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 108
+          "vertexIndex": 179
         }
       ],
       "derivationType": "geometryIntersection",
@@ -4021,7 +3994,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 266
+          "vertexIndex": 337
         }
       ],
       "derivationType": "geometryIntersection",
@@ -4550,7 +4523,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 114
+          "vertexIndex": 0
         }
       ],
       "derivationType": "geometryIntersection",
@@ -4990,11 +4963,6 @@
           "featureId": "bf_000040",
           "partIndex": 0,
           "vertexIndex": 19
-        },
-        {
-          "featureId": "bf_000013",
-          "partIndex": 1,
-          "vertexIndex": 4
         }
       ],
       "derivationType": "geometryIntersection",
@@ -5728,7 +5696,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 105
+          "vertexIndex": 176
         },
         {
           "featureId": "bf_000025",
@@ -5755,7 +5723,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 156
+          "vertexIndex": 227
         },
         {
           "featureId": "bf_000026",
@@ -5780,7 +5748,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 177
+          "vertexIndex": 248
         },
         {
           "featureId": "bf_000029",
@@ -5807,7 +5775,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 201
+          "vertexIndex": 272
         },
         {
           "featureId": "bf_000049",
@@ -5834,7 +5802,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 222
+          "vertexIndex": 293
         },
         {
           "featureId": "bf_000039",
@@ -5861,7 +5829,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 243
+          "vertexIndex": 314
         },
         {
           "featureId": "bf_000028",
@@ -5888,7 +5856,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 287
+          "vertexIndex": 358
         },
         {
           "featureId": "bf_000060",
@@ -5915,7 +5883,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 52
+          "vertexIndex": 123
         },
         {
           "featureId": "bf_000053",
@@ -6212,7 +6180,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 68
+          "vertexIndex": 46
         }
       ],
       "derivationType": "geometryIntersection",
@@ -6366,7 +6334,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 86
+          "vertexIndex": 28
         }
       ],
       "derivationType": "geometryIntersection",
@@ -6493,7 +6461,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 60
+          "vertexIndex": 54
         }
       ],
       "derivationType": "geometryIntersection",
@@ -7145,8 +7113,8 @@
         },
         {
           "featureId": "bf_000044",
-          "partIndex": 1,
-          "vertexIndex": 26
+          "partIndex": 0,
+          "vertexIndex": 55
         }
       ],
       "derivationType": "geometryIntersection",
@@ -7195,7 +7163,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 34
+          "vertexIndex": 80
         },
         {
           "featureId": "bf_000045",
@@ -7525,7 +7493,7 @@
       "nodeId": "bn_000328",
       "nodeType": "intersection",
       "connectionType": "connected",
-      "label": "迎胜路×御碑楼路",
+      "label": "迎胜路×御碑楼南街",
       "placements": [
         {
           "featureId": "bf_000044",
@@ -7533,8 +7501,8 @@
           "vertexIndex": 6
         },
         {
-          "featureId": "bf_000053",
-          "partIndex": 1,
+          "featureId": "bf_000074",
+          "partIndex": 0,
           "vertexIndex": 8
         }
       ],
@@ -7556,8 +7524,8 @@
       "placements": [
         {
           "featureId": "bf_000044",
-          "partIndex": 1,
-          "vertexIndex": 0
+          "partIndex": 0,
+          "vertexIndex": 29
         },
         {
           "featureId": "bf_000045",
@@ -7658,7 +7626,7 @@
       "nodeId": "bn_000333",
       "nodeType": "intersection",
       "connectionType": "connected",
-      "label": "望岳东路×御碑楼路",
+      "label": "望岳东路×御碑楼南街",
       "placements": [
         {
           "featureId": "bf_000052",
@@ -7666,8 +7634,8 @@
           "vertexIndex": 27
         },
         {
-          "featureId": "bf_000053",
-          "partIndex": 1,
+          "featureId": "bf_000074",
+          "partIndex": 0,
           "vertexIndex": 0
         }
       ],
@@ -7898,7 +7866,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 93
+          "vertexIndex": 21
         }
       ],
       "derivationType": "geometryIntersection",
@@ -8075,11 +8043,6 @@
           "vertexIndex": 29
         },
         {
-          "featureId": "bf_000044",
-          "partIndex": 1,
-          "vertexIndex": 0
-        },
-        {
           "featureId": "bf_000045",
           "partIndex": 0,
           "vertexIndex": 72
@@ -8203,7 +8166,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 45
+          "vertexIndex": 69
         },
         {
           "featureId": "bf_000064",
@@ -8438,7 +8401,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 75
+          "vertexIndex": 146
         },
         {
           "featureId": "bf_000067",
@@ -8978,7 +8941,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 66
+          "vertexIndex": 137
         },
         {
           "featureId": "bf_000062",
@@ -9362,7 +9325,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 61
+          "vertexIndex": 132
         },
         {
           "featureId": "bf_000052",
@@ -9389,7 +9352,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 75
+          "vertexIndex": 146
         },
         {
           "featureId": "bf_000067",
@@ -9551,7 +9514,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 45
+          "vertexIndex": 69
         },
         {
           "featureId": "bf_000064",
@@ -9686,7 +9649,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 29
+          "vertexIndex": 100
         },
         {
           "featureId": "bf_000069",
@@ -9788,7 +9751,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 29
+          "vertexIndex": 100
         },
         {
           "featureId": "bf_000069",
@@ -9889,8 +9852,8 @@
       "placements": [
         {
           "featureId": "bf_000044",
-          "partIndex": 1,
-          "vertexIndex": 0
+          "partIndex": 0,
+          "vertexIndex": 29
         },
         {
           "featureId": "bf_000045",
@@ -10012,8 +9975,8 @@
       "placements": [
         {
           "featureId": "bf_000013",
-          "partIndex": 1,
-          "vertexIndex": 4
+          "partIndex": 0,
+          "vertexIndex": 262
         }
       ],
       "derivationType": "featureEndpoint",
@@ -10077,34 +10040,6 @@
       ],
       "createdAt": "2026-12-12",
       "retiredAt": "2026-12-13"
-    },
-    {
-      "nodeId": "bn_000440",
-      "nodeType": "control",
-      "connectionType": "connected",
-      "label": "长城路",
-      "placements": [
-        {
-          "featureId": "bf_000027",
-          "partIndex": 0,
-          "vertexIndex": 0
-        },
-        {
-          "featureId": "bf_000027",
-          "partIndex": 1,
-          "vertexIndex": 0
-        }
-      ],
-      "derivationType": "featureEndpoint",
-      "verificationStatus": "reviewed",
-      "lifecycle": "active",
-      "supersedes": [
-        "bn_000059",
-        "bn_000061"
-      ],
-      "supersededBy": [],
-      "createdAt": "2026-12-12",
-      "retiredAt": null
     },
     {
       "nodeId": "bn_000441",
@@ -10291,13 +10226,15 @@
       ],
       "derivationType": "geometryIntersection",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [
         "bn_000229"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "bn_000499"
+      ],
       "createdAt": "2026-12-13",
-      "retiredAt": null
+      "retiredAt": "2026-12-13"
     },
     {
       "nodeId": "bn_000449",
@@ -10308,7 +10245,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 262
+          "vertexIndex": 333
         },
         {
           "featureId": "bf_000059",
@@ -10525,19 +10462,21 @@
       "placements": [
         {
           "featureId": "bf_000013",
-          "partIndex": 1,
-          "vertexIndex": 4
+          "partIndex": 0,
+          "vertexIndex": 262
         }
       ],
       "derivationType": "featureEndpoint",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [
         "bn_000229"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "bn_000499"
+      ],
       "createdAt": "2026-12-13",
-      "retiredAt": null
+      "retiredAt": "2026-12-13"
     },
     {
       "nodeId": "bn_000458",
@@ -10727,17 +10666,12 @@
       "nodeId": "bn_000465",
       "nodeType": "intersection",
       "connectionType": "connected",
-      "label": "迎胜路×迎胜路×万官大街",
+      "label": "迎胜路×万官大街",
       "placements": [
         {
           "featureId": "bf_000044",
           "partIndex": 0,
           "vertexIndex": 29
-        },
-        {
-          "featureId": "bf_000044",
-          "partIndex": 1,
-          "vertexIndex": 0
         },
         {
           "featureId": "bf_000045",
@@ -10848,8 +10782,8 @@
       "placements": [
         {
           "featureId": "bf_000013",
-          "partIndex": 1,
-          "vertexIndex": 0
+          "partIndex": 0,
+          "vertexIndex": 266
         },
         {
           "featureId": "bf_000072",
@@ -10900,8 +10834,8 @@
       "placements": [
         {
           "featureId": "bf_000013",
-          "partIndex": 1,
-          "vertexIndex": 0
+          "partIndex": 0,
+          "vertexIndex": 266
         },
         {
           "featureId": "bf_000041",
@@ -11545,6 +11479,34 @@
       "verificationStatus": "unreviewed",
       "lifecycle": "active",
       "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-13",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000499",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "东岳大街×天烛峰路",
+      "placements": [
+        {
+          "featureId": "bf_000013",
+          "partIndex": 0,
+          "vertexIndex": 262
+        },
+        {
+          "featureId": "bf_000040",
+          "partIndex": 0,
+          "vertexIndex": 19
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "bn_000448",
+        "bn_000457"
+      ],
       "supersededBy": [],
       "createdAt": "2026-12-13",
       "retiredAt": null
