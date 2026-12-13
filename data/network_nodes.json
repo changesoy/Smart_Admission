@@ -94,16 +94,18 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 0
+          "vertexIndex": 5
         }
       ],
       "derivationType": "featureEndpoint",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "bn_000444"
+      ],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-13"
     },
     {
       "nodeId": "bn_000006",
@@ -114,7 +116,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 29
+          "vertexIndex": 34
         }
       ],
       "derivationType": "featureEndpoint",
@@ -628,7 +630,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 3
+          "vertexIndex": 6
         }
       ],
       "derivationType": "featureEndpoint",
@@ -650,7 +652,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 66
+          "vertexIndex": 69
         }
       ],
       "derivationType": "featureEndpoint",
@@ -1322,7 +1324,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 68
+          "vertexIndex": 69
         }
       ],
       "derivationType": "featureEndpoint",
@@ -2849,7 +2851,7 @@
         {
           "featureId": "bf_000059",
           "partIndex": 0,
-          "vertexIndex": 18
+          "vertexIndex": 19
         }
       ],
       "derivationType": "featureEndpoint",
@@ -2891,7 +2893,7 @@
         {
           "featureId": "bf_000060",
           "partIndex": 0,
-          "vertexIndex": 23
+          "vertexIndex": 24
         }
       ],
       "derivationType": "featureEndpoint",
@@ -3050,7 +3052,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 14
+          "vertexIndex": 19
         },
         {
           "featureId": "bf_000042",
@@ -3075,7 +3077,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 17
+          "vertexIndex": 22
         },
         {
           "featureId": "bf_000010",
@@ -3100,7 +3102,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 3
+          "vertexIndex": 8
         },
         {
           "featureId": "bf_000040",
@@ -3125,7 +3127,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 7
+          "vertexIndex": 12
         },
         {
           "featureId": "bf_000041",
@@ -3150,7 +3152,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 8
+          "vertexIndex": 13
         },
         {
           "featureId": "bf_000009",
@@ -3655,7 +3657,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 49
+          "vertexIndex": 52
         },
         {
           "featureId": "bf_000056",
@@ -3887,7 +3889,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 21
+          "vertexIndex": 24
         }
       ],
       "derivationType": "geometryIntersection",
@@ -5211,7 +5213,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 3
+          "vertexIndex": 6
         },
         {
           "featureId": "bf_000028",
@@ -5238,7 +5240,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 16
+          "vertexIndex": 19
         },
         {
           "featureId": "bf_000049",
@@ -5265,7 +5267,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 19
+          "vertexIndex": 22
         },
         {
           "featureId": "bf_000030",
@@ -5292,7 +5294,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 24
+          "vertexIndex": 27
         },
         {
           "featureId": "bf_000029",
@@ -5319,7 +5321,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 25
+          "vertexIndex": 28
         },
         {
           "featureId": "bf_000029",
@@ -5346,7 +5348,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 30
+          "vertexIndex": 33
         },
         {
           "featureId": "bf_000047",
@@ -5373,7 +5375,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 31
+          "vertexIndex": 34
         },
         {
           "featureId": "bf_000026",
@@ -5398,7 +5400,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 40
+          "vertexIndex": 43
         },
         {
           "featureId": "bf_000031",
@@ -5425,7 +5427,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 48
+          "vertexIndex": 51
         },
         {
           "featureId": "bf_000056",
@@ -5452,7 +5454,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 51
+          "vertexIndex": 54
         },
         {
           "featureId": "bf_000034",
@@ -5485,7 +5487,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 59
+          "vertexIndex": 62
         },
         {
           "featureId": "bf_000036",
@@ -5512,7 +5514,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 9
+          "vertexIndex": 12
         },
         {
           "featureId": "bf_000039",
@@ -5537,7 +5539,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 66
+          "vertexIndex": 69
         },
         {
           "featureId": "bf_000025",
@@ -5671,7 +5673,7 @@
         {
           "featureId": "bf_000059",
           "partIndex": 0,
-          "vertexIndex": 6
+          "vertexIndex": 7
         }
       ],
       "derivationType": "geometryIntersection",
@@ -6058,7 +6060,7 @@
         {
           "featureId": "bf_000028",
           "partIndex": 0,
-          "vertexIndex": 68
+          "vertexIndex": 69
         }
       ],
       "derivationType": "geometryIntersection",
@@ -6085,7 +6087,7 @@
         {
           "featureId": "bf_000060",
           "partIndex": 0,
-          "vertexIndex": 23
+          "vertexIndex": 24
         }
       ],
       "derivationType": "geometryIntersection",
@@ -7045,7 +7047,7 @@
         {
           "featureId": "bf_000059",
           "partIndex": 0,
-          "vertexIndex": 12
+          "vertexIndex": 13
         }
       ],
       "derivationType": "geometryIntersection",
@@ -9454,7 +9456,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 66
+          "vertexIndex": 69
         },
         {
           "featureId": "bf_000025",
@@ -9488,7 +9490,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 66
+          "vertexIndex": 69
         }
       ],
       "derivationType": "featureEndpoint",
@@ -10280,7 +10282,7 @@
         {
           "featureId": "bf_000061",
           "partIndex": 1,
-          "vertexIndex": 3
+          "vertexIndex": 5
         }
       ],
       "derivationType": "geometryIntersection",
@@ -10305,7 +10307,7 @@
         {
           "featureId": "bf_000061",
           "partIndex": 1,
-          "vertexIndex": 8
+          "vertexIndex": 10
         }
       ],
       "derivationType": "geometryIntersection",
@@ -10330,7 +10332,7 @@
         {
           "featureId": "bf_000061",
           "partIndex": 1,
-          "vertexIndex": 0
+          "vertexIndex": 2
         }
       ],
       "derivationType": "geometryIntersection",
@@ -10382,7 +10384,7 @@
         {
           "featureId": "bf_000061",
           "partIndex": 1,
-          "vertexIndex": 4
+          "vertexIndex": 6
         }
       ],
       "derivationType": "geometryIntersection",
@@ -10402,7 +10404,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 33
+          "vertexIndex": 38
         }
       ],
       "derivationType": "featureEndpoint",
@@ -10422,7 +10424,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 0
+          "vertexIndex": 3
         },
         {
           "featureId": "bf_000051",
@@ -10469,7 +10471,7 @@
         {
           "featureId": "bf_000059",
           "partIndex": 0,
-          "vertexIndex": 20
+          "vertexIndex": 21
         },
         {
           "featureId": "bf_000016",
@@ -10583,6 +10585,146 @@
       ],
       "supersededBy": [],
       "createdAt": "2026-12-12",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000441",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "岱宗大街×凤台路",
+      "placements": [
+        {
+          "featureId": "bf_000014",
+          "partIndex": 0,
+          "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000059",
+          "partIndex": 0,
+          "vertexIndex": 4
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-13",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000442",
+      "nodeType": "terminal",
+      "connectionType": "connected",
+      "label": "五马街东端点",
+      "placements": [
+        {
+          "featureId": "bf_000061",
+          "partIndex": 1,
+          "vertexIndex": 0
+        }
+      ],
+      "derivationType": "featureEndpoint",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-13",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000443",
+      "nodeType": "terminal",
+      "connectionType": "connected",
+      "label": "五马街西端点",
+      "placements": [
+        {
+          "featureId": "bf_000061",
+          "partIndex": 1,
+          "vertexIndex": 14
+        }
+      ],
+      "derivationType": "featureEndpoint",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-13",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000444",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "温泉路×谢过城街",
+      "placements": [
+        {
+          "featureId": "bf_000003",
+          "partIndex": 0,
+          "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000028",
+          "partIndex": 0,
+          "vertexIndex": 66
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-13",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000445",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "凤台路×谢过城街",
+      "placements": [
+        {
+          "featureId": "bf_000003",
+          "partIndex": 0,
+          "vertexIndex": 2
+        },
+        {
+          "featureId": "bf_000059",
+          "partIndex": 0,
+          "vertexIndex": 19
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-13",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000446",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "双龙路×谢过城街",
+      "placements": [
+        {
+          "featureId": "bf_000003",
+          "partIndex": 0,
+          "vertexIndex": 4
+        },
+        {
+          "featureId": "bf_000060",
+          "partIndex": 0,
+          "vertexIndex": 16
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-13",
       "retiredAt": null
     }
   ]
