@@ -94,7 +94,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 5
+          "vertexIndex": 6
         }
       ],
       "derivationType": "featureEndpoint",
@@ -116,7 +116,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 34
+          "vertexIndex": 35
         }
       ],
       "derivationType": "featureEndpoint",
@@ -745,7 +745,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 324
+          "vertexIndex": 323
         }
       ],
       "derivationType": "featureEndpoint",
@@ -2947,7 +2947,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 324
+          "vertexIndex": 323
         },
         {
           "featureId": "bf_000040",
@@ -3052,7 +3052,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 19
+          "vertexIndex": 20
         },
         {
           "featureId": "bf_000042",
@@ -3077,7 +3077,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 22
+          "vertexIndex": 23
         },
         {
           "featureId": "bf_000010",
@@ -3102,7 +3102,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 8
+          "vertexIndex": 9
         },
         {
           "featureId": "bf_000040",
@@ -3127,7 +3127,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 12
+          "vertexIndex": 13
         },
         {
           "featureId": "bf_000041",
@@ -3152,7 +3152,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 13
+          "vertexIndex": 14
         },
         {
           "featureId": "bf_000009",
@@ -4208,7 +4208,7 @@
       "nodeId": "bn_000189",
       "nodeType": "intersection",
       "connectionType": "connected",
-      "label": "双龙河×环山路",
+      "label": "环山路×双龙河×凤台路",
       "placements": [
         {
           "featureId": "bf_000008",
@@ -4219,6 +4219,11 @@
           "featureId": "bf_000016",
           "partIndex": 0,
           "vertexIndex": 265
+        },
+        {
+          "featureId": "bf_000059",
+          "partIndex": 0,
+          "vertexIndex": 22
         }
       ],
       "derivationType": "geometryIntersection",
@@ -6082,7 +6087,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 287
+          "vertexIndex": 286
         },
         {
           "featureId": "bf_000060",
@@ -8910,7 +8915,7 @@
       "nodeId": "bn_000374",
       "nodeType": "intersection",
       "connectionType": "connected",
-      "label": "南关大街×通天街",
+      "label": "南关大街×通天街×博城路",
       "placements": [
         {
           "featureId": "bf_000021",
@@ -8919,6 +8924,11 @@
         },
         {
           "featureId": "bf_000038",
+          "partIndex": 0,
+          "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000070",
           "partIndex": 0,
           "vertexIndex": 0
         }
@@ -10404,7 +10414,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 38
+          "vertexIndex": 39
         }
       ],
       "derivationType": "featureEndpoint",
@@ -10463,31 +10473,6 @@
       "retiredAt": null
     },
     {
-      "nodeId": "bn_000436",
-      "nodeType": "intersection",
-      "connectionType": "connected",
-      "label": "环山路×凤台路",
-      "placements": [
-        {
-          "featureId": "bf_000059",
-          "partIndex": 0,
-          "vertexIndex": 21
-        },
-        {
-          "featureId": "bf_000016",
-          "partIndex": 0,
-          "vertexIndex": 277
-        }
-      ],
-      "derivationType": "geometryIntersection",
-      "verificationStatus": "reviewed",
-      "lifecycle": "active",
-      "supersedes": [],
-      "supersededBy": [],
-      "createdAt": "2026-12-12",
-      "retiredAt": null
-    },
-    {
       "nodeId": "bn_000437",
       "nodeType": "terminal",
       "connectionType": "connected",
@@ -10518,7 +10503,7 @@
         {
           "featureId": "bf_000070",
           "partIndex": 0,
-          "vertexIndex": 0
+          "vertexIndex": 4
         },
         {
           "featureId": "bf_000019",
@@ -10543,7 +10528,7 @@
         {
           "featureId": "bf_000070",
           "partIndex": 0,
-          "vertexIndex": 6
+          "vertexIndex": 10
         },
         {
           "featureId": "bf_000045",
@@ -10686,7 +10671,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 2
+          "vertexIndex": 3
         },
         {
           "featureId": "bf_000059",
@@ -10711,7 +10696,7 @@
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 4
+          "vertexIndex": 5
         },
         {
           "featureId": "bf_000060",
