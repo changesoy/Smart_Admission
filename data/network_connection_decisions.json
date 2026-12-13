@@ -3191,12 +3191,12 @@
     },
     {
       "decisionId": "ncd_000178",
-      "connectionType": "connected",
+      "connectionType": "nonConnectingCrossing",
       "placements": [
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 11
+          "vertexIndex": 9
         },
         {
           "featureId": "bf_000040",
@@ -3309,12 +3309,12 @@
     },
     {
       "decisionId": "ncd_000184",
-      "connectionType": "connected",
+      "connectionType": "nonConnectingCrossing",
       "placements": [
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 15
+          "vertexIndex": 13
         },
         {
           "featureId": "bf_000041",
@@ -3345,12 +3345,12 @@
     },
     {
       "decisionId": "ncd_000186",
-      "connectionType": "connected",
+      "connectionType": "nonConnectingCrossing",
       "placements": [
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 16
+          "vertexIndex": 14
         },
         {
           "featureId": "bf_000009",
@@ -3471,12 +3471,12 @@
     },
     {
       "decisionId": "ncd_000193",
-      "connectionType": "connected",
+      "connectionType": "nonConnectingCrossing",
       "placements": [
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 22
+          "vertexIndex": 20
         },
         {
           "featureId": "bf_000042",
@@ -3525,12 +3525,12 @@
     },
     {
       "decisionId": "ncd_000196",
-      "connectionType": "connected",
+      "connectionType": "nonConnectingCrossing",
       "placements": [
         {
           "featureId": "bf_000003",
           "partIndex": 0,
-          "vertexIndex": 25
+          "vertexIndex": 23
         },
         {
           "featureId": "bf_000010",

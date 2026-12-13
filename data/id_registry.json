@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "counters": {
     "boundaryFeature": 70,
-    "networkNode": 446,
+    "networkNode": 447,
     "networkEdge": 738,
     "zoneRing": 47,
     "zoneStep": 313,
@@ -15995,6 +15995,15 @@
       "legacyRefs": [],
       "id": "be_0000738",
       "entityType": "networkEdge",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000447",
+      "entityType": "networkNode",
       "createdAt": "2026-12-13"
     }
   ]

@@ -4208,7 +4208,7 @@
       "nodeId": "bn_000189",
       "nodeType": "intersection",
       "connectionType": "connected",
-      "label": "环山路×双龙河×凤台路",
+      "label": "环山路×双龙河",
       "placements": [
         {
           "featureId": "bf_000008",
@@ -4219,11 +4219,6 @@
           "featureId": "bf_000016",
           "partIndex": 0,
           "vertexIndex": 265
-        },
-        {
-          "featureId": "bf_000059",
-          "partIndex": 0,
-          "vertexIndex": 22
         }
       ],
       "derivationType": "geometryIntersection",
@@ -10705,6 +10700,26 @@
         }
       ],
       "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-13",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000447",
+      "nodeType": "terminal",
+      "connectionType": "connected",
+      "label": "凤台路北端点",
+      "placements": [
+        {
+          "featureId": "bf_000059",
+          "partIndex": 0,
+          "vertexIndex": 28
+        }
+      ],
+      "derivationType": "featureEndpoint",
       "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [],
