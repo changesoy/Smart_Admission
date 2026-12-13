@@ -2730,7 +2730,9 @@
               "text": "东至灵山大街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000783", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000150",
@@ -2738,7 +2740,12 @@
               "text": "西至博城路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000823", "direction": "reverse" },
+                { "edgeId": "be_0000822", "direction": "reverse" },
+                { "edgeId": "be_0000674", "direction": "forward" },
+                { "edgeId": "be_0000367", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000151",
@@ -2746,7 +2753,22 @@
               "text": "北至东湖路、灵山大街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000239", "direction": "forward" },
+                { "edgeId": "be_0000337", "direction": "reverse" },
+                { "edgeId": "be_0000336", "direction": "reverse" },
+                { "edgeId": "be_0000284", "direction": "reverse" },
+                { "edgeId": "be_0000283", "direction": "reverse" },
+                { "edgeId": "be_0000282", "direction": "reverse" },
+                { "edgeId": "be_0000281", "direction": "reverse" },
+                { "edgeId": "be_0000280", "direction": "reverse" },
+                { "edgeId": "be_0000279", "direction": "reverse" },
+                { "edgeId": "be_0000278", "direction": "reverse" },
+                { "edgeId": "be_0000277", "direction": "reverse" },
+                { "edgeId": "be_0000703", "direction": "forward" },
+                { "edgeId": "be_0000704", "direction": "forward" },
+                { "edgeId": "be_0000248", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000152",
@@ -2754,7 +2776,13 @@
               "text": "南至泮河大街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000788", "direction": "reverse" },
+                { "edgeId": "be_0000263", "direction": "reverse" },
+                { "edgeId": "be_0000262", "direction": "reverse" },
+                { "edgeId": "be_0000261", "direction": "reverse" },
+                { "edgeId": "be_0000819", "direction": "reverse" }
+              ]
             }
           ]
         }
@@ -2864,10 +2892,6 @@
                 },
                 {
                   "edgeId": "be_0000263",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000466",
                   "direction": "forward"
                 }
               ]

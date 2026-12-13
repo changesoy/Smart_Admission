@@ -851,7 +851,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 318
+          "vertexIndex": 317
         }
       ],
       "derivationType": "featureEndpoint",
@@ -6424,7 +6424,7 @@
       "nodeId": "bn_000286",
       "nodeType": "intersection",
       "connectionType": "connected",
-      "label": "泮河大街×万官大街",
+      "label": "泮河大街×万官大街×上高东路",
       "placements": [
         {
           "featureId": "bf_000019",
@@ -6433,6 +6433,11 @@
         },
         {
           "featureId": "bf_000045",
+          "partIndex": 0,
+          "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000058",
           "partIndex": 0,
           "vertexIndex": 0
         }
@@ -7723,34 +7728,6 @@
       ],
       "createdAt": "2026-12-07",
       "retiredAt": "2026-12-11"
-    },
-    {
-      "nodeId": "bn_000338",
-      "nodeType": "intersection",
-      "connectionType": "connected",
-      "label": "泮河大街×上高东路",
-      "placements": [
-        {
-          "featureId": "bf_000019",
-          "partIndex": 0,
-          "vertexIndex": 318
-        },
-        {
-          "featureId": "bf_000058",
-          "partIndex": 0,
-          "vertexIndex": 0
-        }
-      ],
-      "derivationType": "featureEndpoint",
-      "verificationStatus": "reviewed",
-      "lifecycle": "active",
-      "supersedes": [
-        "bn_000044",
-        "bn_000131"
-      ],
-      "supersededBy": [],
-      "createdAt": "2026-12-07",
-      "retiredAt": null
     },
     {
       "nodeId": "bn_000339",

@@ -3022,10 +3022,15 @@
           "featureId": "bf_000045",
           "partIndex": 0,
           "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000058",
+          "partIndex": 0,
+          "vertexIndex": 0
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "边界几何交点自动连通；规则版本 1；2026-12-13 上高东路西端并入本路口"
     },
     {
       "decisionId": "ncd_000170",

@@ -360,11 +360,11 @@ test("真实边界数据保持冻结的交点与 anchor 基线", () => {
     fs.readFileSync(path.join(ROOT, "data/boundary_features.v2.geojson"), "utf8"),
   );
   const result = buildBoundaryTopologyPlan({ features });
-  assert.equal(result.report.generatedIntersections, 278);
-  assert.equal(result.report.anchorGroups.length, 9);
-  assert.equal(result.report.suppressedIntersections, 10);
+  assert.equal(result.report.generatedIntersections, 277);
+  assert.equal(result.report.anchorGroups.length, 8);
+  assert.equal(result.report.suppressedIntersections, 9);
   assert.equal(result.report.acceptedIntersections, 268);
-  assert.equal(result.report.unresolved.nearMiss, 95);
+  assert.equal(result.report.unresolved.nearMiss, 96);
   assert.equal(result.report.unresolved.collinearOverlap, 7);
   assert.equal(result.report.unresolved.segmentCrossing, 0);
 });
