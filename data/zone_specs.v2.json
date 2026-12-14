@@ -342,6 +342,10 @@
                   "direction": "reverse"
                 },
                 {
+                  "edgeId": "be_0000948",
+                  "direction": "reverse"
+                },
+                {
                   "edgeId": "be_0000919",
                   "direction": "reverse"
                 },
@@ -1929,11 +1933,16 @@
           "rulingId": "br_000006",
           "edge": "北",
           "original": "北至艾洼小区",
-          "adopted": "沿现有绘制北界（约北纬 36.2592 的水平线）",
-          "reason": "艾洼小区为居住小区，非道路要素，现有路网无同名要素、也无实测范围；按现有绘制近似，待实测边界后替换。",
+          "adopted": "沿旧绘制北界固化要素 bf_000081「泰前中学北界」（manualRulingLine）",
+          "reason": "艾洼小区为居住小区，非道路要素，路网无同名要素也无实测范围；按旧 zones.geojson 既有绘制固化为 bf_000081，两端分别内收 15 m / 12 m 落在明堂路与温泉路中间顶点（避开要素端点对端点的节点合并问题），待实测边界后替换。",
           "geometryRefs": {
-            "featureIds": [],
-            "edgeIds": []
+            "featureIds": [
+              "bf_000081"
+            ],
+            "edgeIds": [
+              "be_0000990",
+              "be_0000991"
+            ]
           },
           "decidedAt": "2026-11-17",
           "decider": "用户",
@@ -1957,7 +1966,16 @@
               "rulingIds": [
                 "br_000006"
               ],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000990",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000991",
+                  "direction": "forward"
+                }
+              ]
             },
             {
               "stepId": "zs_0000078",
@@ -1965,7 +1983,36 @@
               "text": "南至北上高大街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000286",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000287",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000288",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000289",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000290",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000771",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000761",
+                  "direction": "forward"
+                }
+              ]
             },
             {
               "stepId": "zs_0000079",
@@ -1973,7 +2020,20 @@
               "text": "东至明堂路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000978",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000979",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000980",
+                  "direction": "forward"
+                }
+              ]
             },
             {
               "stepId": "zs_0000080",
@@ -1981,7 +2041,32 @@
               "text": "西至温泉路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000968",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000745",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000810",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000807",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000806",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000777",
+                  "direction": "reverse"
+                }
+              ]
             }
           ]
         }
@@ -2278,7 +2363,12 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000922",
+                  "direction": "forward"
+                }
+              ]
             },
             {
               "stepId": "zs_0000129",
@@ -2286,7 +2376,72 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000904",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000411",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000412",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000336",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000335",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000176",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000177",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000345",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000344",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000860",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000859",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000241",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000242",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000243",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000244",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000245",
+                  "direction": "forward"
+                }
+              ]
             },
             {
               "stepId": "zs_0000130",
@@ -2294,7 +2449,12 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000106",
+                  "direction": "reverse"
+                }
+              ]
             },
             {
               "stepId": "zs_0000131",
@@ -2302,7 +2462,52 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000265",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000266",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000987",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000989",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000986",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000901",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000900",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000338",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000239",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000238",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000903",
+                  "direction": "reverse"
+                }
+              ]
             },
             {
               "stepId": "zs_0000095",
@@ -3190,7 +3395,20 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000933",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000924",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000925",
+                  "direction": "reverse"
+                }
+              ]
             },
             {
               "stepId": "zs_0000166",
@@ -3198,7 +3416,24 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000942",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000935",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000945",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000946",
+                  "direction": "forward"
+                }
+              ]
             },
             {
               "stepId": "zs_0000167",
@@ -3206,7 +3441,20 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000931",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000930",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000929",
+                  "direction": "reverse"
+                }
+              ]
             },
             {
               "stepId": "zs_0000168",
@@ -3214,7 +3462,16 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000937",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000938",
+                  "direction": "forward"
+                }
+              ]
             },
             {
               "stepId": "zs_0000169",
