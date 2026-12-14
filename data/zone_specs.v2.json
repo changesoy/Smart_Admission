@@ -410,7 +410,26 @@
       "policyIds": [
         "policy_2025_001"
       ],
-      "boundaryRulings": [],
+      "boundaryRulings": [
+        {
+          "rulingId": "br_000011",
+          "edge": "排除",
+          "original": "原文未提及排除其他学区",
+          "adopted": "排除区域（待人工点选绑定）",
+          "geometryRefs": {
+            "featureIds": [],
+            "edgeIds": []
+          },
+          "reason": "用户 2026-12-14 要求在山东省泰安东岳中学学区新增 1 个排除项，边界由人工点选边后闭合，几何待绑定。",
+          "decidedAt": "2026-12-14",
+          "decider": "用户",
+          "lifecycle": "active",
+          "supersedes": [],
+          "supersededBy": [],
+          "createdAt": "2026-12-14",
+          "retiredAt": null
+        }
+      ],
       "rings": [
         {
           "ringId": "zr_000003",
@@ -485,11 +504,11 @@
                   "direction": "forward"
                 },
                 {
-                  "edgeId": "be_0000226",
+                  "edgeId": "be_0000967",
                   "direction": "forward"
                 },
                 {
-                  "edgeId": "be_0000744",
+                  "edgeId": "be_0000968",
                   "direction": "forward"
                 },
                 {
@@ -526,15 +545,19 @@
                   "direction": "reverse"
                 },
                 {
-                  "edgeId": "be_0000630",
+                  "edgeId": "be_0000966",
                   "direction": "reverse"
                 },
                 {
-                  "edgeId": "be_0000858",
+                  "edgeId": "be_0000835",
                   "direction": "reverse"
                 },
                 {
-                  "edgeId": "be_0000857",
+                  "edgeId": "be_0000976",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000975",
                   "direction": "reverse"
                 }
               ]
@@ -651,6 +674,16 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": []
+            },
+            {
+              "stepId": "zs_0000319",
+              "side": "排除",
+              "text": "排除区域（待绑定）",
+              "sourceType": "boundaryRuling",
+              "rulingIds": [
+                "br_000011"
+              ],
+              "edgeRefs": []
             }
           ]
         }
@@ -698,26 +731,11 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000652",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000653",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000194",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000311",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000312",
-                  "direction": "forward"
-                }
+                { "edgeId": "be_0000995", "direction": "forward" },
+                { "edgeId": "be_0000653", "direction": "forward" },
+                { "edgeId": "be_0000194", "direction": "reverse" },
+                { "edgeId": "be_0000311", "direction": "forward" },
+                { "edgeId": "be_0000312", "direction": "forward" }
               ]
             },
             {
@@ -727,10 +745,7 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000222",
-                  "direction": "reverse"
-                }
+                { "edgeId": "be_0000222", "direction": "reverse" }
               ]
             },
             {
@@ -740,18 +755,8 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000102",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000103",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000104",
-                  "direction": "forward"
-                }
+                { "edgeId": "be_0000102", "direction": "forward" },
+                { "edgeId": "be_0000103", "direction": "forward" }
               ]
             },
             {
@@ -761,10 +766,10 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000902",
-                  "direction": "forward"
-                }
+                { "edgeId": "be_0000435", "direction": "reverse" },
+                { "edgeId": "be_0000993", "direction": "reverse" },
+                { "edgeId": "be_0000997", "direction": "reverse" },
+                { "edgeId": "be_0000996", "direction": "reverse" }
               ]
             },
             {
@@ -914,7 +919,19 @@
               "rulingIds": [],
               "edgeRefs": [
                 {
-                  "edgeId": "be_0000630",
+                  "edgeId": "be_0000975",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000976",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000835",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000966",
                   "direction": "forward"
                 },
                 {
@@ -945,20 +962,11 @@
             },
             {
               "stepId": "zs_0000032",
-              "side": "东",
+              "side": "说明",
               "text": "沿梳洗河到环山路，梳洗河以西",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": [
-                {
-                  "edgeId": "be_0000857",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000858",
-                  "direction": "forward"
-                }
-              ]
+              "edgeRefs": []
             },
             {
               "stepId": "zs_0000033",
@@ -981,10 +989,6 @@
               "rulingIds": [],
               "edgeRefs": [
                 {
-                  "edgeId": "be_0000363",
-                  "direction": "reverse"
-                },
-                {
                   "edgeId": "be_0000198",
                   "direction": "reverse"
                 },
@@ -997,8 +1001,24 @@
                   "direction": "reverse"
                 },
                 {
-                  "edgeId": "be_0000195",
+                  "edgeId": "be_0000993",
                   "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000997",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000996",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000995",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000653",
+                  "direction": "forward"
                 },
                 {
                   "edgeId": "be_0000194",
@@ -1031,6 +1051,10 @@
                 },
                 {
                   "edgeId": "be_0000171",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000363",
                   "direction": "reverse"
                 }
               ]
@@ -1095,6 +1119,42 @@
           "supersededBy": [],
           "createdAt": "2026-10-26",
           "retiredAt": null
+        },
+        {
+          "rulingId": "br_000012",
+          "edge": "排除",
+          "original": "原文未提及排除其他学区",
+          "adopted": "排除区域 1（待人工点选绑定）",
+          "geometryRefs": {
+            "featureIds": [],
+            "edgeIds": []
+          },
+          "reason": "用户 2026-12-14 要求在凤台学校学区新增第 1 个排除项，边界由人工点选边后闭合，几何待绑定。",
+          "decidedAt": "2026-12-14",
+          "decider": "用户",
+          "lifecycle": "active",
+          "supersedes": [],
+          "supersededBy": [],
+          "createdAt": "2026-12-14",
+          "retiredAt": null
+        },
+        {
+          "rulingId": "br_000013",
+          "edge": "排除",
+          "original": "原文未提及排除其他学区",
+          "adopted": "排除区域 2（待人工点选绑定）",
+          "geometryRefs": {
+            "featureIds": [],
+            "edgeIds": []
+          },
+          "reason": "用户 2026-12-14 要求在凤台学校学区新增第 2 个排除项，边界由人工点选边后闭合，几何待绑定。",
+          "decidedAt": "2026-12-14",
+          "decider": "用户",
+          "lifecycle": "active",
+          "supersedes": [],
+          "supersededBy": [],
+          "createdAt": "2026-12-14",
+          "retiredAt": null
         }
       ],
       "rings": [
@@ -1109,10 +1169,7 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000769",
-                  "direction": "forward"
-                }
+                { "edgeId": "be_0000769", "direction": "forward" }
               ]
             },
             {
@@ -1124,38 +1181,14 @@
                 "br_000002"
               ],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000696",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000159",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000158",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000841",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000840",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000156",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000155",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000154",
-                  "direction": "reverse"
-                }
+                { "edgeId": "be_0000696", "direction": "reverse" },
+                { "edgeId": "be_0000159", "direction": "reverse" },
+                { "edgeId": "be_0000158", "direction": "reverse" },
+                { "edgeId": "be_0000841", "direction": "reverse" },
+                { "edgeId": "be_0000840", "direction": "reverse" },
+                { "edgeId": "be_0000156", "direction": "reverse" },
+                { "edgeId": "be_0000155", "direction": "reverse" },
+                { "edgeId": "be_0000154", "direction": "reverse" }
               ]
             },
             {
@@ -1165,42 +1198,15 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000797",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000798",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000804",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000805",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000792",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000793",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000794",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000795",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000950",
-                  "direction": "forward"
-                }
+                { "edgeId": "be_0000797", "direction": "forward" },
+                { "edgeId": "be_0000798", "direction": "forward" },
+                { "edgeId": "be_0000804", "direction": "forward" },
+                { "edgeId": "be_0000805", "direction": "forward" },
+                { "edgeId": "be_0000792", "direction": "forward" },
+                { "edgeId": "be_0000793", "direction": "forward" },
+                { "edgeId": "be_0000794", "direction": "forward" },
+                { "edgeId": "be_0000795", "direction": "forward" },
+                { "edgeId": "be_0000950", "direction": "forward" }
               ]
             },
             {
@@ -1210,42 +1216,63 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000287",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000288",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000289",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000290",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000771",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000761",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000762",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000763",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000764",
-                  "direction": "forward"
-                }
+                { "edgeId": "be_0000287", "direction": "forward" },
+                { "edgeId": "be_0000288", "direction": "forward" },
+                { "edgeId": "be_0000289", "direction": "forward" },
+                { "edgeId": "be_0000290", "direction": "forward" },
+                { "edgeId": "be_0000771", "direction": "reverse" },
+                { "edgeId": "be_0000761", "direction": "forward" },
+                { "edgeId": "be_0000762", "direction": "forward" },
+                { "edgeId": "be_0000763", "direction": "forward" },
+                { "edgeId": "be_0000764", "direction": "forward" }
+              ]
+            },
+            {
+              "stepId": "zs_0000320",
+              "side": "排除",
+              "text": "排除区域 1（待绑定）",
+              "sourceType": "boundaryRuling",
+              "rulingIds": [
+                "br_000012"
+              ],
+              "edgeRefs": [
+                { "edgeId": "be_0000182", "direction": "forward" },
+                { "edgeId": "be_0000183", "direction": "forward" },
+                { "edgeId": "be_0000918", "direction": "forward" },
+                { "edgeId": "be_0000184", "direction": "forward" },
+                { "edgeId": "be_0000131", "direction": "forward" },
+                { "edgeId": "be_0000277", "direction": "reverse" },
+                { "edgeId": "be_0000703", "direction": "forward" },
+                { "edgeId": "be_0000793", "direction": "forward" },
+                { "edgeId": "be_0000794", "direction": "forward" },
+                { "edgeId": "be_0000795", "direction": "forward" },
+                { "edgeId": "be_0000950", "direction": "forward" },
+                { "edgeId": "be_0000696", "direction": "reverse" },
+                { "edgeId": "be_0000159", "direction": "reverse" }
+              ]
+            },
+            {
+              "stepId": "zs_0000321",
+              "side": "排除",
+              "text": "排除区域 2（待绑定）",
+              "sourceType": "boundaryRuling",
+              "rulingIds": [
+                "br_000013"
+              ],
+              "edgeRefs": [
+                { "edgeId": "be_0000377", "direction": "forward" },
+                { "edgeId": "be_0000378", "direction": "forward" },
+                { "edgeId": "be_0000907", "direction": "forward" },
+                { "edgeId": "be_0000909", "direction": "forward" },
+                { "edgeId": "be_0000804", "direction": "reverse" },
+                { "edgeId": "be_0000798", "direction": "reverse" },
+                { "edgeId": "be_0000655", "direction": "forward" },
+                { "edgeId": "be_0000656", "direction": "forward" },
+                { "edgeId": "be_0000774", "direction": "forward" },
+                { "edgeId": "be_0000763", "direction": "reverse" },
+                { "edgeId": "be_0000762", "direction": "reverse" },
+                { "edgeId": "be_0000761", "direction": "reverse" },
+                { "edgeId": "be_0000771", "direction": "forward" }
               ]
             }
           ]
@@ -2364,10 +2391,7 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000922",
-                  "direction": "forward"
-                }
+                { "edgeId": "be_0000922", "direction": "forward" }
               ]
             },
             {
@@ -2377,70 +2401,22 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000904",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000411",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000412",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000336",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000335",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000176",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000177",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000345",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000344",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000860",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000859",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000241",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000242",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000243",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000244",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000245",
-                  "direction": "forward"
-                }
+                { "edgeId": "be_0000904", "direction": "forward" },
+                { "edgeId": "be_0000411", "direction": "forward" },
+                { "edgeId": "be_0000412", "direction": "forward" },
+                { "edgeId": "be_0000336", "direction": "reverse" },
+                { "edgeId": "be_0000335", "direction": "reverse" },
+                { "edgeId": "be_0000176", "direction": "forward" },
+                { "edgeId": "be_0000177", "direction": "forward" },
+                { "edgeId": "be_0000345", "direction": "reverse" },
+                { "edgeId": "be_0000344", "direction": "reverse" },
+                { "edgeId": "be_0000860", "direction": "reverse" },
+                { "edgeId": "be_0000859", "direction": "reverse" },
+                { "edgeId": "be_0000241", "direction": "forward" },
+                { "edgeId": "be_0000242", "direction": "forward" },
+                { "edgeId": "be_0000243", "direction": "forward" },
+                { "edgeId": "be_0000244", "direction": "forward" },
+                { "edgeId": "be_0000245", "direction": "forward" }
               ]
             },
             {
@@ -2450,10 +2426,7 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000106",
-                  "direction": "reverse"
-                }
+                { "edgeId": "be_0000106", "direction": "reverse" }
               ]
             },
             {
@@ -2463,50 +2436,17 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000265",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000266",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000987",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000989",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000986",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000901",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000900",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000338",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000239",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000238",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000903",
-                  "direction": "reverse"
-                }
+                { "edgeId": "be_0000265", "direction": "forward" },
+                { "edgeId": "be_0000266", "direction": "forward" },
+                { "edgeId": "be_0000969", "direction": "forward" },
+                { "edgeId": "be_0000989", "direction": "forward" },
+                { "edgeId": "be_0000956", "direction": "forward" },
+                { "edgeId": "be_0000901", "direction": "reverse" },
+                { "edgeId": "be_0000900", "direction": "forward" },
+                { "edgeId": "be_0000338", "direction": "reverse" },
+                { "edgeId": "be_0000239", "direction": "reverse" },
+                { "edgeId": "be_0000238", "direction": "reverse" },
+                { "edgeId": "be_0000903", "direction": "reverse" }
               ]
             },
             {
@@ -2939,7 +2879,26 @@
       "policyIds": [
         "policy_2025_001"
       ],
-      "boundaryRulings": [],
+      "boundaryRulings": [
+        {
+          "rulingId": "br_000010",
+          "edge": "排除",
+          "original": "原文未提及排除其他学区",
+          "adopted": "排除与南关中学、迎春学校（初中部）、第六中学新校区学区重叠区域",
+          "geometryRefs": {
+            "featureIds": [],
+            "edgeIds": []
+          },
+          "reason": "用户 2026-12-14 裁定：泰安市泰山区上高学校（初中部）学区与 zone_034、zone_039、zone_006 边界存在重叠，按排除步骤表达，须由人工在编辑器中沿边界点选边、闭合成排除轮廓后绑定。",
+          "decidedAt": "2026-12-14",
+          "decider": "用户",
+          "lifecycle": "active",
+          "supersedes": [],
+          "supersededBy": [],
+          "createdAt": "2026-12-14",
+          "retiredAt": null
+        }
+      ],
       "rings": [
         {
           "ringId": "zr_000018",
@@ -2952,10 +2911,7 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000783",
-                  "direction": "forward"
-                }
+                { "edgeId": "be_0000783", "direction": "forward" }
               ]
             },
             {
@@ -2965,22 +2921,10 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000823",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000822",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000674",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000367",
-                  "direction": "forward"
-                }
+                { "edgeId": "be_0000823", "direction": "reverse" },
+                { "edgeId": "be_0000822", "direction": "reverse" },
+                { "edgeId": "be_0000674", "direction": "forward" },
+                { "edgeId": "be_0000367", "direction": "forward" }
               ]
             },
             {
@@ -2990,66 +2934,21 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000239",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000337",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000336",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000284",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000283",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000282",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000281",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000280",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000952",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000279",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000278",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000277",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000703",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000704",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000248",
-                  "direction": "forward"
-                }
+                { "edgeId": "be_0000239", "direction": "forward" },
+                { "edgeId": "be_0000337", "direction": "reverse" },
+                { "edgeId": "be_0000336", "direction": "reverse" },
+                { "edgeId": "be_0000284", "direction": "reverse" },
+                { "edgeId": "be_0000283", "direction": "reverse" },
+                { "edgeId": "be_0000282", "direction": "reverse" },
+                { "edgeId": "be_0000281", "direction": "reverse" },
+                { "edgeId": "be_0000280", "direction": "reverse" },
+                { "edgeId": "be_0000952", "direction": "reverse" },
+                { "edgeId": "be_0000279", "direction": "reverse" },
+                { "edgeId": "be_0000278", "direction": "reverse" },
+                { "edgeId": "be_0000277", "direction": "reverse" },
+                { "edgeId": "be_0000703", "direction": "forward" },
+                { "edgeId": "be_0000704", "direction": "forward" },
+                { "edgeId": "be_0000248", "direction": "forward" }
               ]
             },
             {
@@ -3059,30 +2958,49 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000788",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000263",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000920",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000262",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000261",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000819",
-                  "direction": "reverse"
-                }
+                { "edgeId": "be_0000788", "direction": "reverse" },
+                { "edgeId": "be_0000263", "direction": "reverse" },
+                { "edgeId": "be_0000920", "direction": "reverse" },
+                { "edgeId": "be_0000262", "direction": "reverse" },
+                { "edgeId": "be_0000261", "direction": "reverse" },
+                { "edgeId": "be_0000819", "direction": "reverse" }
+              ]
+            },
+            {
+              "stepId": "zs_0000318",
+              "side": "排除",
+              "text": "排除：与南关中学、迎春学校（初中部）、第六中学新校区学区重叠区域",
+              "sourceType": "boundaryRuling",
+              "rulingIds": [
+                "br_000010"
+              ],
+              "edgeRefs": [
+                { "edgeId": "be_0000674", "direction": "forward" },
+                { "edgeId": "be_0000367", "direction": "forward" },
+                { "edgeId": "be_0000239", "direction": "forward" },
+                { "edgeId": "be_0000337", "direction": "reverse" },
+                { "edgeId": "be_0000336", "direction": "reverse" },
+                { "edgeId": "be_0000284", "direction": "reverse" },
+                { "edgeId": "be_0000283", "direction": "reverse" },
+                { "edgeId": "be_0000282", "direction": "reverse" },
+                { "edgeId": "be_0000281", "direction": "reverse" },
+                { "edgeId": "be_0000280", "direction": "reverse" },
+                { "edgeId": "be_0000952", "direction": "reverse" },
+                { "edgeId": "be_0000279", "direction": "reverse" },
+                { "edgeId": "be_0000278", "direction": "reverse" },
+                { "edgeId": "be_0000692", "direction": "forward" },
+                { "edgeId": "be_0000693", "direction": "forward" },
+                { "edgeId": "be_0000246", "direction": "reverse" },
+                { "edgeId": "be_0000948", "direction": "reverse" },
+                { "edgeId": "be_0000919", "direction": "reverse" },
+                { "edgeId": "be_0000922", "direction": "forward" },
+                { "edgeId": "be_0000265", "direction": "forward" },
+                { "edgeId": "be_0000266", "direction": "forward" },
+                { "edgeId": "be_0000969", "direction": "forward" },
+                { "edgeId": "be_0000989", "direction": "forward" },
+                { "edgeId": "be_0000956", "direction": "forward" },
+                { "edgeId": "be_0000898", "direction": "forward" },
+                { "edgeId": "be_0000822", "direction": "reverse" }
               ]
             }
           ]
@@ -3895,7 +3813,11 @@
               "rulingIds": [],
               "edgeRefs": [
                 {
-                  "edgeId": "be_0000617",
+                  "edgeId": "be_0000998",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000999",
                   "direction": "forward"
                 },
                 {
