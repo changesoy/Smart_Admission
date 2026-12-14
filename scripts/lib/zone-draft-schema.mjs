@@ -226,6 +226,20 @@ export const validateZoneDraft = (draft, context = {}) => {
   );
 
   const rings = Array.isArray(draft.rings) ? draft.rings : [];
+  const draftCreatedMap = new Map();
+  rings.forEach((ring) =>
+    (ring?.steps ?? []).forEach((step) => {
+      if (step?.draftCreated) draftCreatedMap.set(step.stepId, step);
+    }),
+  );
+  const stepSideOf = (stepId) =>
+    draftCreatedMap.get(stepId)?.side ?? formalStepMap.get(stepId)?.side ?? null;
+  const stepTextOf = (stepId) =>
+    draftCreatedMap.get(stepId)?.text ?? formalStepMap.get(stepId)?.text ?? "";
+  const knownStepIds = new Set([
+    ...formalStepMap.keys(),
+    ...draftCreatedMap.keys(),
+  ]);
   const outerRings = rings.filter((ring) => ring?.role === "outer");
   if (status !== "editing" && outerRings.length !== 1) {
     report.error(section, `readyForReview 起必须恰有 1 个 outer 环，当前 ${outerRings.length} 个`);
@@ -272,7 +286,18 @@ export const validateZoneDraft = (draft, context = {}) => {
         report.error(section, `${label} 存在缺少 stepId 的步骤`);
         return;
       }
-      if (!formalStepMap.has(stepId)) {
+      const isDraftCreated = draftCreatedMap.has(stepId);
+      if (isDraftCreated) {
+        if (ring.role !== "outer") {
+          report.error(section, `${label} 新建排除步骤 ${stepId} 只能位于外环`);
+        }
+        if (draftCreatedMap.get(stepId).side !== "排除") {
+          report.error(section, `${label} 新建步骤 ${stepId} 只能是排除步骤`);
+        }
+        if (!isNonEmptyString(draftCreatedMap.get(stepId).text)) {
+          report.error(section, `${label} 新建步骤 ${stepId} 缺少 text`);
+        }
+      } else if (!formalStepMap.has(stepId)) {
         report.error(section, `${label} stepId ${stepId} 不属于本学区`);
       }
       if (seenStepIds.has(stepId)) {
@@ -281,16 +306,16 @@ export const validateZoneDraft = (draft, context = {}) => {
       seenStepIds.add(stepId);
     });
 
-    const { ring: formalRing, reason } = matchFormalRing(formalRings, stepIds);
+    const formalStepIdsInDraft = stepIds.filter((stepId) => formalStepMap.has(stepId));
+    const { ring: formalRing, reason } = matchFormalRing(formalRings, formalStepIdsInDraft);
     if (!formalRing) {
       report.error(section, `${label} 步骤集合与正式数据不一致：${reason}`);
     } else {
       if (formalRing.role !== ring.role) {
         report.error(section, `${label} role 应为 ${formalRing.role}`);
       }
-      const draftOrder = stepIds;
       const formalOrder = stepIdsOf(formalRing);
-      if (draftOrder.join("|") !== formalOrder.join("|")) {
+      if (formalStepIdsInDraft.join("|") !== formalOrder.join("|")) {
         report.error(section, `${label} 步骤顺序与正式数据不一致`);
       }
     }
@@ -304,11 +329,11 @@ export const validateZoneDraft = (draft, context = {}) => {
         report.error(section, `${stepLabel} edgeRefs 必须是数组`);
         return;
       }
-      if (ring.role === "hole" && formalStepMap.get(step.stepId)?.side === "排除") {
+      if (ring.role === "hole" && stepSideOf(step.stepId) === "排除") {
         report.error(section, `${stepLabel} 为排除步骤，不得放入 hole 环`);
       }
-      const isExclusionStep = formalStepMap.get(step.stepId)?.side === "排除";
-      const isNote = formalStepMap.get(step.stepId)?.side === "说明";
+      const isExclusionStep = stepSideOf(step.stepId) === "排除";
+      const isNote = stepSideOf(step.stepId) === "说明";
       if (isNote && step.edgeRefs.length > 0) {
         report.error(section, `${stepLabel} 为说明步骤，不得绑定边`);
       }
@@ -413,7 +438,7 @@ export const validateZoneDraft = (draft, context = {}) => {
     });
 
     const bindableSteps = ring.steps.filter((step) => {
-      const side = formalStepMap.get(step.stepId)?.side;
+      const side = stepSideOf(step.stepId);
       return side !== "说明" && side !== "排除";
     });
     const allBound =
@@ -423,7 +448,7 @@ export const validateZoneDraft = (draft, context = {}) => {
     if (allResolved) {
       const traversal = planRingTraversal(ring, edges, {
         skipStepIds: ring.steps
-          .filter((step) => ["说明", "排除"].includes(formalStepMap.get(step.stepId)?.side))
+          .filter((step) => ["说明", "排除"].includes(stepSideOf(step.stepId)))
           .map((step) => step.stepId),
       });
       if (!traversal.ok) {
@@ -431,7 +456,7 @@ export const validateZoneDraft = (draft, context = {}) => {
       }
       const exclusionSteps = ring.steps.filter(
         (step) =>
-          formalStepMap.get(step.stepId)?.side === "排除" &&
+          stepSideOf(step.stepId) === "排除" &&
           (step.edgeRefs ?? []).length > 0,
       );
       if (exclusionSteps.length > 0) {
@@ -476,11 +501,11 @@ export const validateZoneDraft = (draft, context = {}) => {
     if (needsStep) {
       if (!isNonEmptyString(operation.stepId)) {
         report.error(section, `${label} 缺少 stepId`);
-      } else if (!formalStepMap.has(operation.stepId)) {
+      } else if (!knownStepIds.has(operation.stepId)) {
         report.error(section, `${label} stepId ${operation.stepId} 不属于本学区`);
       }
     } else if (operation.stepId !== null && operation.stepId !== undefined) {
-      if (!formalStepMap.has(operation.stepId)) {
+      if (!knownStepIds.has(operation.stepId)) {
         report.error(section, `${label} stepId ${operation.stepId} 不属于本学区`);
       }
     }
@@ -500,10 +525,9 @@ export const validateZoneDraft = (draft, context = {}) => {
     }
 
     if (operation.textRef !== undefined && operation.textRef !== null) {
-      const formalStep = formalStepMap.get(operation.stepId);
-      if (!formalStep) {
+      if (!knownStepIds.has(operation.stepId)) {
         report.error(section, `${label} 无法校验 textRef：步骤不存在`);
-      } else if (operation.textRef !== formalStep.text) {
+      } else if (operation.textRef !== stepTextOf(operation.stepId)) {
         report.error(section, `${label} textRef 与正式步骤原文不一致`);
       }
     }

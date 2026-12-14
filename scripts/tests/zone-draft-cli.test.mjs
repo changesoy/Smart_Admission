@@ -7,6 +7,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
+  addExclusionStep,
   createEditorState,
   draftFromState,
   selectEdge,
@@ -50,6 +51,33 @@ const buildDraft = (status) => {
   return draftFromState(state, { status });
 };
 
+const buildExclusionDraft = () => {
+  const state = createEditorState({
+    zoneSpec,
+    draftId: "draft_zone_900_20261117_01",
+    date: "2026-11-17",
+  });
+  selectionPlan.forEach((selection) => {
+    const result = selectEdge(state, { edges, nodes }, {
+      ...selection,
+      ringIndex: 0,
+      decidedBy: "测试",
+      decidedAt: "2026-11-17",
+    });
+    assert.equal(result.ok, true, result.error);
+  });
+  const added = addExclusionStep(state, {
+    ringIndex: 0,
+    decidedBy: "测试",
+    decidedAt: "2026-11-17",
+  });
+  assert.equal(added.ok, true, added.error);
+  return {
+    draft: draftFromState(state, { status: "readyForReview" }),
+    stepId: added.stepId,
+  };
+};
+
 const run = (script, args) =>
   spawnSync(process.execPath, [path.join(ROOT, "scripts/cli/zone", script), ...args], {
     cwd: ROOT,
@@ -73,7 +101,22 @@ const makeWorkspace = () => {
   const draftPath = path.join(dir, "draft.json");
   fs.writeFileSync(draftPath, serializeDraft(buildDraft("readyForReview")), "utf-8");
 
-  return { dir, zoneSpecsPath, draftPath, specsText };
+  const registryPath = path.join(dir, "id_registry.json");
+  fs.writeFileSync(
+    registryPath,
+    `${JSON.stringify(
+      {
+        schemaVersion: 1,
+        counters: { zoneRing: 10, zoneStep: 100, boundaryRuling: 0 },
+        entries: [],
+      },
+      null,
+      2,
+    )}\n`,
+    "utf-8",
+  );
+
+  return { dir, zoneSpecsPath, registryPath, draftPath, specsText };
 };
 
 const commonArgs = (workspace, { features = true } = {}) => [
@@ -276,6 +319,44 @@ test("import-zone-draft：非 readyForReview 草稿退出 1 且不写文件", ()
     ]);
     assert.equal(result.status, 1, result.stderr);
     assert.equal(fs.readFileSync(workspace.zoneSpecsPath, "utf-8"), workspace.specsText);
+  } finally {
+    fs.rmSync(workspace.dir, { recursive: true, force: true });
+  }
+});
+
+test("import-zone-draft：新建排除步骤写入 zone_specs 并登记 ID", () => {
+  const workspace = makeWorkspace();
+  try {
+    const { draft, stepId } = buildExclusionDraft();
+    const draftPath = path.join(workspace.dir, "exclusion.json");
+    fs.writeFileSync(draftPath, serializeDraft(draft), "utf-8");
+
+    const result = run("import-zone-draft.mjs", [
+      draftPath,
+      ...commonArgs(workspace),
+      "--registry",
+      workspace.registryPath,
+      "--write",
+      "--confirm",
+      "draft_zone_900_20261117_01",
+    ]);
+    assert.equal(result.status, 0, result.stderr);
+
+    const patched = JSON.parse(fs.readFileSync(workspace.zoneSpecsPath, "utf-8"));
+    const zone = patched.zones.find((item) => item.zoneId === "zone_900");
+    const newStep = zone.rings[0].steps.find((item) => item.side === "排除");
+    assert.ok(newStep, "应写入新的排除步骤");
+    assert.notEqual(newStep.stepId, stepId, "导入后应分配正式 zs_ 编号");
+    assert.equal(newStep.sourceType, "boundaryRuling");
+    assert.equal(newStep.rulingIds.length, 1);
+    assert.ok(
+      zone.boundaryRulings.some((item) => item.rulingId === newStep.rulingIds[0]),
+      "应同时写入对应 boundaryRuling",
+    );
+
+    const registry = JSON.parse(fs.readFileSync(workspace.registryPath, "utf-8"));
+    assert.ok(registry.entries.some((entry) => entry.id === newStep.stepId));
+    assert.ok(registry.entries.some((entry) => entry.id === newStep.rulingIds[0]));
   } finally {
     fs.rmSync(workspace.dir, { recursive: true, force: true });
   }

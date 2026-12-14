@@ -648,7 +648,14 @@ const recordMutation = (state, operation, previousRings) => {
   pushOperation(state, operation);
 };
 
-const textOfStep = (state, stepId) => state.stepTexts?.[stepId] ?? "";
+const textOfStep = (state, stepId) => {
+  if (state.stepTexts?.[stepId] !== undefined) return state.stepTexts[stepId];
+  for (const ring of state.rings ?? []) {
+    const step = (ring.steps ?? []).find((item) => item.stepId === stepId);
+    if (step?.text !== undefined) return step.text;
+  }
+  return "";
+};
 
 const makeOperation = ({ type, stepId, edgeId, decidedBy, decidedAt, textRef }) => {
   const operation = { type, stepId, edgeId, decidedBy, decidedAt };
@@ -697,12 +704,14 @@ export const selectEdge = (state, { edges, nodes }, options) => {
       ? `边 ${edgeId} 不属于步骤 ${stepId} 的裁定几何（仅提示，不阻断）`
       : null;
 
-  const targetIsExclusion = state.stepSides?.[stepId] === "排除";
+  const sideOfStep = (item) =>
+    item?.side ?? state.stepSides?.[item?.stepId] ?? null;
+  const targetIsExclusion = sideOfStep(step) === "排除";
   const owningSteps = ring.steps.filter((item) =>
     (item.edgeRefs ?? []).some((ref) => ref.edgeId === edgeId),
   );
   const sameCategoryOwner = owningSteps.find(
-    (item) => (state.stepSides?.[item.stepId] === "排除") === targetIsExclusion,
+    (item) => (sideOfStep(item) === "排除") === targetIsExclusion,
   );
   if (sameCategoryOwner) {
     return {
@@ -945,6 +954,66 @@ export const clearRing = (state, options) => {
     }),
     previousRings,
   );
+  return { ok: true };
+};
+
+/**
+ * 在草稿中新建一个「排除」步骤（不修改正式 zone_specs，导入时才登记 ID 并落盘）。
+ * 新建步骤以 draftCreated 标记，编辑器用它区分正式步骤与本次新建步骤。
+ * 结构性变更会清空撤销/重做栈，避免历史快照缺少该步骤。
+ */
+export const addExclusionStep = (
+  state,
+  { ringIndex, decidedAt = state.updatedAt, text } = {},
+) => {
+  const ring = ringOf(state, ringIndex);
+  if (!ring) return { ok: false, error: "环不存在" };
+  if (ring.role !== "outer") {
+    return { ok: false, error: "排除区域只能加在外环（outer）" };
+  }
+  const used = new Set(
+    state.rings.flatMap((item) => (item.steps ?? []).map((step) => step.stepId)),
+  );
+  let sequence = 1;
+  let stepId = `zs_new_${sequence}`;
+  while (used.has(stepId)) {
+    sequence += 1;
+    stepId = `zs_new_${sequence}`;
+  }
+  const stepText = text ?? `排除区域 ${sequence}（编辑器新建）`;
+  ring.steps.push({
+    stepId,
+    edgeRefs: [],
+    side: "排除",
+    text: stepText,
+    sourceType: "boundaryRuling",
+    rulingIds: [],
+    draftCreated: true,
+  });
+  state.stepSides = { ...(state.stepSides ?? {}), [stepId]: "排除" };
+  state.stepTexts = { ...(state.stepTexts ?? {}), [stepId]: stepText };
+  state.undoStack = [];
+  state.redoStack = [];
+  state.updatedAt = decidedAt;
+  return { ok: true, stepId };
+};
+
+/** 删除一个草稿新建的排除步骤（整步移除）；正式步骤请用 clearStep 仅清空绑定 */
+export const removeDraftStep = (
+  state,
+  { ringIndex, stepId, decidedAt = state.updatedAt } = {},
+) => {
+  const ring = ringOf(state, ringIndex);
+  const index = (ring?.steps ?? []).findIndex(
+    (step) => step.stepId === stepId && step.draftCreated,
+  );
+  if (index < 0) return { ok: false, error: `步骤 ${stepId} 不是草稿新建步骤` };
+  ring.steps.splice(index, 1);
+  if (state.stepSides) delete state.stepSides[stepId];
+  if (state.stepTexts) delete state.stepTexts[stepId];
+  state.undoStack = [];
+  state.redoStack = [];
+  state.updatedAt = decidedAt;
   return { ok: true };
 };
 
@@ -1546,13 +1615,21 @@ export const serializeDraft = (draft) => {
     rings: (draft.rings ?? []).map((ring) => ({
       role: ring.role,
       appliesToRingId: ring.appliesToRingId ?? null,
-      steps: (ring.steps ?? []).map((step) => ({
-        stepId: step.stepId,
-        edgeRefs: (step.edgeRefs ?? []).map((ref) => ({
+      steps: (ring.steps ?? []).map((step) => {
+        const entry = { stepId: step.stepId };
+        if (step.draftCreated) {
+          entry.draftCreated = true;
+          entry.side = step.side;
+          entry.text = step.text;
+          entry.sourceType = step.sourceType ?? "boundaryRuling";
+          entry.rulingIds = step.rulingIds ?? [];
+        }
+        entry.edgeRefs = (step.edgeRefs ?? []).map((ref) => ({
           edgeId: ref.edgeId,
           direction: ref.direction,
-        })),
-      })),
+        }));
+        return entry;
+      }),
     })),
     operations: (draft.operations ?? []).map((operation) => {
       const entry = {};

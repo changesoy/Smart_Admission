@@ -27,11 +27,13 @@ import {
 } from "../../lib/draft-core.mjs";
 import { isOverridableError, validateZoneDraft } from "../../lib/zone-draft-schema.mjs";
 import { serializeJson } from "../../lib/network-generator-core.mjs";
+import { addEntry, allocateIds } from "../../lib/id-registry.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 
 const DEFAULTS = {
   zoneSpecs: "data/zone_specs.v2.json",
+  registry: "data/id_registry.json",
   nodes: "data/network_nodes.json",
   edges: "data/network_edges.json",
   features: "data/boundary_features.v2.geojson",
@@ -45,6 +47,7 @@ const USAGE = `学区草稿导入
 
 选项：
   --zone-specs <path>    正式学区，默认 ${DEFAULTS.zoneSpecs}
+  --registry <path>      ID 注册表，默认 ${DEFAULTS.registry}（新增排除步骤时登记 ID）
   --nodes <path>         网络节点，默认 ${DEFAULTS.nodes}
   --edges <path>         网络边，默认 ${DEFAULTS.edges}
   --features <path>      边界要素几何，默认 ${DEFAULTS.features}
@@ -54,6 +57,9 @@ const USAGE = `学区草稿导入
   --force                允许覆盖业务性错误后写入；断链、未闭合、结构错误不可覆盖
   --write                实际写入 zone_specs；缺省为 dry-run
   --help                 打印本说明
+
+说明：草稿中 draftCreated=true 的「排除」步骤会在导入时新建到正式数据，
+并从 id_registry 分配新的 zs_ / br_ 编号（dry-run 不推进计数器）。
 
 退出码：0 成功；1 校验/几何错误；2 参数、读取、解析或写入失败。`;
 
@@ -73,6 +79,7 @@ const parseArgs = (argv) => {
   };
   const valueFlags = new Map([
     ["--zone-specs", "zoneSpecs"],
+    ["--registry", "registry"],
     ["--nodes", "nodes"],
     ["--edges", "edges"],
     ["--features", "features"],
@@ -216,7 +223,152 @@ const patchZoneSpecsText = (text, zoneId, stepRefs) => {
   return patched;
 };
 
-const verifyPatched = (original, patchedText, zoneId, stepRefs) => {
+/* --------------------------- 新增排除步骤插入 --------------------------- */
+
+const buildFormalStepMap = (zoneSpec) => {
+  const map = new Map();
+  (zoneSpec?.rings ?? []).forEach((ring) =>
+    (ring.steps ?? []).forEach((step) => map.set(step.stepId, step)),
+  );
+  return map;
+};
+
+/** 在 zone 块内按 role 定位环对象块 */
+const findRingBlock = (text, zoneStart, zoneEnd, role) => {
+  const pattern = /"role"\s*:\s*"([^"]+)"/g;
+  pattern.lastIndex = zoneStart;
+  let match;
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > zoneEnd) break;
+    if (match[1] !== role) continue;
+    const start = text.lastIndexOf("{", match.index);
+    if (start < zoneStart) break;
+    return { start, end: findMatching(text, start) };
+  }
+  throw new CliError(`zone_specs 文本中找不到 ${role} 环`);
+};
+
+/** 在给定块内定位 key 数组的 [ ] 位置 */
+const findArrayInBlock = (text, key, searchStart, searchEnd) => {
+  const pattern = new RegExp(`"${key}"\\s*:\\s*\\[`, "g");
+  pattern.lastIndex = searchStart;
+  const match = pattern.exec(text);
+  if (!match || match.index > searchEnd) {
+    throw new CliError(`zone_specs 文本中找不到 ${key} 数组`);
+  }
+  const open = text.indexOf("[", match.index);
+  return { open, close: findMatching(text, open) };
+};
+
+const lineIndentAt = (text, index) => {
+  const lineStart = text.lastIndexOf("\n", index) + 1;
+  return (text.slice(lineStart, index).match(/^\s*/) ?? [""])[0];
+};
+
+/** 数组元素的缩进：取第一个元素所在行的缩进；空数组用 key 缩进 + 2 空格 */
+const elementIndentFor = (text, open, close) => {
+  const inner = text.slice(open + 1, close);
+  const firstNonSpace = inner.search(/\S/);
+  if (firstNonSpace < 0) return `${lineIndentAt(text, open)}  `;
+  return lineIndentAt(text, open + 1 + firstNonSpace);
+};
+
+const indentBlock = (block, indent) =>
+  block
+    .split("\n")
+    .map((line) => (line ? `${indent}${line}` : line))
+    .join("\n");
+
+/** 在数组末尾追加对象，保留原有格式与缩进 */
+const appendItemsToArray = (text, open, close, itemObjects, elementIndent) => {
+  const closeIndent = elementIndent.slice(2);
+  const blocks = itemObjects.map((item) =>
+    indentBlock(JSON.stringify(item, null, 2), elementIndent),
+  );
+  const items = blocks.join(",\n");
+  const inner = text.slice(open + 1, close);
+  const isEmpty = inner.trim().length === 0;
+  const head = text.slice(0, close).replace(/\s+$/, "");
+  const insertion = isEmpty
+    ? `\n${items}\n${closeIndent}`
+    : `,\n${items}\n${closeIndent}`;
+  return `${head}${insertion}${text.slice(close)}`;
+};
+
+const buildNewExclusionStep = ({ stepId, rulingId, text, edgeRefs }) => ({
+  stepId,
+  side: "排除",
+  text,
+  sourceType: "boundaryRuling",
+  rulingIds: [rulingId],
+  edgeRefs: edgeRefs.map((ref) => ({
+    edgeId: ref.edgeId,
+    direction: ref.direction,
+  })),
+});
+
+const buildNewExclusionRuling = ({ rulingId, text, draft }) => ({
+  rulingId,
+  edge: "排除",
+  original: "原文未提及排除其他学区",
+  adopted: text,
+  geometryRefs: { featureIds: [], edgeIds: [] },
+  reason: `${draft.createdBy} 于 ${draft.updatedAt} 在边界编辑器中新增排除区域，边界由人工点选边后闭合。`,
+  decidedAt: draft.updatedAt,
+  decider: draft.createdBy,
+  lifecycle: "active",
+  supersedes: [],
+  supersededBy: [],
+  createdAt: draft.updatedAt,
+  retiredAt: null,
+});
+
+/** 把新建排除步骤插入 outer 环的 steps，并登记对应的 boundaryRulings */
+const insertNewExclusionSteps = (text, zoneId, preparedSteps, draft) => {
+  if (preparedSteps.length === 0) return text;
+
+  const block = findZoneBlock(text, zoneId);
+  const ring = findRingBlock(text, block.start, block.end, "outer");
+  const stepsArray = findArrayInBlock(text, "steps", ring.start, ring.end);
+  const stepsIndent = elementIndentFor(text, stepsArray.open, stepsArray.close);
+  const stepObjects = preparedSteps.map((item) =>
+    buildNewExclusionStep({
+      stepId: item.stepId,
+      rulingId: item.rulingId,
+      text: item.text,
+      edgeRefs: item.refs,
+    }),
+  );
+  let next = appendItemsToArray(
+    text,
+    stepsArray.open,
+    stepsArray.close,
+    stepObjects,
+    stepsIndent,
+  );
+
+  const blockAfter = findZoneBlock(next, zoneId);
+  const rulingsArray = findArrayInBlock(
+    next,
+    "boundaryRulings",
+    blockAfter.start,
+    blockAfter.end,
+  );
+  const rulingsIndent = elementIndentFor(next, rulingsArray.open, rulingsArray.close);
+  const rulingObjects = preparedSteps.map((item) =>
+    buildNewExclusionRuling({ rulingId: item.rulingId, text: item.text, draft }),
+  );
+  next = appendItemsToArray(
+    next,
+    rulingsArray.open,
+    rulingsArray.close,
+    rulingObjects,
+    rulingsIndent,
+  );
+  return next;
+};
+
+const verifyPatched = (original, patchedText, zoneId, stepRefs, preparedSteps, draft) => {
   const expected = JSON.parse(original);
   const zone = expected.zones.find((item) => item.zoneId === zoneId);
   if (!zone) throw new CliError(`原文中找不到学区 ${zoneId}`);
@@ -227,6 +379,24 @@ const verifyPatched = (original, patchedText, zoneId, stepRefs) => {
       }
     });
   });
+  if (preparedSteps.length > 0) {
+    const outer = zone.rings.find((ring) => ring.role === "outer");
+    if (!outer) throw new CliError(`原文中找不到 ${zoneId} 的 outer 环`);
+    preparedSteps.forEach((item) => {
+      outer.steps.push(
+        buildNewExclusionStep({
+          stepId: item.stepId,
+          rulingId: item.rulingId,
+          text: item.text,
+          edgeRefs: item.refs,
+        }),
+      );
+      zone.boundaryRulings = [
+        ...(zone.boundaryRulings ?? []),
+        buildNewExclusionRuling({ rulingId: item.rulingId, text: item.text, draft }),
+      ];
+    });
+  }
   let actual;
   try {
     actual = JSON.parse(patchedText);
@@ -257,6 +427,41 @@ const writeAtomic = (target, text) => {
       fs.copyFileSync(backup, target);
       fs.rmSync(backup, { force: true });
     }
+    throw error;
+  }
+};
+
+/** 多文件原子写入：先全部写临时文件校验，再一起替换；任一失败整体回滚 */
+const writeAtomicPair = (items) => {
+  const staged = items.map((item) => ({
+    ...item,
+    temp: `${item.path}.${process.pid}.tmp`,
+    backup: `${item.path}.${process.pid}.bak`,
+    existed: fs.existsSync(item.path),
+  }));
+  try {
+    staged.forEach((item) => {
+      fs.writeFileSync(item.temp, item.text, "utf-8");
+      if (
+        crypto.createHash("sha256").update(fs.readFileSync(item.temp)).digest("hex") !==
+        crypto.createHash("sha256").update(item.text).digest("hex")
+      ) {
+        throw new CliError(`临时文件校验失败: ${item.path}`);
+      }
+    });
+    staged.forEach((item) => {
+      if (item.existed) fs.copyFileSync(item.path, item.backup);
+    });
+    staged.forEach((item) => fs.renameSync(item.temp, item.path));
+    staged.forEach((item) => fs.rmSync(item.backup, { force: true }));
+  } catch (error) {
+    staged.forEach((item) => fs.rmSync(item.temp, { force: true }));
+    staged.forEach((item) => {
+      if (item.existed && fs.existsSync(item.backup)) {
+        fs.copyFileSync(item.backup, item.path);
+        fs.rmSync(item.backup, { force: true });
+      }
+    });
     throw error;
   }
 };
@@ -292,6 +497,7 @@ const main = () => {
   let draft;
   let zoneSpecs;
   let zoneSpecsText;
+  let registry;
   let nodesFile;
   let edgesFile;
   let zonesGeo;
@@ -299,6 +505,7 @@ const main = () => {
     draft = readJson(options.draft, "草稿");
     zoneSpecsText = fs.readFileSync(resolve(options.zoneSpecs), "utf-8");
     zoneSpecs = JSON.parse(zoneSpecsText);
+    registry = readJson(options.registry, "ID 注册表");
     nodesFile = readJson(options.nodes, "网络节点");
     edgesFile = readJson(options.edges, "网络边");
     zonesGeo = readJson(options.zonesGeojson, "现有环几何", { optional: true });
@@ -351,17 +558,23 @@ const main = () => {
   const geoRings = polygonOf(geoZone) ?? [];
 
   const stepRefs = new Map();
+  const newStepPlans = [];
   const sharedEdges = new Map();
   const usage = buildUsageIndex(zoneSpecs);
+  const formalStepMap = buildFormalStepMap(zoneSpec);
   const geometryRings = [];
 
   (draft.rings ?? []).forEach((ring, ringIndex) => {
-    const refs = (ring.steps ?? []).flatMap((step) =>
+    const ringSteps = ring.steps ?? [];
+    const stepById = new Map(ringSteps.map((step) => [step.stepId, step]));
+    const refs = ringSteps.flatMap((step) =>
       (step.edgeRefs ?? []).map((ref) => ({ ...ref, stepId: step.stepId })),
     );
     refs.forEach((ref) => {
-      if (!stepRefs.has(ref.stepId)) stepRefs.set(ref.stepId, []);
-      stepRefs.get(ref.stepId).push({ edgeId: ref.edgeId, direction: ref.direction });
+      if (!stepById.get(ref.stepId)?.draftCreated) {
+        if (!stepRefs.has(ref.stepId)) stepRefs.set(ref.stepId, []);
+        stepRefs.get(ref.stepId).push({ edgeId: ref.edgeId, direction: ref.direction });
+      }
       const others = usage
         .get(ref.edgeId)
         ?.filter((entry) => entry.zoneId !== draft.zoneId) ?? [];
@@ -378,12 +591,20 @@ const main = () => {
       }
     });
 
-    const formalRing = (zoneSpec.rings ?? [])[ringIndex];
-    const exclusionStepIds = (formalRing?.steps ?? [])
-      .filter((step) => step.side === "排除")
+    ringSteps.forEach((step) => {
+      if (step.draftCreated) {
+        newStepPlans.push({ ringIndex, step });
+        return;
+      }
+      if (!stepRefs.has(step.stepId)) stepRefs.set(step.stepId, []);
+    });
+
+    const sideOf = (step) => step.side ?? formalStepMap.get(step.stepId)?.side ?? null;
+    const exclusionStepIds = ringSteps
+      .filter((step) => sideOf(step) === "排除")
       .map((step) => step.stepId);
-    const skipStepIds = (formalRing?.steps ?? [])
-      .filter((step) => ["说明", "排除"].includes(step.side))
+    const skipStepIds = ringSteps
+      .filter((step) => ["说明", "排除"].includes(sideOf(step)))
       .map((step) => step.stepId);
     const traversal = effectiveRingRefs(ring, edges, { skipStepIds, exclusionStepIds });
     if (!traversal.ok) {
@@ -486,6 +707,41 @@ const main = () => {
     });
   });
 
+  // 为草稿中新建的排除步骤分配稳定 ID（dry-run 只在克隆注册表上分配，不落盘）
+  const nextRegistry = JSON.parse(JSON.stringify(registry ?? {}));
+  if (!nextRegistry.counters) nextRegistry.counters = {};
+  ["zoneStep", "boundaryRuling"].forEach((key) => {
+    if (!Number.isInteger(nextRegistry.counters[key])) nextRegistry.counters[key] = 0;
+  });
+  if (!Array.isArray(nextRegistry.entries)) nextRegistry.entries = [];
+  const preparedNewSteps = newStepPlans.map(({ step }) => {
+    const [stepId] = allocateIds(nextRegistry, "zoneStep", 1);
+    const [rulingId] = allocateIds(nextRegistry, "boundaryRuling", 1);
+    addEntry(nextRegistry, { id: stepId, entityType: "zoneStep", createdAt: draft.updatedAt });
+    addEntry(nextRegistry, {
+      id: rulingId,
+      entityType: "boundaryRuling",
+      createdAt: draft.updatedAt,
+    });
+    return {
+      stepId,
+      rulingId,
+      text: step.text,
+      refs: (step.edgeRefs ?? []).map((ref) => ({
+        edgeId: ref.edgeId,
+        direction: ref.direction,
+      })),
+    };
+  });
+  preparedNewSteps.forEach((item) => {
+    if (item.refs.length === 0) {
+      warnings.push({
+        section: "import",
+        message: `新建排除步骤 ${item.stepId} 未绑定任何边`,
+      });
+    }
+  });
+
   const overridableErrors = errors.filter(isOverridableError);
   const hardErrors = errors.filter((error) => !isOverridableError(error));
 
@@ -498,6 +754,11 @@ const main = () => {
     write: options.write,
     force: options.force,
     stepsUpdated: stepRefs.size,
+    newSteps: preparedNewSteps.map((item) => ({
+      stepId: item.stepId,
+      rulingId: item.rulingId,
+      edgeRefCount: item.refs.length,
+    })),
     rings: geometryRings,
     sharedEdges: [...sharedEdges.entries()].map(([edgeId, usedBy]) => ({
       edgeId,
@@ -543,7 +804,17 @@ const main = () => {
   let patched;
   try {
     patched = patchZoneSpecsText(zoneSpecsText, draft.zoneId, stepRefs);
-    verifyPatched(zoneSpecsText, patched, draft.zoneId, stepRefs);
+    if (preparedNewSteps.length > 0) {
+      patched = insertNewExclusionSteps(patched, draft.zoneId, preparedNewSteps, draft);
+    }
+    verifyPatched(
+      zoneSpecsText,
+      patched,
+      draft.zoneId,
+      stepRefs,
+      preparedNewSteps,
+      draft,
+    );
   } catch (error) {
     console.error(`失败：${error.message}`);
     process.exit(2);
@@ -552,7 +823,11 @@ const main = () => {
   if (!options.write) {
     console.log(reportText);
     console.error(
-      `dry-run：将更新 ${stepRefs.size} 个步骤的 edgeRefs；未修改 ${options.zoneSpecs}${
+      `dry-run：将更新 ${stepRefs.size} 个步骤的 edgeRefs${
+        preparedNewSteps.length > 0
+          ? `，新增 ${preparedNewSteps.length} 个排除步骤`
+          : ""
+      }；未修改 ${options.zoneSpecs}${
         overridableErrors.length > 0
           ? `；已按 --force 忽略 ${overridableErrors.length} 个业务性错误`
           : ""
@@ -567,7 +842,14 @@ const main = () => {
   }
 
   try {
-    writeAtomic(resolve(options.zoneSpecs), patched);
+    if (preparedNewSteps.length > 0) {
+      writeAtomicPair([
+        { path: resolve(options.zoneSpecs), text: patched },
+        { path: resolve(options.registry), text: `${JSON.stringify(nextRegistry, null, 2)}\n` },
+      ]);
+    } else {
+      writeAtomic(resolve(options.zoneSpecs), patched);
+    }
     if (options.report) {
       const target = resolve(options.report);
       fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -580,9 +862,13 @@ const main = () => {
 
   console.log(reportText);
   console.error(
-    `已导入 ${draft.draftId}：更新 ${stepRefs.size} 个步骤的 edgeRefs；${
-      options.zoneSpecs
-    } 已原子替换${
+    `已导入 ${draft.draftId}：更新 ${stepRefs.size} 个步骤的 edgeRefs${
+      preparedNewSteps.length > 0
+        ? `，新增 ${preparedNewSteps.length} 个排除步骤（${preparedNewSteps
+            .map((item) => item.stepId)
+            .join("、")}）`
+        : ""
+    }；${options.zoneSpecs} 已原子替换${
       overridableErrors.length > 0
         ? `；已按 --force 忽略 ${overridableErrors.length} 个业务性错误`
         : ""

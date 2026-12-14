@@ -441,3 +441,61 @@ test("洞环带正确 appliesToRingId 且闭合时通过", () => {
   });
   assert.deepEqual(report.errors, []);
 });
+
+test("草稿新建的排除步骤可通过校验", () => {
+  const draft = draftOf({
+    rings: [
+      ring([
+        { stepId: "zs_0000001", edgeRefs: [{ edgeId: "be_0000001", direction: "forward" }] },
+        {
+          stepId: "zs_0000002",
+          edgeRefs: [
+            { edgeId: "be_0000002", direction: "forward" },
+            { edgeId: "be_0000003", direction: "forward" },
+          ],
+        },
+        {
+          stepId: "zs_new_1",
+          draftCreated: true,
+          side: "排除",
+          text: "排除区域 1（编辑器新建）",
+          sourceType: "boundaryRuling",
+          rulingIds: [],
+          edgeRefs: [
+            { edgeId: "be_0000004", direction: "forward" },
+            { edgeId: "be_0000005", direction: "forward" },
+            { edgeId: "be_0000006", direction: "forward" },
+          ],
+        },
+      ]),
+    ],
+  });
+  assert.deepEqual(run(draft).errors, []);
+});
+
+test("草稿新建步骤只能是排除步骤", () => {
+  const draft = draftOf({
+    rings: [
+      ring([
+        { stepId: "zs_0000001", edgeRefs: [{ edgeId: "be_0000001", direction: "forward" }] },
+        {
+          stepId: "zs_0000002",
+          edgeRefs: [
+            { edgeId: "be_0000002", direction: "forward" },
+            { edgeId: "be_0000003", direction: "forward" },
+          ],
+        },
+        {
+          stepId: "zs_new_1",
+          draftCreated: true,
+          side: "东",
+          text: "错误的新建步骤",
+          sourceType: "officialText",
+          rulingIds: [],
+          edgeRefs: [],
+        },
+      ]),
+    ],
+  });
+  assert.match(messages(run(draft)).join("\n"), /只能是排除/);
+});

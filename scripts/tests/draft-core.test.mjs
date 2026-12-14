@@ -5,6 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
+  addExclusionStep,
   buildUsageIndex,
   buildZoneEdgeChains,
   clearRing,
@@ -25,6 +26,7 @@ import {
   nodeMapOf,
   planRingOrientation,
   redo,
+  removeDraftStep,
   reverseEdge,
   reverseStep,
   ringDiagnostics,
@@ -1049,4 +1051,58 @@ test("排除步骤可选：空排除通过校验，绑边后必须闭合", () =>
     ),
     JSON.stringify(partial.errors),
   );
+});
+
+test("新建排除步骤：addExclusionStep 追加 draftCreated 步骤并可绑定边", () => {
+  const state = createEditorState({
+    zoneSpec: mockZoneSpec(),
+    draftId: "draft_zone_900_20261117_01",
+    date: "2026-11-17",
+  });
+  const added = addExclusionStep(state, {
+    ringIndex: 0,
+    decidedBy: "测试",
+    decidedAt: "2026-11-17",
+  });
+  assert.equal(added.ok, true, added.error);
+  const stepId = added.stepId;
+  const step = state.rings[0].steps.find((item) => item.stepId === stepId);
+  assert.ok(step?.draftCreated);
+  assert.equal(step.side, "排除");
+  assert.equal(state.stepSides[stepId], "排除");
+
+  const bound = selectEdge(state, { edges, nodes }, {
+    ringIndex: 0,
+    stepId,
+    edgeId: "be_0000001",
+    decidedBy: "测试",
+    decidedAt: "2026-11-17",
+  });
+  assert.equal(bound.ok, true, bound.error);
+
+  const parsed = JSON.parse(serializeDraft(draftFromState(state)));
+  const serializedStep = parsed.rings[0].steps.find((item) => item.stepId === stepId);
+  assert.equal(serializedStep.draftCreated, true);
+  assert.equal(serializedStep.side, "排除");
+  assert.ok(Array.isArray(serializedStep.rulingIds));
+  assert.deepEqual(serializedStep.edgeRefs, [
+    { edgeId: "be_0000001", direction: "forward" },
+  ]);
+});
+
+test("removeDraftStep：整步移除新建的排除步骤", () => {
+  const state = createEditorState({
+    zoneSpec: mockZoneSpec(),
+    draftId: "draft_zone_900_20261117_01",
+    date: "2026-11-17",
+  });
+  const added = addExclusionStep(state, { ringIndex: 0, decidedAt: "2026-11-17" });
+  const removed = removeDraftStep(state, {
+    ringIndex: 0,
+    stepId: added.stepId,
+    decidedAt: "2026-11-17",
+  });
+  assert.equal(removed.ok, true, removed.error);
+  assert.equal(state.rings[0].steps.some((item) => item.stepId === added.stepId), false);
+  assert.equal(state.stepSides[added.stepId], undefined);
 });
