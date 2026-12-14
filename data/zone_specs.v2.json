@@ -465,7 +465,7 @@
                 { "edgeId": "be_0000224", "direction": "forward" },
                 { "edgeId": "be_0000225", "direction": "forward" },
                 { "edgeId": "be_0000967", "direction": "forward" },
-                { "edgeId": "be_0000968", "direction": "forward" },
+                { "edgeId": "be_0001004", "direction": "forward" }, { "edgeId": "be_0001005", "direction": "forward" },
                 { "edgeId": "be_0000745", "direction": "forward" }
               ]
             },
@@ -1989,7 +1989,11 @@
               "rulingIds": [],
               "edgeRefs": [
                 {
-                  "edgeId": "be_0000968",
+                  "edgeId": "be_0001004",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0001005",
                   "direction": "forward"
                 },
                 {
