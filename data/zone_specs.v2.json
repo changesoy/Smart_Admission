@@ -2622,7 +2622,9 @@
               "text": "东界：自迎暄大街与唐王河交界处起",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000158", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000133",
@@ -2630,7 +2632,12 @@
               "text": "沿唐王河向北、接岱宗大街、沿岱宗大街向西、至岱道庵路向北、与擂鼓石大街交界处止",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000186", "direction": "reverse" },
+                { "edgeId": "be_0000846", "direction": "reverse" },
+                { "edgeId": "be_0000845", "direction": "reverse" },
+                { "edgeId": "be_0000841", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000134",
@@ -2638,7 +2645,9 @@
               "text": "西界：自擂鼓石大街与虎山东路交界处起",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000417", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000135",
@@ -2646,7 +2655,10 @@
               "text": "沿虎山东路向南、过岱宗大街、经三角花园岱东市场、接迎春路、接复退军人精神病院至梳洗河东岸",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000347", "direction": "forward" },
+                { "edgeId": "be_0000188", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000136",
@@ -2654,7 +2666,9 @@
               "text": "并沿梳洗河东岸向南至与迎暄大街交界处止",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000346", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000137",
@@ -2662,7 +2676,9 @@
               "text": "南界：自迎暄大街与梳洗河东岸交界处起",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000178", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000138",
@@ -2670,7 +2686,11 @@
               "text": "沿迎暄大街向东、至与唐王河交界处止",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000181", "direction": "reverse" },
+                { "edgeId": "be_0000180", "direction": "reverse" },
+                { "edgeId": "be_0000179", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000139",
@@ -2678,7 +2698,9 @@
               "text": "北界：自岱道庵路与擂鼓石大街交界处起",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000372", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000140",
@@ -2686,7 +2708,9 @@
               "text": "沿擂鼓石大街向西至与虎山东路交界处止",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000211", "direction": "forward" }
+              ]
             }
           ]
         }
@@ -2766,7 +2790,11 @@
               "text": "北至艾洼小区",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000990", "direction": "forward" },
+                { "edgeId": "be_0000991", "direction": "forward" },
+                { "edgeId": "be_0000967", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000146",
@@ -2774,7 +2802,17 @@
               "text": "南至北上高大街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000285", "direction": "forward" },
+                { "edgeId": "be_0000286", "direction": "forward" },
+                { "edgeId": "be_0000287", "direction": "forward" },
+                { "edgeId": "be_0000288", "direction": "forward" },
+                { "edgeId": "be_0000289", "direction": "forward" },
+                { "edgeId": "be_0000811", "direction": "reverse" },
+                { "edgeId": "be_0000808", "direction": "forward" },
+                { "edgeId": "be_0000809", "direction": "forward" },
+                { "edgeId": "be_0000761", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000147",
@@ -2782,7 +2820,11 @@
               "text": "东至明堂路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000978", "direction": "forward" },
+                { "edgeId": "be_0000979", "direction": "forward" },
+                { "edgeId": "be_0000980", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000148",
@@ -2790,7 +2832,9 @@
               "text": "西至岱道庵路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000374", "direction": "reverse" }
+              ]
             }
           ]
         }
@@ -3068,7 +3112,26 @@
       "policyIds": [
         "policy_2025_001"
       ],
-      "boundaryRulings": [],
+      "boundaryRulings": [
+        {
+          "rulingId": "br_000014",
+          "edge": "排除",
+          "original": "原文未提及排除其他学区",
+          "adopted": "排除区域 1（编辑器新建）",
+          "geometryRefs": {
+            "featureIds": [],
+            "edgeIds": []
+          },
+          "reason": "用户 于 2026-12-14 在边界编辑器中新增排除区域，边界由人工点选边后闭合。",
+          "decidedAt": "2026-12-14",
+          "decider": "用户",
+          "lifecycle": "active",
+          "supersedes": [],
+          "supersededBy": [],
+          "createdAt": "2026-12-14",
+          "retiredAt": null
+        }
+      ],
       "rings": [
         {
           "ringId": "zr_000020",
@@ -3080,7 +3143,11 @@
               "text": "东至博阳路（含博阳路东西张庄村、西张店村）",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000655", "direction": "forward" },
+                { "edgeId": "be_0000656", "direction": "forward" },
+                { "edgeId": "be_0000774", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000158",
@@ -3088,7 +3155,11 @@
               "text": "北至谢过城街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000763", "direction": "reverse" },
+                { "edgeId": "be_0000762", "direction": "reverse" },
+                { "edgeId": "be_0000761", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000159",
@@ -3096,7 +3167,12 @@
               "text": "西至天烛峰路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000771", "direction": "forward" },
+                { "edgeId": "be_0000377", "direction": "forward" },
+                { "edgeId": "be_0000378", "direction": "forward" },
+                { "edgeId": "be_0000907", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000160",
@@ -3104,7 +3180,38 @@
               "text": "南至东岳大街东段",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000909", "direction": "forward" },
+                { "edgeId": "be_0000804", "direction": "reverse" },
+                { "edgeId": "be_0000798", "direction": "reverse" }
+              ]
+            },
+            {
+              "stepId": "zs_0000322",
+              "side": "排除",
+              "text": "排除区域 1（编辑器新建）",
+              "sourceType": "boundaryRuling",
+              "rulingIds": [
+                "br_000014"
+              ],
+              "edgeRefs": [
+                {
+                  "edgeId": "be_0000291",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000772",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000761",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000771",
+                  "direction": "forward"
+                }
+              ]
             }
           ]
         }
@@ -3400,7 +3507,11 @@
               "text": "西至：渿河东路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000361", "direction": "reverse" },
+                { "edgeId": "be_0000360", "direction": "reverse" },
+                { "edgeId": "be_0000206", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000177",
@@ -3408,7 +3519,13 @@
               "text": "北至：金山西街沿线－金山西街－擂鼓石大街－金山东巷（路东）－金山东街－红门路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000207", "direction": "forward" },
+                { "edgeId": "be_0000312", "direction": "forward" },
+                { "edgeId": "be_0000223", "direction": "forward" },
+                { "edgeId": "be_0000975", "direction": "forward" },
+                { "edgeId": "be_0000976", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000178",
@@ -3416,7 +3533,13 @@
               "text": "东至：环山路－虎山路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000835", "direction": "forward" },
+                { "edgeId": "be_0001001", "direction": "forward" },
+                { "edgeId": "be_0001002", "direction": "forward" },
+                { "edgeId": "be_0000341", "direction": "forward" },
+                { "edgeId": "be_0000342", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000179",
@@ -3424,7 +3547,19 @@
               "text": "南至：岱庙北街－仰圣街（路西）－东岳大街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000191", "direction": "reverse" },
+                { "edgeId": "be_0000334", "direction": "forward" },
+                { "edgeId": "be_0000175", "direction": "reverse" },
+                { "edgeId": "be_0000413", "direction": "forward" },
+                { "edgeId": "be_0000416", "direction": "reverse" },
+                { "edgeId": "be_0000657", "direction": "reverse" },
+                { "edgeId": "be_0000653", "direction": "forward" },
+                { "edgeId": "be_0000992", "direction": "forward" },
+                { "edgeId": "be_0000993", "direction": "forward" },
+                { "edgeId": "be_0000435", "direction": "forward" },
+                { "edgeId": "be_0000436", "direction": "forward" }
+              ]
             }
           ]
         }
@@ -3452,7 +3587,17 @@
               "text": "西界：自虎山路与迎暄大街交界处起，沿虎山路向北，过岱宗大街、擂鼓石大街，至环山路交界处止",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000975", "direction": "forward" },
+                { "edgeId": "be_0000976", "direction": "forward" },
+                { "edgeId": "be_0000835", "direction": "forward" },
+                { "edgeId": "be_0001001", "direction": "forward" },
+                { "edgeId": "be_0001002", "direction": "forward" },
+                { "edgeId": "be_0000341", "direction": "forward" },
+                { "edgeId": "be_0000342", "direction": "forward" },
+                { "edgeId": "be_0000191", "direction": "reverse" },
+                { "edgeId": "be_0000334", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000181",
@@ -3468,7 +3613,10 @@
               "text": "南界：自虎山路与迎暄大街交界处起，沿迎暄大街向东至梳洗河西岸交界处止",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000176", "direction": "forward" },
+                { "edgeId": "be_0000177", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000183",
@@ -3476,7 +3624,13 @@
               "text": "东界：自梳洗河西岸与迎暄大街交界处起，沿梳洗河西岸向北至优抚医院，接迎春路向西北、到虎山东路交界处，沿虎山东路向北至与环山路交界处止",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000346", "direction": "forward" },
+                { "edgeId": "be_0000347", "direction": "forward" },
+                { "edgeId": "be_0000188", "direction": "reverse" },
+                { "edgeId": "be_0000417", "direction": "forward" },
+                { "edgeId": "be_0000418", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000184",
@@ -3484,7 +3638,9 @@
               "text": "北界：自梳洗河东岸与环山路交界处起，沿环山路向东，至与虎山东路交界处止",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000224", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000185",
@@ -3520,7 +3676,9 @@
               "text": "东界：自虎山路与财源大街交界处起",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000175", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000187",
@@ -3528,7 +3686,10 @@
               "text": "沿虎山路向北至虎山路与法院街交界处",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000336", "direction": "reverse" },
+                { "edgeId": "be_0000335", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000188",
@@ -3536,7 +3697,9 @@
               "text": "南界：自虎山路与财源大街交界处起",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000411", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000189",
@@ -3544,7 +3707,9 @@
               "text": "沿财源大街向西至青年路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000412", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000190",
@@ -3552,7 +3717,9 @@
               "text": "西界：自财源大街与青年路交界处起",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000350", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000191",
@@ -3560,7 +3727,10 @@
               "text": "沿青年路向北至青年路与白玉堂街交界处",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000104", "direction": "forward" },
+                { "edgeId": "be_0000902", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000192",
@@ -3568,7 +3738,9 @@
               "text": "北界：自虎山路与法院街交界处起",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000435", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000193",
@@ -3576,7 +3748,9 @@
               "text": "向西沿法院街—文化街（内部街巷，与法院街首尾相连）至仰圣街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000993", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000194",
@@ -3584,7 +3758,13 @@
               "text": "沿岱庙南墙向西经白玉堂街至青年路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000413", "direction": "forward" },
+                { "edgeId": "be_0000416", "direction": "reverse" },
+                { "edgeId": "be_0000657", "direction": "reverse" },
+                { "edgeId": "be_0000653", "direction": "forward" },
+                { "edgeId": "be_0000992", "direction": "forward" }
+              ]
             }
           ]
         }
@@ -3612,7 +3792,9 @@
               "text": "梳洗河以西",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000119", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000196",
@@ -3620,7 +3802,9 @@
               "text": "灵山大街以南",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000242", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000197",
@@ -3628,7 +3812,9 @@
               "text": "温泉路以东",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000325", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000198",
@@ -3636,7 +3822,9 @@
               "text": "南湖大街以北区域",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000120", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000199",
@@ -3644,7 +3832,9 @@
               "text": "南湖大街以南",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000969", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000200",
@@ -3652,7 +3842,9 @@
               "text": "梳洗河以西",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000121", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000201",
@@ -3660,7 +3852,9 @@
               "text": "惠丰园西小路以东",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000989", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000202",
@@ -3668,7 +3862,10 @@
               "text": "辛泰铁路以北区域",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000097", "direction": "forward" },
+                { "edgeId": "be_0000955", "direction": "forward" }
+              ]
             }
           ]
         }
@@ -3921,7 +4118,11 @@
               "text": "财源大街以南",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000409", "direction": "reverse" },
+                { "edgeId": "be_0000578", "direction": "reverse" },
+                { "edgeId": "be_0000615", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000214",
@@ -3929,7 +4130,11 @@
               "text": "龙潭路以西",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000614", "direction": "forward" },
+                { "edgeId": "be_0000684", "direction": "forward" },
+                { "edgeId": "be_0000304", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000215",
@@ -3937,7 +4142,9 @@
               "text": "下河桥以东",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000106", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000216",
@@ -3945,7 +4152,11 @@
               "text": "灵山大街以北",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000233", "direction": "forward" },
+                { "edgeId": "be_0000234", "direction": "forward" },
+                { "edgeId": "be_0000235", "direction": "forward" }
+              ]
             }
           ]
         }
@@ -3973,7 +4184,9 @@
               "text": "东至荣疗东路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000622", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000218",
@@ -3981,7 +4194,9 @@
               "text": "西至长城路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000912", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000219",
@@ -3989,7 +4204,13 @@
               "text": "北至东岳大街南侧泰肥铁路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000618", "direction": "forward" },
+                { "edgeId": "be_0000828", "direction": "forward" },
+                { "edgeId": "be_0000829", "direction": "forward" },
+                { "edgeId": "be_0000611", "direction": "forward" },
+                { "edgeId": "be_0000612", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000220",
@@ -3997,7 +4218,12 @@
               "text": "南至泰山大街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000253", "direction": "reverse" },
+                { "edgeId": "be_0000252", "direction": "reverse" },
+                { "edgeId": "be_0000504", "direction": "reverse" },
+                { "edgeId": "be_0000621", "direction": "reverse" }
+              ]
             }
           ]
         }
@@ -4273,7 +4499,26 @@
       "policyIds": [
         "policy_2025_001"
       ],
-      "boundaryRulings": [],
+      "boundaryRulings": [
+        {
+          "rulingId": "br_000015",
+          "edge": "排除",
+          "original": "原文未提及排除其他学区",
+          "adopted": "排除区域 1（编辑器新建）",
+          "geometryRefs": {
+            "featureIds": [],
+            "edgeIds": []
+          },
+          "reason": "用户 于 2026-12-14 在边界编辑器中新增排除区域，边界由人工点选边后闭合。",
+          "decidedAt": "2026-12-14",
+          "decider": "用户",
+          "lifecycle": "active",
+          "supersedes": [],
+          "supersededBy": [],
+          "createdAt": "2026-12-14",
+          "retiredAt": null
+        }
+      ],
       "rings": [
         {
           "ringId": "zr_000034",
@@ -4286,18 +4531,9 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000270",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000348",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000349",
-                  "direction": "forward"
-                }
+                { "edgeId": "be_0000270", "direction": "reverse" },
+                { "edgeId": "be_0000348", "direction": "forward" },
+                { "edgeId": "be_0000349", "direction": "forward" }
               ]
             },
             {
@@ -4307,22 +4543,10 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000411",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000412",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000336",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000284",
-                  "direction": "reverse"
-                }
+                { "edgeId": "be_0000411", "direction": "forward" },
+                { "edgeId": "be_0000412", "direction": "forward" },
+                { "edgeId": "be_0000336", "direction": "reverse" },
+                { "edgeId": "be_0000284", "direction": "reverse" }
               ]
             },
             {
@@ -4332,34 +4556,13 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000097",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000955",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000956",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000898",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000817",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000099",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000108",
-                  "direction": "reverse"
-                }
+                { "edgeId": "be_0000097", "direction": "forward" },
+                { "edgeId": "be_0000955", "direction": "forward" },
+                { "edgeId": "be_0000956", "direction": "forward" },
+                { "edgeId": "be_0000898", "direction": "forward" },
+                { "edgeId": "be_0000817", "direction": "forward" },
+                { "edgeId": "be_0000099", "direction": "forward" },
+                { "edgeId": "be_0000108", "direction": "reverse" }
               ]
             },
             {
@@ -4369,26 +4572,25 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000116",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000860",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000859",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000241",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000242",
-                  "direction": "forward"
-                },
+                { "edgeId": "be_0000116", "direction": "forward" },
+                { "edgeId": "be_0000860", "direction": "reverse" },
+                { "edgeId": "be_0000859", "direction": "reverse" },
+                { "edgeId": "be_0000241", "direction": "forward" },
+                { "edgeId": "be_0000242", "direction": "forward" },
+                { "edgeId": "be_0000119", "direction": "forward" },
+                { "edgeId": "be_0000120", "direction": "forward" },
+                { "edgeId": "be_0000121", "direction": "forward" }
+              ]
+            },
+            {
+              "stepId": "zs_0000323",
+              "side": "排除",
+              "text": "排除区域 1（编辑器新建）",
+              "sourceType": "boundaryRuling",
+              "rulingIds": [
+                "br_000015"
+              ],
+              "edgeRefs": [
                 {
                   "edgeId": "be_0000119",
                   "direction": "forward"
@@ -4399,6 +4601,30 @@
                 },
                 {
                   "edgeId": "be_0000121",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000097",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000955",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000989",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000969",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000325",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000242",
                   "direction": "forward"
                 }
               ]
@@ -4517,7 +4743,10 @@
               "text": "南关辛泰铁路以南",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000817", "direction": "forward" },
+                { "edgeId": "be_0000099", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000242",
@@ -4525,7 +4754,10 @@
               "text": "渿河以东",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000109", "direction": "forward" },
+                { "edgeId": "be_0000110", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000243",
@@ -4533,7 +4765,10 @@
               "text": "博城路（原泰良路）以西",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000824", "direction": "reverse" },
+                { "edgeId": "be_0000823", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000244",
@@ -4541,7 +4776,11 @@
               "text": "泮河以北",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000151", "direction": "forward" },
+                { "edgeId": "be_0000838", "direction": "forward" },
+                { "edgeId": "be_0000884", "direction": "forward" }
+              ]
             }
           ]
         }
@@ -4677,7 +4916,11 @@
               "text": "西至龙潭路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000592", "direction": "forward" },
+                { "edgeId": "be_0000593", "direction": "forward" },
+                { "edgeId": "be_0000299", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000250",
@@ -4685,7 +4928,12 @@
               "text": "南至文化路－渿河西路（以西）－擂鼓石大街－金山东巷沿线",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000294", "direction": "reverse" },
+                { "edgeId": "be_0000360", "direction": "reverse" },
+                { "edgeId": "be_0000206", "direction": "forward" },
+                { "edgeId": "be_0000207", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000251",
@@ -4693,7 +4941,9 @@
               "text": "东至红门路－罗汉崖路沿线",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000312", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000252",
@@ -4701,7 +4951,10 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000222", "direction": "reverse" },
+                { "edgeId": "be_0000221", "direction": "reverse" }
+              ]
             }
           ]
         }
@@ -4729,7 +4982,11 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000299", "direction": "forward" },
+                { "edgeId": "be_0000294", "direction": "reverse" },
+                { "edgeId": "be_0000361", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000254",
@@ -4737,7 +4994,10 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000203", "direction": "forward" },
+                { "edgeId": "be_0000204", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000255",
@@ -4745,7 +5005,9 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000357", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000256",
@@ -4753,7 +5015,14 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000198", "direction": "forward" },
+                { "edgeId": "be_0000603", "direction": "forward" },
+                { "edgeId": "be_0000607", "direction": "forward" },
+                { "edgeId": "be_0000355", "direction": "forward" },
+                { "edgeId": "be_0000628", "direction": "reverse" },
+                { "edgeId": "be_0000654", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000257",
@@ -5061,7 +5330,11 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000372", "direction": "forward" },
+                { "edgeId": "be_0000211", "direction": "reverse" },
+                { "edgeId": "be_0000418", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000276",
@@ -5069,7 +5342,12 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000225", "direction": "forward" },
+                { "edgeId": "be_0000374", "direction": "reverse" },
+                { "edgeId": "be_0000285", "direction": "forward" },
+                { "edgeId": "be_0000286", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000277",
@@ -5077,7 +5355,11 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000154", "direction": "forward" },
+                { "edgeId": "be_0000155", "direction": "forward" },
+                { "edgeId": "be_0000156", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000278",
@@ -5085,7 +5367,12 @@
               "text": "",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000840", "direction": "forward" },
+                { "edgeId": "be_0000845", "direction": "forward" },
+                { "edgeId": "be_0000846", "direction": "forward" },
+                { "edgeId": "be_0000186", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000279",
@@ -5185,7 +5472,9 @@
               "text": "东至明堂路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000772", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000289",
@@ -5193,7 +5482,9 @@
               "text": "西至双龙河",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000811", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000290",
@@ -5201,7 +5492,11 @@
               "text": "北至谢过城街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000761", "direction": "reverse" },
+                { "edgeId": "be_0000809", "direction": "reverse" },
+                { "edgeId": "be_0000808", "direction": "reverse" }
+              ]
             },
             {
               "stepId": "zs_0000291",
@@ -5209,7 +5504,10 @@
               "text": "南至繁荣大街（推测为北上高大街）",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000290", "direction": "forward" },
+                { "edgeId": "be_0000291", "direction": "forward" }
+              ]
             }
           ]
         }
@@ -5357,7 +5655,9 @@
               "text": "东至迎胜路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000867", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000297",
@@ -5365,7 +5665,10 @@
               "text": "西至堰东路",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000934", "direction": "forward" },
+                { "edgeId": "be_0000935", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000298",
@@ -5373,7 +5676,10 @@
               "text": "南至大白峪社区南界",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000782", "direction": "forward" },
+                { "edgeId": "be_0000406", "direction": "forward" }
+              ]
             },
             {
               "stepId": "zs_0000299",
@@ -5381,7 +5687,10 @@
               "text": "北至岱阳大街",
               "sourceType": "officialText",
               "rulingIds": [],
-              "edgeRefs": []
+              "edgeRefs": [
+                { "edgeId": "be_0000947", "direction": "forward" },
+                { "edgeId": "be_0000879", "direction": "forward" }
+              ]
             }
           ]
         }
@@ -5410,18 +5719,8 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000274",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000852",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000851",
-                  "direction": "reverse"
-                }
+                { "edgeId": "be_0000852", "direction": "reverse" },
+                { "edgeId": "be_0000851", "direction": "reverse" }
               ]
             },
             {
@@ -5431,14 +5730,8 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000483",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000895",
-                  "direction": "forward"
-                }
+                { "edgeId": "be_0000483", "direction": "forward" },
+                { "edgeId": "be_0000895", "direction": "forward" }
               ]
             },
             {
@@ -5448,18 +5741,9 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000854",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000853",
-                  "direction": "reverse"
-                },
-                {
-                  "edgeId": "be_0000306",
-                  "direction": "reverse"
-                }
+                { "edgeId": "be_0000854", "direction": "reverse" },
+                { "edgeId": "be_0000853", "direction": "reverse" },
+                { "edgeId": "be_0000306", "direction": "reverse" }
               ]
             },
             {
@@ -5469,18 +5753,10 @@
               "sourceType": "officialText",
               "rulingIds": [],
               "edgeRefs": [
-                {
-                  "edgeId": "be_0000892",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000480",
-                  "direction": "forward"
-                },
-                {
-                  "edgeId": "be_0000259",
-                  "direction": "forward"
-                }
+                { "edgeId": "be_0000892", "direction": "forward" },
+                { "edgeId": "be_0000480", "direction": "forward" },
+                { "edgeId": "be_0000110", "direction": "forward" },
+                { "edgeId": "be_0000151", "direction": "forward" }
               ]
             }
           ]
