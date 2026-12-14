@@ -5,7 +5,7 @@
     {
       "key": "dangling:bf_000001:0:end",
       "type": "端点落空",
-      "detail": "端点距最近要素 明堂路 1656.6m"
+      "detail": "端点距最近要素 泰前中学北界 15.9m"
     },
     {
       "key": "dangling:bf_000002:0:end",
@@ -15,7 +15,7 @@
     {
       "key": "dangling:bf_000003:0:end",
       "type": "端点落空",
-      "detail": "端点距最近要素 碧霞大街 2867.5m"
+      "detail": "端点距最近要素 泰山区界 1183.4m"
     },
     {
       "key": "dangling:bf_000004:0:start",
@@ -35,22 +35,22 @@
     {
       "key": "dangling:bf_000005:0:start",
       "type": "端点落空",
-      "detail": "端点距最近要素 谢过城街 26039.3m"
+      "detail": "端点距最近要素 泰山区界 21442.5m"
     },
     {
       "key": "dangling:bf_000006:0:start",
       "type": "端点落空",
-      "detail": "端点距最近要素 双龙河 4187.3m"
+      "detail": "端点距最近要素 泰山区界 296.2m"
     },
     {
       "key": "dangling:bf_000008:0:start",
       "type": "端点落空",
-      "detail": "端点距最近要素 罗汉崖路 1678.7m"
+      "detail": "端点距最近要素 泰前中学北界 1226.4m"
     },
     {
       "key": "dangling:bf_000010:0:start",
       "type": "端点落空",
-      "detail": "端点距最近要素 明堂路 1323m"
+      "detail": "端点距最近要素 泰前中学北界 855.8m"
     },
     {
       "key": "dangling:bf_000010:0:end",
@@ -58,14 +58,9 @@
       "detail": "端点距最近要素 辛泰铁路 35m"
     },
     {
-      "key": "dangling:bf_000011:0:start",
-      "type": "端点落空",
-      "detail": "端点距最近要素 泮河大街 429.8m"
-    },
-    {
       "key": "dangling:bf_000011:0:end",
       "type": "端点落空",
-      "detail": "端点距最近要素 明堂河 2260.3m"
+      "detail": "端点距最近要素 泰山区界 107.6m"
     },
     {
       "key": "dangling:bf_000013:0:start",
@@ -88,11 +83,6 @@
       "detail": "端点距最近要素 桃花源路 5588.9m"
     },
     {
-      "key": "dangling:bf_000021:0:start",
-      "type": "端点落空",
-      "detail": "端点距最近要素 京沪铁路 599.5m"
-    },
-    {
       "key": "dangling:bf_000025:0:end",
       "type": "端点落空",
       "detail": "端点距最近要素 长城路 1898.7m"
@@ -110,7 +100,7 @@
     {
       "key": "dangling:bf_000041:0:end",
       "type": "端点落空",
-      "detail": "端点距最近要素 芝田河 1012.2m"
+      "detail": "端点距最近要素 泰前中学北界 7.6m"
     },
     {
       "key": "dangling:bf_000042:0:start",
@@ -135,12 +125,12 @@
     {
       "key": "dangling:bf_000076:0:start",
       "type": "端点落空",
-      "detail": "端点距最近要素 大官庄街 427.8m"
+      "detail": "端点距最近要素 泰山区界 71.6m"
     },
     {
       "key": "dangling:bf_000077:0:start",
       "type": "端点落空",
-      "detail": "端点距最近要素 梅山东路 675.6m"
+      "detail": "端点距最近要素 泰山区界 76.5m"
     },
     {
       "key": "dangling:bf_000078:0:start",

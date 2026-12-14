@@ -267,7 +267,10 @@ export function buildNetwork(
           perRoad.set(s.roadIdx, { s, near });
         }
         if (!perRoad.size) continue;
+        // 同一端点只吸附到最近的要素，避免多条近邻线生成不同坐标的吸附节点互相覆盖端点
+        const minimumGap = Math.min(...[...perRoad.values()].map((item) => item.near.dist));
         for (const [otherRoadIdx, { s, near }] of perRoad) {
+          if (near.dist > minimumGap + 0.01) continue;
           const footXY = near.foot;
           const footLL = proj.toLonLat(footXY).map(round7);
           // 节点坐标取"端点 + 已取整垂足"的中点：垂足取整后即成为该路顶点，

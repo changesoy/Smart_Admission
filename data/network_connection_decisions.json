@@ -8,30 +8,12 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 265
+          "vertexIndex": 267
         },
         {
           "featureId": "bf_000013",
           "partIndex": 0,
           "vertexIndex": 14
-        }
-      ],
-      "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
-    },
-    {
-      "decisionId": "ncd_000002",
-      "connectionType": "connected",
-      "placements": [
-        {
-          "featureId": "bf_000013",
-          "partIndex": 0,
-          "vertexIndex": 120
-        },
-        {
-          "featureId": "bf_000027",
-          "partIndex": 0,
-          "vertexIndex": 0
         }
       ],
       "rulingIds": [],
@@ -44,12 +26,12 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 187
+          "vertexIndex": 189
         },
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 21
+          "vertexIndex": 23
         }
       ],
       "rulingIds": [],
@@ -62,12 +44,12 @@
         {
           "featureId": "bf_000018",
           "partIndex": 0,
-          "vertexIndex": 53
+          "vertexIndex": 54
         },
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 28
+          "vertexIndex": 30
         }
       ],
       "rulingIds": [],
@@ -85,7 +67,7 @@
         {
           "featureId": "bf_000050",
           "partIndex": 0,
-          "vertexIndex": 2
+          "vertexIndex": 3
         }
       ],
       "rulingIds": [],
@@ -103,7 +85,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 46
+          "vertexIndex": 48
         }
       ],
       "rulingIds": [],
@@ -121,7 +103,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 54
+          "vertexIndex": 56
         }
       ],
       "rulingIds": [],
@@ -152,7 +134,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 137
+          "vertexIndex": 138
         },
         {
           "featureId": "bf_000053",
@@ -170,7 +152,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 123
+          "vertexIndex": 124
         },
         {
           "featureId": "bf_000053",
@@ -188,7 +170,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 171
+          "vertexIndex": 172
         },
         {
           "featureId": "bf_000052",
@@ -206,7 +188,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 145
+          "vertexIndex": 146
         },
         {
           "featureId": "bf_000052",
@@ -278,7 +260,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 66
+          "vertexIndex": 67
         },
         {
           "featureId": "bf_000052",
@@ -296,7 +278,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 81
+          "vertexIndex": 84
         },
         {
           "featureId": "bf_000045",
@@ -314,7 +296,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 154
+          "vertexIndex": 155
         },
         {
           "featureId": "bf_000044",
@@ -404,7 +386,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 171
+          "vertexIndex": 172
         },
         {
           "featureId": "bf_000032",
@@ -476,7 +458,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 176
+          "vertexIndex": 177
         },
         {
           "featureId": "bf_000025",
@@ -499,7 +481,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 179
+          "vertexIndex": 180
         }
       ],
       "rulingIds": [],
@@ -553,7 +535,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 146
+          "vertexIndex": 147
         },
         {
           "featureId": "bf_000025",
@@ -589,7 +571,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 95
+          "vertexIndex": 98
         },
         {
           "featureId": "bf_000025",
@@ -666,7 +648,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 182
+          "vertexIndex": 183
         },
         {
           "featureId": "bf_000025",
@@ -684,7 +666,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 101
+          "vertexIndex": 102
         },
         {
           "featureId": "bf_000045",
@@ -707,7 +689,7 @@
         {
           "featureId": "bf_000044",
           "partIndex": 0,
-          "vertexIndex": 55
+          "vertexIndex": 57
         }
       ],
       "rulingIds": [],
@@ -756,7 +738,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 214
+          "vertexIndex": 215
         },
         {
           "featureId": "bf_000025",
@@ -774,7 +756,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 118
+          "vertexIndex": 119
         },
         {
           "featureId": "bf_000011",
@@ -792,12 +774,12 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 119
+          "vertexIndex": 120
         },
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 223
+          "vertexIndex": 224
         }
       ],
       "rulingIds": [],
@@ -828,7 +810,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 188
+          "vertexIndex": 189
         },
         {
           "featureId": "bf_000036",
@@ -882,12 +864,12 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 136
+          "vertexIndex": 137
         },
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 110
+          "vertexIndex": 113
         }
       ],
       "rulingIds": [],
@@ -900,7 +882,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 113
+          "vertexIndex": 116
         },
         {
           "featureId": "bf_000036",
@@ -1041,7 +1023,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 269
+          "vertexIndex": 270
         }
       ],
       "rulingIds": [],
@@ -1059,7 +1041,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 195
+          "vertexIndex": 196
         }
       ],
       "rulingIds": [],
@@ -1077,7 +1059,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 127
+          "vertexIndex": 130
         }
       ],
       "rulingIds": [],
@@ -1126,7 +1108,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 227
+          "vertexIndex": 228
         },
         {
           "featureId": "bf_000026",
@@ -1144,7 +1126,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 183
+          "vertexIndex": 184
         },
         {
           "featureId": "bf_000006",
@@ -1162,7 +1144,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 198
+          "vertexIndex": 199
         },
         {
           "featureId": "bf_000031",
@@ -1198,7 +1180,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 139
+          "vertexIndex": 142
         },
         {
           "featureId": "bf_000031",
@@ -1324,7 +1306,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 302
+          "vertexIndex": 303
         },
         {
           "featureId": "bf_000021",
@@ -1342,7 +1324,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 202
+          "vertexIndex": 203
         },
         {
           "featureId": "bf_000038",
@@ -1360,7 +1342,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 248
+          "vertexIndex": 249
         },
         {
           "featureId": "bf_000029",
@@ -1432,7 +1414,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 144
+          "vertexIndex": 147
         },
         {
           "featureId": "bf_000038",
@@ -1450,7 +1432,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 174
+          "vertexIndex": 175
         },
         {
           "featureId": "bf_000021",
@@ -1486,7 +1468,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 204
+          "vertexIndex": 205
         },
         {
           "featureId": "bf_000047",
@@ -1594,7 +1576,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 210
+          "vertexIndex": 211
         },
         {
           "featureId": "bf_000029",
@@ -1648,7 +1630,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 156
+          "vertexIndex": 159
         },
         {
           "featureId": "bf_000029",
@@ -1738,7 +1720,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 272
+          "vertexIndex": 273
         },
         {
           "featureId": "bf_000049",
@@ -1797,7 +1779,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 215
+          "vertexIndex": 216
         }
       ],
       "rulingIds": [],
@@ -1846,7 +1828,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 168
+          "vertexIndex": 171
         },
         {
           "featureId": "bf_000030",
@@ -1900,7 +1882,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 219
+          "vertexIndex": 220
         },
         {
           "featureId": "bf_000030",
@@ -1918,7 +1900,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 293
+          "vertexIndex": 294
         },
         {
           "featureId": "bf_000039",
@@ -2008,7 +1990,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 222
+          "vertexIndex": 223
         },
         {
           "featureId": "bf_000039",
@@ -2044,7 +2026,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 159
+          "vertexIndex": 160
         },
         {
           "featureId": "bf_000028",
@@ -2080,7 +2062,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 311
+          "vertexIndex": 312
         },
         {
           "featureId": "bf_000028",
@@ -2098,7 +2080,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 177
+          "vertexIndex": 180
         },
         {
           "featureId": "bf_000028",
@@ -2152,7 +2134,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 227
+          "vertexIndex": 228
         },
         {
           "featureId": "bf_000028",
@@ -2247,7 +2229,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 184
+          "vertexIndex": 187
         }
       ],
       "rulingIds": [],
@@ -2265,7 +2247,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 313
+          "vertexIndex": 314
         }
       ],
       "rulingIds": [],
@@ -2296,7 +2278,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 156
+          "vertexIndex": 157
         },
         {
           "featureId": "bf_000007",
@@ -2404,7 +2386,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 192
+          "vertexIndex": 195
         },
         {
           "featureId": "bf_000051",
@@ -2440,7 +2422,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 232
+          "vertexIndex": 233
         },
         {
           "featureId": "bf_000051",
@@ -2463,7 +2445,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 337
+          "vertexIndex": 338
         }
       ],
       "rulingIds": [],
@@ -2571,7 +2553,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 235
+          "vertexIndex": 236
         }
       ],
       "rulingIds": [],
@@ -2589,7 +2571,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 196
+          "vertexIndex": 199
         }
       ],
       "rulingIds": [],
@@ -2692,7 +2674,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 237
+          "vertexIndex": 238
         },
         {
           "featureId": "bf_000059",
@@ -2710,7 +2692,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 358
+          "vertexIndex": 359
         },
         {
           "featureId": "bf_000060",
@@ -2733,7 +2715,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 316
+          "vertexIndex": 317
         }
       ],
       "rulingIds": [],
@@ -2746,7 +2728,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 207
+          "vertexIndex": 210
         },
         {
           "featureId": "bf_000060",
@@ -2764,7 +2746,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 146
+          "vertexIndex": 147
         },
         {
           "featureId": "bf_000008",
@@ -2800,7 +2782,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 245
+          "vertexIndex": 246
         },
         {
           "featureId": "bf_000060",
@@ -2895,7 +2877,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 214
+          "vertexIndex": 217
         }
       ],
       "rulingIds": [],
@@ -2967,7 +2949,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 251
+          "vertexIndex": 252
         }
       ],
       "rulingIds": [],
@@ -2998,7 +2980,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 318
+          "vertexIndex": 319
         },
         {
           "featureId": "bf_000045",
@@ -3021,7 +3003,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 223
+          "vertexIndex": 226
         },
         {
           "featureId": "bf_000040",
@@ -3075,7 +3057,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 263
+          "vertexIndex": 264
         },
         {
           "featureId": "bf_000040",
@@ -3147,12 +3129,12 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 140
+          "vertexIndex": 141
         },
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 235
+          "vertexIndex": 238
         }
       ],
       "rulingIds": [],
@@ -3193,7 +3175,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 395
+          "vertexIndex": 396
         },
         {
           "featureId": "bf_000040",
@@ -3211,7 +3193,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 248
+          "vertexIndex": 251
         },
         {
           "featureId": "bf_000058",
@@ -3306,7 +3288,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 129
+          "vertexIndex": 130
         },
         {
           "featureId": "bf_000009",
@@ -3396,7 +3378,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 121
+          "vertexIndex": 122
         },
         {
           "featureId": "bf_000042",
@@ -3522,7 +3504,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 114
+          "vertexIndex": 115
         },
         {
           "featureId": "bf_000010",
@@ -3558,7 +3540,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 155
+          "vertexIndex": 156
         },
         {
           "featureId": "bf_000044",
@@ -3594,7 +3576,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 73
+          "vertexIndex": 76
         },
         {
           "featureId": "bf_000044",
@@ -3603,7 +3585,7 @@
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "既有关键路口，人工复核决定保留连通；新增泰山区界近邻交点按 anchor 规则不改变该既有连接（2026-12-14）"
     },
     {
       "decisionId": "ncd_000204",
@@ -3617,7 +3599,7 @@
         {
           "featureId": "bf_000044",
           "partIndex": 0,
-          "vertexIndex": 20
+          "vertexIndex": 21
         }
       ],
       "rulingIds": [],
@@ -3630,7 +3612,7 @@
         {
           "featureId": "bf_000044",
           "partIndex": 0,
-          "vertexIndex": 29
+          "vertexIndex": 31
         },
         {
           "featureId": "bf_000045",
@@ -3648,12 +3630,12 @@
         {
           "featureId": "bf_000007",
           "partIndex": 0,
-          "vertexIndex": 143
+          "vertexIndex": 144
         },
         {
           "featureId": "bf_000011",
           "partIndex": 0,
-          "vertexIndex": 35
+          "vertexIndex": 36
         }
       ],
       "rulingIds": [],
@@ -3666,12 +3648,12 @@
         {
           "featureId": "bf_000009",
           "partIndex": 0,
-          "vertexIndex": 131
+          "vertexIndex": 132
         },
         {
           "featureId": "bf_000011",
           "partIndex": 0,
-          "vertexIndex": 45
+          "vertexIndex": 46
         }
       ],
       "rulingIds": [],
@@ -3702,7 +3684,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 137
+          "vertexIndex": 138
         },
         {
           "featureId": "bf_000062",
@@ -3792,7 +3774,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 178
+          "vertexIndex": 179
         },
         {
           "featureId": "bf_000043",
@@ -3810,7 +3792,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 149
+          "vertexIndex": 150
         },
         {
           "featureId": "bf_000066",
@@ -3864,7 +3846,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 163
+          "vertexIndex": 164
         },
         {
           "featureId": "bf_000033",
@@ -3900,7 +3882,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 132
+          "vertexIndex": 133
         },
         {
           "featureId": "bf_000052",
@@ -3936,7 +3918,7 @@
         {
           "featureId": "bf_000018",
           "partIndex": 0,
-          "vertexIndex": 113
+          "vertexIndex": 114
         },
         {
           "featureId": "bf_000063",
@@ -3959,7 +3941,7 @@
         {
           "featureId": "bf_000064",
           "partIndex": 0,
-          "vertexIndex": 11
+          "vertexIndex": 12
         }
       ],
       "rulingIds": [],
@@ -3990,7 +3972,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 81
+          "vertexIndex": 84
         },
         {
           "featureId": "bf_000066",
@@ -4008,7 +3990,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 146
+          "vertexIndex": 147
         },
         {
           "featureId": "bf_000067",
@@ -4026,7 +4008,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 90
+          "vertexIndex": 93
         },
         {
           "featureId": "bf_000068",
@@ -4044,7 +4026,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 180
+          "vertexIndex": 181
         },
         {
           "featureId": "bf_000068",
@@ -4062,7 +4044,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 124
+          "vertexIndex": 125
         },
         {
           "featureId": "bf_000069",
@@ -4080,7 +4062,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 100
+          "vertexIndex": 101
         },
         {
           "featureId": "bf_000069",
@@ -4098,7 +4080,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 333
+          "vertexIndex": 334
         },
         {
           "featureId": "bf_000059",
@@ -4157,7 +4139,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 267
+          "vertexIndex": 268
         },
         {
           "featureId": "bf_000041",
@@ -4252,7 +4234,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 169
+          "vertexIndex": 170
         }
       ],
       "rulingIds": [],
@@ -4270,7 +4252,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 306
+          "vertexIndex": 307
         }
       ],
       "rulingIds": [],
@@ -4288,7 +4270,7 @@
         {
           "featureId": "bf_000064",
           "partIndex": 0,
-          "vertexIndex": 9
+          "vertexIndex": 10
         }
       ],
       "rulingIds": [],
@@ -4301,7 +4283,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 157
+          "vertexIndex": 158
         },
         {
           "featureId": "bf_000044",
@@ -4319,12 +4301,12 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 112
+          "vertexIndex": 113
         },
         {
           "featureId": "bf_000064",
           "partIndex": 0,
-          "vertexIndex": 5
+          "vertexIndex": 6
         }
       ],
       "rulingIds": [],
@@ -4337,7 +4319,7 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 228
+          "vertexIndex": 230
         },
         {
           "featureId": "bf_000065",
@@ -4355,7 +4337,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 135
+          "vertexIndex": 136
         },
         {
           "featureId": "bf_000072",
@@ -4414,7 +4396,7 @@
         {
           "featureId": "bf_000064",
           "partIndex": 0,
-          "vertexIndex": 8
+          "vertexIndex": 9
         }
       ],
       "rulingIds": [],
@@ -4481,7 +4463,7 @@
         {
           "featureId": "bf_000018",
           "partIndex": 0,
-          "vertexIndex": 104
+          "vertexIndex": 105
         },
         {
           "featureId": "bf_000065",
@@ -4504,7 +4486,7 @@
         {
           "featureId": "bf_000064",
           "partIndex": 0,
-          "vertexIndex": 7
+          "vertexIndex": 8
         }
       ],
       "rulingIds": [],
@@ -4522,7 +4504,7 @@
         {
           "featureId": "bf_000064",
           "partIndex": 0,
-          "vertexIndex": 4
+          "vertexIndex": 5
         }
       ],
       "rulingIds": [],
@@ -4571,12 +4553,12 @@
         {
           "featureId": "bf_000044",
           "partIndex": 0,
-          "vertexIndex": 24
+          "vertexIndex": 26
         },
         {
           "featureId": "bf_000064",
           "partIndex": 0,
-          "vertexIndex": 2
+          "vertexIndex": 3
         }
       ],
       "rulingIds": [],
@@ -4630,7 +4612,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 165
+          "vertexIndex": 166
         }
       ],
       "rulingIds": [],
@@ -4643,7 +4625,7 @@
         {
           "featureId": "bf_000013",
           "partIndex": 0,
-          "vertexIndex": 238
+          "vertexIndex": 239
         },
         {
           "featureId": "bf_000075",
@@ -4661,7 +4643,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 198
+          "vertexIndex": 201
         },
         {
           "featureId": "bf_000075",
@@ -4679,7 +4661,7 @@
         {
           "featureId": "bf_000019",
           "partIndex": 0,
-          "vertexIndex": 314
+          "vertexIndex": 315
         },
         {
           "featureId": "bf_000075",
@@ -4697,12 +4679,12 @@
         {
           "featureId": "bf_000045",
           "partIndex": 0,
-          "vertexIndex": 105
+          "vertexIndex": 106
         },
         {
           "featureId": "bf_000076",
           "partIndex": 0,
-          "vertexIndex": 2
+          "vertexIndex": 3
         }
       ],
       "rulingIds": [],
@@ -4733,7 +4715,7 @@
         {
           "featureId": "bf_000076",
           "partIndex": 0,
-          "vertexIndex": 1
+          "vertexIndex": 2
         },
         {
           "featureId": "bf_000078",
@@ -4756,7 +4738,7 @@
         {
           "featureId": "bf_000078",
           "partIndex": 0,
-          "vertexIndex": 7
+          "vertexIndex": 8
         }
       ],
       "rulingIds": [],
@@ -4769,7 +4751,7 @@
         {
           "featureId": "bf_000076",
           "partIndex": 0,
-          "vertexIndex": 4
+          "vertexIndex": 5
         },
         {
           "featureId": "bf_000079",
@@ -4787,7 +4769,7 @@
         {
           "featureId": "bf_000076",
           "partIndex": 0,
-          "vertexIndex": 7
+          "vertexIndex": 8
         },
         {
           "featureId": "bf_000079",
@@ -4810,7 +4792,7 @@
         {
           "featureId": "bf_000079",
           "partIndex": 0,
-          "vertexIndex": 16
+          "vertexIndex": 18
         }
       ],
       "rulingIds": [],
@@ -4828,7 +4810,7 @@
         {
           "featureId": "bf_000079",
           "partIndex": 0,
-          "vertexIndex": 17
+          "vertexIndex": 20
         }
       ],
       "rulingIds": [],
@@ -4841,12 +4823,12 @@
         {
           "featureId": "bf_000050",
           "partIndex": 0,
-          "vertexIndex": 6
+          "vertexIndex": 7
         },
         {
           "featureId": "bf_000078",
           "partIndex": 0,
-          "vertexIndex": 4
+          "vertexIndex": 5
         }
       ],
       "rulingIds": [],
@@ -4877,7 +4859,7 @@
         {
           "featureId": "bf_000077",
           "partIndex": 0,
-          "vertexIndex": 16
+          "vertexIndex": 17
         },
         {
           "featureId": "bf_000065",
@@ -4913,7 +4895,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 200
+          "vertexIndex": 203
         },
         {
           "featureId": "bf_000075",
@@ -4967,7 +4949,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 68
+          "vertexIndex": 70
         },
         {
           "featureId": "bf_000064",
@@ -4995,7 +4977,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 151
+          "vertexIndex": 152
         }
       ],
       "rulingIds": [],
@@ -5008,7 +4990,7 @@
         {
           "featureId": "bf_000045",
           "partIndex": 0,
-          "vertexIndex": 156
+          "vertexIndex": 157
         },
         {
           "featureId": "bf_000063",
@@ -5062,7 +5044,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 187
+          "vertexIndex": 188
         },
         {
           "featureId": "bf_000020",
@@ -5157,7 +5139,7 @@
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 162
+          "vertexIndex": 163
         },
         {
           "featureId": "bf_000080",
@@ -5193,7 +5175,7 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 313
+          "vertexIndex": 314
         },
         {
           "featureId": "bf_000081",
@@ -5355,12 +5337,12 @@
         {
           "featureId": "bf_000004",
           "partIndex": 0,
-          "vertexIndex": 148
+          "vertexIndex": 149
         },
         {
           "featureId": "bf_000005",
           "partIndex": 0,
-          "vertexIndex": 213
+          "vertexIndex": 214
         }
       ],
       "rulingIds": [],
@@ -5396,11 +5378,556 @@
         {
           "featureId": "bf_000016",
           "partIndex": 0,
-          "vertexIndex": 314
+          "vertexIndex": 315
         }
       ],
       "rulingIds": [],
       "note": "人工裁定：温泉路端点与环山路交汇处建立连通节点（原图 0.7 m 缝）"
+    },
+    {
+      "decisionId": "ncd_000313",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000076",
+          "partIndex": 0,
+          "vertexIndex": 1
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 178
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000314",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000078",
+          "partIndex": 0,
+          "vertexIndex": 2
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 175
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000317",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000079",
+          "partIndex": 0,
+          "vertexIndex": 16
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 170
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000318",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000016",
+          "partIndex": 0,
+          "vertexIndex": 95
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 88
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000319",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000027",
+          "partIndex": 0,
+          "vertexIndex": 15
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 95
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000320",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 0,
+          "vertexIndex": 187
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 98
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000321",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000018",
+          "partIndex": 0,
+          "vertexIndex": 50
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 100
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000322",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000050",
+          "partIndex": 0,
+          "vertexIndex": 1
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 165
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000323",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000079",
+          "partIndex": 0,
+          "vertexIndex": 19
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 163
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000324",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000077",
+          "partIndex": 0,
+          "vertexIndex": 12
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 161
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000325",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000017",
+          "partIndex": 0,
+          "vertexIndex": 65
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 110
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000326",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000027",
+          "partIndex": 0,
+          "vertexIndex": 74
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 157
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000327",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000064",
+          "partIndex": 0,
+          "vertexIndex": 1
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 154
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000328",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000017",
+          "partIndex": 0,
+          "vertexIndex": 69
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 113
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000329",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000017",
+          "partIndex": 0,
+          "vertexIndex": 75
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 118
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000330",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000044",
+          "partIndex": 0,
+          "vertexIndex": 19
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 120
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000331",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000044",
+          "partIndex": 0,
+          "vertexIndex": 24
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 143
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000332",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000019",
+          "partIndex": 0,
+          "vertexIndex": 151
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 127
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000333",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000027",
+          "partIndex": 0,
+          "vertexIndex": 103
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 188
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000334",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000011",
+          "partIndex": 0,
+          "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 134
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000335",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000025",
+          "partIndex": 0,
+          "vertexIndex": 102
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 194
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000336",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 0,
+          "vertexIndex": 93
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 196
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000337",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000021",
+          "partIndex": 0,
+          "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 204
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000338",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000011",
+          "partIndex": 0,
+          "vertexIndex": 26
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 212
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000339",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000007",
+          "partIndex": 0,
+          "vertexIndex": 109
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 217
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000340",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000009",
+          "partIndex": 0,
+          "vertexIndex": 110
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 236
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000341",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000002",
+          "partIndex": 0,
+          "vertexIndex": 128
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 381
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000342",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000003",
+          "partIndex": 0,
+          "vertexIndex": 33
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 376
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000343",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000005",
+          "partIndex": 0,
+          "vertexIndex": 91
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 341
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000344",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000013",
+          "partIndex": 0,
+          "vertexIndex": 120
+        },
+        {
+          "featureId": "bf_000027",
+          "partIndex": 0,
+          "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000084",
+          "partIndex": 0,
+          "vertexIndex": 92
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
     }
   ]
 }

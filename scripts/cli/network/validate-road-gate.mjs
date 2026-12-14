@@ -72,6 +72,8 @@ function findDanglingEndpoints(features) {
   for (const feature of features) {
     const ownParts = partsOf(feature);
     ownParts.forEach((part, partIndex) => {
+      // 闭合环首尾重合，没有真正意义上的端点，不参与端点落空检查
+      if (metersBetween(part[0], part[part.length - 1]) <= TOLERANCE.multipartGapM) return;
       const ends = [
         { end: "start", point: part[0] },
         { end: "end", point: part[part.length - 1] },
