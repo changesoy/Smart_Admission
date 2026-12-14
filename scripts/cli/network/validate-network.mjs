@@ -167,6 +167,9 @@ const validateZoneSpecs = (zoneSpecs, features, registry, report, options = {}) 
       .filter((entry) => entry.entityType === "boundaryRuling")
       .map((entry) => entry.id),
   );
+  const edgeIndex = new Map(
+    (options.edges?.edges ?? []).map((edge) => [edge.edgeId, edge]),
+  );
 
   const seenZones = new Set();
   const seenRings = new Set();
@@ -262,6 +265,26 @@ const validateZoneSpecs = (zoneSpecs, features, registry, report, options = {}) 
         if (!Array.isArray(step.edgeRefs) || step.edgeRefs.length === 0) {
           unboundSteps += 1;
         }
+        if (edgeIndex.size > 0) {
+          (step.edgeRefs ?? []).forEach((ref, refIndex) => {
+            const edge = edgeIndex.get(ref.edgeId);
+            const refAt = `${stepAt} 第 ${refIndex + 1} 条边`;
+            if (!edge) {
+              report.error(section, `${refAt} 不存在: ${ref.edgeId}`);
+              return;
+            }
+            if (edge.lifecycle !== "active") {
+              const next = (edge.supersededBy ?? []).join("、");
+              report.error(
+                section,
+                `${refAt} ${ref.edgeId} 生存周期为 ${edge.lifecycle}${next ? `，应替换为 ${next}` : ""}`,
+              );
+            }
+            if (edge.boundaryEligible !== true) {
+              report.error(section, `${refAt} ${ref.edgeId} 所属要素不可作为学区边界`);
+            }
+          });
+        }
       });
       if (unboundSteps > 0) {
         const emit = options.strict ? report.error : report.warn;
@@ -322,8 +345,9 @@ const main = () => {
   merge(report, validateIdRegistry(registry));
   crossCheckFeatures(features, registry, report);
 
+  const edges = readJson(FILES.edges);
   const zoneSpecs = readJson(FILES.zoneSpecs);
-  if (zoneSpecs) validateZoneSpecs(zoneSpecs, features, registry, report, { strict: options.strict });
+  if (zoneSpecs) validateZoneSpecs(zoneSpecs, features, registry, report, { strict: options.strict, edges });
 
   const decisionsPath = options.decisions ?? FILES.decisions;
   const decisionsFile = readJson(decisionsPath);
@@ -337,7 +361,6 @@ const main = () => {
   }
 
   const nodes = readJson(FILES.nodes);
-  const edges = readJson(FILES.edges);
   if (nodes || edges) validateTopology(nodes, edges, features, registry, report);
   else report.warn("topology", "节点与边文件尚未生成，跳过拓扑校验");
 

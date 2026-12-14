@@ -545,7 +545,11 @@
                   "direction": "reverse"
                 },
                 {
-                  "edgeId": "be_0000966",
+                  "edgeId": "be_0001002",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0001001",
                   "direction": "reverse"
                 },
                 {
@@ -931,7 +935,11 @@
                   "direction": "forward"
                 },
                 {
-                  "edgeId": "be_0000966",
+                  "edgeId": "be_0001001",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0001002",
                   "direction": "forward"
                 },
                 {
@@ -2634,7 +2642,11 @@
               "rulingIds": [],
               "edgeRefs": [
                 {
-                  "edgeId": "be_0000773",
+                  "edgeId": "be_0000979",
+                  "direction": "reverse"
+                },
+                {
+                  "edgeId": "be_0000978",
                   "direction": "reverse"
                 }
               ]
@@ -4410,7 +4422,11 @@
                   "direction": "forward"
                 },
                 {
-                  "edgeId": "be_0000897",
+                  "edgeId": "be_0000955",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000956",
                   "direction": "forward"
                 },
                 {
@@ -5334,7 +5350,11 @@
               "rulingIds": [],
               "edgeRefs": [
                 {
-                  "edgeId": "be_0000753",
+                  "edgeId": "be_0000983",
+                  "direction": "forward"
+                },
+                {
+                  "edgeId": "be_0000984",
                   "direction": "forward"
                 },
                 {
