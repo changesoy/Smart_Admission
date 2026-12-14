@@ -752,24 +752,23 @@ const renderMapColors = () => {
       ? effective
       : orderedRingRefs(ring, ui.edges, { skipStepIds: outerSkipStepIds() });
     if (!traversal.ok) return;
-    const coordinates = expandRefsToCoordinates(
-      traversal.refs,
-      ui.edges,
-      ui.featureMap,
-    );
-    if (coordinates.length < 4) return;
     const holeLatLngs = (traversal.holes ?? [])
       .map((hole) =>
         expandRefsToCoordinates(hole, ui.edges, ui.featureMap).map(latLng),
       )
       .filter((hole) => hole.length >= 4);
-    L.polygon([coordinates.map(latLng), ...holeLatLngs], {
-      color: ring.role === "hole" ? "#dc2626" : "#15803d",
-      weight: 1,
-      fillColor: ring.role === "hole" ? "#fecaca" : "#86efac",
-      fillOpacity: ring.role === "hole" ? 0.35 : 0.18,
-      interactive: false,
-    }).addTo(ui.previewLayer);
+    const partRefs = traversal.parts ?? [traversal.refs];
+    partRefs.forEach((refs) => {
+      const coordinates = expandRefsToCoordinates(refs, ui.edges, ui.featureMap);
+      if (coordinates.length < 4) return;
+      L.polygon([coordinates.map(latLng), ...holeLatLngs], {
+        color: ring.role === "hole" ? "#dc2626" : "#15803d",
+        weight: 1,
+        fillColor: ring.role === "hole" ? "#fecaca" : "#86efac",
+        fillOpacity: ring.role === "hole" ? 0.35 : 0.18,
+        interactive: false,
+      }).addTo(ui.previewLayer);
+    });
   });
 
   ui.edgeLayers.forEach((layer, edgeId) => {

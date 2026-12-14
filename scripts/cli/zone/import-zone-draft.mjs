@@ -386,8 +386,17 @@ const main = () => {
       .filter((step) => ["说明", "排除"].includes(step.side))
       .map((step) => step.stepId);
     const traversal = effectiveRingRefs(ring, edges, { skipStepIds, exclusionStepIds });
-    const geometryRefs = traversal.ok ? traversal.refs : refs;
-    const coordinates = expandRefsToCoordinates(geometryRefs, edges, featureIndex);
+    if (!traversal.ok) {
+      errors.push({
+        section: "geometry",
+        message: `${ring.role} 环无法派生：${traversal.reason}`,
+      });
+    }
+    const partRefsList = traversal.ok ? (traversal.parts ?? [traversal.refs]) : [refs];
+    const partCoordinates = partRefsList.map((partRefs) =>
+      expandRefsToCoordinates(partRefs, edges, featureIndex),
+    );
+    const coordinates = partCoordinates[0];
     const holeCoordinates = traversal.ok
       ? (traversal.holes ?? []).map((holeRefs) =>
           expandRefsToCoordinates(holeRefs, edges, featureIndex),
@@ -398,28 +407,39 @@ const main = () => {
       (sum, hole) => sum + Math.abs(ringMetrics(hole).areaM2 ?? 0),
       0,
     );
-    if (holeArea > 0) metrics.areaM2 = (metrics.areaM2 ?? 0) - holeArea;
-    const selfIntersections = findSelfIntersections(coordinates);
+    const partsArea = partCoordinates.reduce(
+      (sum, item) => sum + Math.abs(ringMetrics(item).areaM2 ?? 0),
+      0,
+    );
+    metrics.areaM2 = partsArea - holeArea;
+    const selfIntersections = [];
+    partCoordinates.forEach((part, index) => {
+      findSelfIntersections(part).forEach((hit) => {
+        selfIntersections.push({ ...hit, partIndex: index });
+      });
+    });
     holeCoordinates.forEach((hole, index) => {
       findSelfIntersections(hole).forEach((hit) => {
         selfIntersections.push({ ...hit, holeIndex: index });
       });
     });
-    const closed =
-      coordinates.length > 2 &&
-      coordinates[0][0] === coordinates[coordinates.length - 1][0] &&
-      coordinates[0][1] === coordinates[coordinates.length - 1][1];
+    const isClosed = (item) =>
+      item.length > 2 &&
+      item[0][0] === item[item.length - 1][0] &&
+      item[0][1] === item[item.length - 1][1];
+    const closed = partCoordinates.every(isClosed);
 
-    if (coordinates.length < 3) {
+    if (partCoordinates.some((item) => item.length < 3)) {
       errors.push({
         section: "geometry",
         message: `${ring.role} 环派生坐标不足 3 个点`,
       });
     }
-    if (!closed) {
+    // 派生失败时坐标是按步骤顺序硬拼的，闭合/自交检查只会产生误导性报错
+    if (traversal.ok && !closed) {
       errors.push({ section: "geometry", message: `${ring.role} 环派生坐标未闭合` });
     }
-    if (selfIntersections.length > 0) {
+    if (traversal.ok && selfIntersections.length > 0) {
       errors.push({
         section: "geometry",
         message: `${ring.role} 环自交：${selfIntersections
@@ -428,7 +448,10 @@ const main = () => {
       });
     }
 
-    if (ring.role === "outer" && metrics.orientation === "cw") {
+    if (
+      ring.role === "outer" &&
+      partCoordinates.some((item) => ringMetrics(item).orientation === "cw")
+    ) {
       warnings.push({ section: "geometry", message: "外环为顺时针，契约要求外环逆时针" });
     }
     if (ring.role === "hole" && metrics.orientation === "ccw") {

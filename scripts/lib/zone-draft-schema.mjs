@@ -8,7 +8,7 @@
  * 不得另抄一套规则。
  */
 import { createReport, isId } from "./network-schema.mjs";
-import { planRingTraversal } from "./draft-core.mjs";
+import { planRingTraversal, exclusionOutlines } from "./draft-core.mjs";
 
 /** 草稿结构版本 */
 export const DRAFT_SCHEMA_VERSION = 1;
@@ -435,15 +435,11 @@ export const validateZoneDraft = (draft, context = {}) => {
           (step.edgeRefs ?? []).length > 0,
       );
       if (exclusionSteps.length > 0) {
-        const exclusionTraversal = planRingTraversal(
-          { ...ring, steps: exclusionSteps },
-          edges,
-        );
-        if (!exclusionTraversal.ok) {
-          report.error(
-            section,
-            `${label} 排除轮廓未闭合：${exclusionTraversal.reason}`,
-          );
+        const outlines = exclusionOutlines(ring, edges, {
+          exclusionStepIds: exclusionSteps.map((step) => step.stepId),
+        });
+        if (!outlines.ok) {
+          report.error(section, `${label} 排除轮廓未闭合：${outlines.reason}`);
         }
       }
     } else if (status !== "editing") {

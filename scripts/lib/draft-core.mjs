@@ -717,6 +717,48 @@ export const selectEdge = (state, { edges, nodes }, options) => {
   let direction = "forward";
   let insertIndex = refs.length;
 
+  // 同一要素的边被拓扑重建切分后，点击新边直接替换重叠的旧引用，
+  // 避免失效引用卡在步骤链中间、导致整步无法继续绑定。
+  const overlapIndex = refs.findIndex((ref) => {
+    const item = edgeMap.get(ref.edgeId);
+    if (!item || item.featureId !== edge.featureId) return false;
+    if ((item.partIndex ?? 0) !== (edge.partIndex ?? 0)) return false;
+    const oldFrom = Math.min(item.fromVertexIndex, item.toVertexIndex);
+    const oldTo = Math.max(item.fromVertexIndex, item.toVertexIndex);
+    const newFrom = Math.min(edge.fromVertexIndex, edge.toVertexIndex);
+    const newTo = Math.max(edge.fromVertexIndex, edge.toVertexIndex);
+    return newFrom < oldTo && oldFrom < newTo;
+  });
+  if (overlapIndex >= 0) {
+    const replacedEdge = edgeMap.get(refs[overlapIndex].edgeId);
+    const replacedDirection = refs[overlapIndex].direction;
+    const wasAscending =
+      replacedDirection === "forward"
+        ? replacedEdge.fromVertexIndex < replacedEdge.toVertexIndex
+        : replacedEdge.toVertexIndex < replacedEdge.fromVertexIndex;
+    const isAscending = edge.fromVertexIndex < edge.toVertexIndex;
+    direction = wasAscending === isAscending ? "forward" : "reverse";
+    const previousRings = clone(state.rings);
+    step.edgeRefs = refs.map((ref, index) => (index === overlapIndex ? { edgeId, direction } : ref));
+    recordMutation(
+      state,
+      makeOperation({
+        type: "selectEdge",
+        stepId,
+        edgeId,
+        decidedBy,
+        decidedAt,
+        textRef: textOfStep(state, stepId),
+      }),
+      previousRings,
+    );
+    return {
+      ok: true,
+      direction,
+      warning: `已用 ${edgeId} 替换同一路段上的 ${refs[overlapIndex].edgeId}`,
+    };
+  }
+
   if (refs.length > 0) {
     const firstEdge = edgeMap.get(refs[0].edgeId);
     const lastEdge = edgeMap.get(refs[refs.length - 1].edgeId);
@@ -1168,25 +1210,123 @@ const sharedRun = (refs, common) => {
 };
 
 /**
- * 有效外环 = 外环减去排除轮廓（差集模型）。
- * - 无公共边：排除区完全内嵌，返回外环 + holes；
- * - 公共边是一段连续子路径：用排除轮廓的另一段替换，得到凹口后的外环。
+ * 把排除步骤解析成一到多个独立排除轮廓。
+ * 先尝试所有排除步骤拼成一条联合轮廓（旧口径，如 zone_006 两段拼一条）；
+ * 拼不成时按步骤各自成环，支持一个学区有多个互不相连的排除区域。
  */
-export const effectiveRingRefs = (
-  ring,
-  edges,
-  { skipStepIds = [], exclusionStepIds = [] } = {},
-) => {
-  const outer = orderedRingRefs(ring, edges, { skipStepIds });
-  if (!outer.ok) return outer;
-  if (exclusionStepIds.length === 0) return { ...outer, holes: [] };
-
-  const exclusion = exclusionRingRefs(ring, edges, { exclusionStepIds });
-  if (!exclusion.ok) {
-    return { ok: false, reason: `排除轮廓未闭合：${exclusion.reason}` };
+export const exclusionOutlines = (ring, edges, { exclusionStepIds = [] } = {}) => {
+  const bound = (ring?.steps ?? []).filter(
+    (step) => exclusionStepIds.includes(step.stepId) && (step.edgeRefs ?? []).length > 0,
+  );
+  if (bound.length === 0) return { ok: true, list: [], reason: null };
+  if (bound.length === 1) {
+    const single = exclusionRingRefs(ring, edges, { exclusionStepIds: [bound[0].stepId] });
+    if (!single.ok) return { ok: false, list: [], reason: `${bound[0].stepId} ${single.reason}` };
+    return {
+      ok: true,
+      list: [{ refs: single.refs, stepIds: [bound[0].stepId] }],
+      reason: null,
+    };
   }
-  if (exclusion.refs.length === 0) return { ...outer, holes: [] };
+  const whole = exclusionRingRefs(ring, edges, { exclusionStepIds });
+  if (whole.ok) {
+    return {
+      ok: true,
+      list: [{ refs: whole.refs, stepIds: bound.map((step) => step.stepId) }],
+      reason: null,
+    };
+  }
+  const list = [];
+  for (const step of bound) {
+    const single = exclusionRingRefs(ring, edges, { exclusionStepIds: [step.stepId] });
+    if (!single.ok) {
+      return {
+        ok: false,
+        list: [],
+        reason: `${step.stepId} 单独成环失败：${single.reason}`,
+      };
+    }
+    list.push({ refs: single.refs, stepIds: [step.stepId] });
+  }
+  return { ok: true, list, reason: null };
+};
 
+/** 把环切成「非公共边」的连续段，记录每段首尾节点 */
+const nonCommonGaps = (refs, common, edgeMap) => {
+  const items = refs
+    .map((ref) => {
+      const edge = edgeMap.get(ref.edgeId);
+      if (!edge) return null;
+      const { startNodeId, endNodeId } = edgeEndpoints(edge, ref.direction);
+      return { ref, startNodeId, endNodeId, isCommon: common.has(ref.edgeId) };
+    })
+    .filter(Boolean);
+  const count = items.length;
+  // 从一个「公共边之后的第一条非公共边」起算，避免把跨环首尾的连续段切成两段
+  const start = items.findIndex(
+    (item, index) => !item.isCommon && items[(index - 1 + count) % count].isCommon,
+  );
+  if (start < 0) return null;
+  const rotated = [...items.slice(start), ...items.slice(0, start)];
+  const gaps = [];
+  let current = null;
+  for (const item of rotated) {
+    if (item.isCommon) {
+      current = null;
+      continue;
+    }
+    if (!current) {
+      current = { startNodeId: item.startNodeId, endNodeId: item.endNodeId, refs: [] };
+      gaps.push(current);
+    }
+    current.refs.push(item.ref);
+    current.endNodeId = item.endNodeId;
+  }
+  return gaps;
+};
+
+/**
+ * 公共边分成多段时（排除区把外环切断），把结果拆成多个闭合环。
+ * 每个「外环非公共段」与其首尾节点相同的「排除轮廓非公共段」拼成一片。
+ */
+const splitByRuns = (baseRefs, outlineRefs, common, edgeMap) => {
+  const baseGaps = nonCommonGaps(baseRefs, common, edgeMap);
+  const outlineGaps = nonCommonGaps(outlineRefs, common, edgeMap);
+  if (
+    !baseGaps ||
+    !outlineGaps ||
+    baseGaps.length < 2 ||
+    baseGaps.length !== outlineGaps.length
+  ) {
+    return null;
+  }
+  const used = new Set();
+  const parts = [];
+  for (const gap of baseGaps) {
+    const index = outlineGaps.findIndex(
+      (candidate, i) =>
+        !used.has(i) &&
+        ((candidate.startNodeId === gap.endNodeId &&
+          candidate.endNodeId === gap.startNodeId) ||
+          (candidate.startNodeId === gap.startNodeId &&
+            candidate.endNodeId === gap.endNodeId)),
+    );
+    if (index < 0) return null;
+    used.add(index);
+    const match = outlineGaps[index];
+    const oriented =
+      match.startNodeId === gap.endNodeId ? match.refs : reverseRefs(match.refs);
+    const orientedStart = match.startNodeId === gap.endNodeId
+      ? match.startNodeId
+      : match.endNodeId;
+    if (orientedStart !== gap.endNodeId) return null;
+    parts.push([...gap.refs, ...oriented]);
+  }
+  return parts.length >= 2 ? parts : null;
+};
+
+/** 用一条排除轮廓替换外环的一段公共边（差集），无公共边时返回洞 */
+const subtractOutline = (baseRefs, outlineRefs, edges) => {
   const edgeMap = edgeMapOf(edges);
   const info = (ref) => {
     const edge = edgeMap.get(ref.edgeId);
@@ -1195,73 +1335,135 @@ export const effectiveRingRefs = (
     return { ref, startNodeId, endNodeId };
   };
 
-  const outerIds = new Set(outer.refs.map((ref) => ref.edgeId));
-  const exclusionIds = new Set(exclusion.refs.map((ref) => ref.edgeId));
-  const common = new Set([...outerIds].filter((id) => exclusionIds.has(id)));
+  const baseIds = new Set(baseRefs.map((ref) => ref.edgeId));
+  const outlineIds = new Set(outlineRefs.map((ref) => ref.edgeId));
+  const common = new Set([...baseIds].filter((id) => outlineIds.has(id)));
 
   if (common.size === 0) {
-    return { ...outer, holes: [exclusion.refs], sharedEdgeIds: [] };
+    return { ok: true, parts: [baseRefs], holes: [outlineRefs], sharedEdgeIds: [] };
   }
 
-  const rotatedOuter = rotateToPlainStart(outer.refs, common);
-  const rotatedExclusion = rotateToPlainStart(exclusion.refs, common);
-  if (!rotatedOuter || !rotatedExclusion) {
+  const rotatedBase = rotateToPlainStart(baseRefs, common);
+  const rotatedOutline = rotateToPlainStart(outlineRefs, common);
+  if (!rotatedBase || !rotatedOutline) {
     return { ok: false, reason: "排除轮廓与外环完全重合" };
   }
-  const outerRun = sharedRun(rotatedOuter, common);
-  const exclusionRun = sharedRun(rotatedExclusion, common);
-  if (!outerRun || !exclusionRun || outerRun.split || exclusionRun.split) {
+  const baseRun = sharedRun(rotatedBase, common);
+  const outlineRun = sharedRun(rotatedOutline, common);
+  if (!baseRun || !outlineRun) {
     return { ok: false, reason: "排除轮廓与外环的公共边不连续，无法确定差集边界" };
   }
+  if (baseRun.split || outlineRun.split) {
+    // 公共边分成多段：排除区把外环切断，差集结果拆成多片
+    const splitParts = splitByRuns(baseRefs, outlineRefs, common, edgeMap);
+    if (!splitParts) {
+      return { ok: false, reason: "排除轮廓与外环的公共边不连续，无法确定差集边界" };
+    }
+    return { ok: true, parts: splitParts, holes: [], sharedEdgeIds: [...common] };
+  }
 
-  const outerShared = rotatedOuter.slice(outerRun.start, outerRun.end + 1).map(info);
-  const exclusionShared = rotatedExclusion
-    .slice(exclusionRun.start, exclusionRun.end + 1)
+  const baseShared = rotatedBase.slice(baseRun.start, baseRun.end + 1).map(info);
+  const outlineShared = rotatedOutline
+    .slice(outlineRun.start, outlineRun.end + 1)
     .map(info);
-  if (outerShared.some((item) => !item) || exclusionShared.some((item) => !item)) {
+  if (baseShared.some((item) => !item) || outlineShared.some((item) => !item)) {
     return { ok: false, reason: "排除轮廓或外环引用了无法解析的边" };
   }
 
-  const outerNodes = [outerShared[0].startNodeId, ...outerShared.map((item) => item.endNodeId)];
-  const exclusionNodes = [
-    exclusionShared[0].startNodeId,
-    ...exclusionShared.map((item) => item.endNodeId),
+  const baseNodes = [baseShared[0].startNodeId, ...baseShared.map((item) => item.endNodeId)];
+  const outlineNodes = [
+    outlineShared[0].startNodeId,
+    ...outlineShared.map((item) => item.endNodeId),
   ];
   const sameDirection =
-    outerNodes.length === exclusionNodes.length &&
-    outerNodes.every((nodeId, index) => nodeId === exclusionNodes[index]);
+    baseNodes.length === outlineNodes.length &&
+    baseNodes.every((nodeId, index) => nodeId === outlineNodes[index]);
   const oppositeDirection =
-    outerNodes.length === exclusionNodes.length &&
-    outerNodes.every(
-      (nodeId, index) => nodeId === exclusionNodes[exclusionNodes.length - 1 - index],
+    baseNodes.length === outlineNodes.length &&
+    baseNodes.every(
+      (nodeId, index) => nodeId === outlineNodes[outlineNodes.length - 1 - index],
     );
   if (!sameDirection && !oppositeDirection) {
     return { ok: false, reason: "排除轮廓与外环的公共边走向不一致" };
   }
 
   const complementary = [
-    ...rotatedExclusion.slice(exclusionRun.end + 1),
-    ...rotatedExclusion.slice(0, exclusionRun.start),
+    ...rotatedOutline.slice(outlineRun.end + 1),
+    ...rotatedOutline.slice(0, outlineRun.start),
   ];
   if (complementary.length === 0) {
     return { ok: false, reason: "排除轮廓没有可替换的边" };
   }
   const spliced = sameDirection ? reverseRefs(complementary) : complementary;
   const first = info(spliced[0]);
-  if (!first || first.startNodeId !== outerNodes[0]) {
+  if (!first || first.startNodeId !== baseNodes[0]) {
     return { ok: false, reason: "排除轮廓无法与外环端点衔接" };
   }
 
   return {
     ok: true,
-    refs: [
-      ...rotatedOuter.slice(0, outerRun.start),
-      ...spliced,
-      ...rotatedOuter.slice(outerRun.end + 1),
+    parts: [
+      [
+        ...rotatedBase.slice(0, baseRun.start),
+        ...spliced,
+        ...rotatedBase.slice(baseRun.end + 1),
+      ],
     ],
     holes: [],
     sharedEdgeIds: [...common],
   };
+};
+
+/**
+ * 有效外环 = 外环减去一条或多条排除轮廓（差集模型）。
+ * - 无公共边：该排除区完全内嵌，输出为洞；
+ * - 公共边是一段连续子路径：用排除轮廓的另一段替换，得到凹口；
+ * - 公共边分成多段：排除区把外环切断，结果拆成多片（parts）。
+ */
+export const effectiveRingRefs = (
+  ring,
+  edges,
+  { skipStepIds = [], exclusionStepIds = [] } = {},
+) => {
+  const outer = orderedRingRefs(ring, edges, { skipStepIds });
+  if (!outer.ok) return outer;
+  const single = (refs, holes = []) => ({
+    ok: true,
+    refs,
+    parts: [refs],
+    holes,
+    sharedEdgeIds: [],
+    orderedStepIds: outer.orderedStepIds,
+  });
+  if (exclusionStepIds.length === 0) return single(outer.refs);
+
+  const outlines = exclusionOutlines(ring, edges, { exclusionStepIds });
+  if (!outlines.ok) {
+    return { ok: false, reason: `排除轮廓未闭合：${outlines.reason}` };
+  }
+  if (outlines.list.length === 0) return single(outer.refs);
+
+  let parts = [outer.refs];
+  const holes = [];
+  const sharedEdgeIds = [];
+  for (const outline of outlines.list) {
+    const nextParts = [];
+    for (const partRefs of parts) {
+      const result = subtractOutline(partRefs, outline.refs, edges);
+      if (!result.ok) {
+        return {
+          ok: false,
+          reason: `排除轮廓（${outline.stepIds.join("+")}）${result.reason}`,
+        };
+      }
+      nextParts.push(...result.parts);
+      holes.push(...result.holes);
+      sharedEdgeIds.push(...result.sharedEdgeIds);
+    }
+    parts = nextParts;
+  }
+
+  return { ok: true, refs: parts[0], parts, holes, sharedEdgeIds, orderedStepIds: outer.orderedStepIds };
 };
 
 /** 环诊断：断链、未绑定、重复边、闭合 */
@@ -1304,10 +1506,10 @@ export const ringDiagnostics = (
     (step) => exclusionStepIds.includes(step.stepId) && (step.edgeRefs ?? []).length > 0,
   );
   if (hasExclusionEdges) {
-    const exclusion = exclusionRingRefs(ring, edges, { exclusionStepIds });
-    exclusionClosed = exclusion.ok;
-    if (!exclusion.ok) {
-      breaks.push({ afterStepId: null, reason: `排除轮廓：${exclusion.reason}` });
+    const outlines = exclusionOutlines(ring, edges, { exclusionStepIds });
+    exclusionClosed = outlines.ok;
+    if (!outlines.ok) {
+      breaks.push({ afterStepId: null, reason: `排除轮廓：${outlines.reason}` });
     }
   }
 
