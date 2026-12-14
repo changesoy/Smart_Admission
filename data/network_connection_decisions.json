@@ -80,12 +80,12 @@
         {
           "featureId": "bf_000045",
           "partIndex": 0,
-          "vertexIndex": 90
+          "vertexIndex": 91
         },
         {
           "featureId": "bf_000050",
           "partIndex": 0,
-          "vertexIndex": 1
+          "vertexIndex": 2
         }
       ],
       "rulingIds": [],
@@ -296,7 +296,7 @@
         {
           "featureId": "bf_000027",
           "partIndex": 0,
-          "vertexIndex": 80
+          "vertexIndex": 81
         },
         {
           "featureId": "bf_000045",
@@ -2764,7 +2764,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 206
+          "vertexIndex": 207
         },
         {
           "featureId": "bf_000060",
@@ -2913,7 +2913,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 213
+          "vertexIndex": 214
         }
       ],
       "rulingIds": [],
@@ -3030,7 +3030,7 @@
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1；2026-12-13 上高东路西端并入本路口"
+      "note": "泮河大街×万官大街×上高东路 三路交点"
     },
     {
       "decisionId": "ncd_000170",
@@ -3039,7 +3039,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 222
+          "vertexIndex": 223
         },
         {
           "featureId": "bf_000040",
@@ -3170,7 +3170,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 234
+          "vertexIndex": 235
         }
       ],
       "rulingIds": [],
@@ -3229,7 +3229,7 @@
         {
           "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 247
+          "vertexIndex": 248
         },
         {
           "featureId": "bf_000058",
@@ -3876,6 +3876,24 @@
       "note": "边界几何交点自动连通；规则版本 1"
     },
     {
+      "decisionId": "ncd_000224",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000015",
+          "partIndex": 0,
+          "vertexIndex": 75
+        },
+        {
+          "featureId": "bf_000029",
+          "partIndex": 1,
+          "vertexIndex": 14
+        }
+      ],
+      "rulingIds": [],
+      "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
       "decisionId": "ncd_000225",
       "connectionType": "connected",
       "placements": [
@@ -3958,24 +3976,6 @@
         },
         {
           "featureId": "bf_000063",
-          "partIndex": 0,
-          "vertexIndex": 0
-        }
-      ],
-      "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
-    },
-    {
-      "decisionId": "ncd_000230",
-      "connectionType": "connected",
-      "placements": [
-        {
-          "featureId": "bf_000027",
-          "partIndex": 0,
-          "vertexIndex": 69
-        },
-        {
-          "featureId": "bf_000064",
           "partIndex": 0,
           "vertexIndex": 0
         }
@@ -4701,17 +4701,12 @@
         },
         {
           "featureId": "bf_000075",
-          "partIndex": 0,
-          "vertexIndex": 3
-        },
-        {
-          "featureId": "bf_000075",
           "partIndex": 1,
           "vertexIndex": 0
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "灵山大街与唐訾路南段相交，补连通裁定"
     },
     {
       "decisionId": "ncd_000273",
@@ -4725,7 +4720,7 @@
         {
           "featureId": "bf_000075",
           "partIndex": 1,
-          "vertexIndex": 2
+          "vertexIndex": 12
         }
       ],
       "rulingIds": [],
@@ -4738,255 +4733,309 @@
         {
           "featureId": "bf_000045",
           "partIndex": 0,
-          "vertexIndex": 154
+          "vertexIndex": 105
         },
         {
-          "featureId": "bf_000063",
+          "featureId": "bf_000076",
           "partIndex": 0,
-          "vertexIndex": 34
+          "vertexIndex": 2
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "盛和路与万官大街相交，补连接裁定"
     },
     {
       "decisionId": "ncd_000275",
       "connectionType": "connected",
       "placements": [
         {
-          "featureId": "bf_000019",
+          "featureId": "bf_000045",
           "partIndex": 0,
-          "vertexIndex": 0
+          "vertexIndex": 86
         },
         {
-          "featureId": "bf_000065",
+          "featureId": "bf_000077",
           "partIndex": 0,
-          "vertexIndex": 82
+          "vertexIndex": 8
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "堰东路与万官大街相交，补连接裁定"
     },
     {
       "decisionId": "ncd_000276",
       "connectionType": "connected",
       "placements": [
         {
-          "featureId": "bf_000037",
+          "featureId": "bf_000076",
           "partIndex": 0,
-          "vertexIndex": 0
+          "vertexIndex": 1
         },
         {
-          "featureId": "bf_000046",
+          "featureId": "bf_000078",
           "partIndex": 0,
-          "vertexIndex": 0
+          "vertexIndex": 1
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "大官庄街与盛和路相交，补连接裁定"
     },
     {
       "decisionId": "ncd_000277",
       "connectionType": "connected",
       "placements": [
         {
-          "featureId": "bf_000005",
+          "featureId": "bf_000077",
           "partIndex": 0,
-          "vertexIndex": 186
+          "vertexIndex": 5
         },
         {
-          "featureId": "bf_000020",
+          "featureId": "bf_000078",
           "partIndex": 0,
-          "vertexIndex": 38
+          "vertexIndex": 7
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "大官庄街与堰东路相交，补连接裁定"
     },
     {
       "decisionId": "ncd_000278",
       "connectionType": "connected",
       "placements": [
         {
-          "featureId": "bf_000026",
+          "featureId": "bf_000076",
           "partIndex": 0,
-          "vertexIndex": 24
+          "vertexIndex": 4
         },
         {
-          "featureId": "bf_000054",
+          "featureId": "bf_000079",
           "partIndex": 0,
-          "vertexIndex": 22
+          "vertexIndex": 13
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "堰岭环路南段与盛和路相交，补连接裁定"
     },
     {
       "decisionId": "ncd_000279",
       "connectionType": "connected",
       "placements": [
         {
-          "featureId": "bf_000007",
+          "featureId": "bf_000076",
           "partIndex": 0,
-          "vertexIndex": 0
+          "vertexIndex": 7
         },
         {
-          "featureId": "bf_000029",
-          "partIndex": 1,
+          "featureId": "bf_000079",
+          "partIndex": 0,
           "vertexIndex": 4
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "堰岭环路北段与盛和路相交，补连接裁定"
     },
     {
       "decisionId": "ncd_000280",
       "connectionType": "connected",
       "placements": [
         {
-          "featureId": "bf_000021",
+          "featureId": "bf_000050",
+          "partIndex": 0,
+          "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000079",
           "partIndex": 0,
           "vertexIndex": 16
-        },
-        {
-          "featureId": "bf_000038",
-          "partIndex": 0,
-          "vertexIndex": 0
-        },
-        {
-          "featureId": "bf_000070",
-          "partIndex": 0,
-          "vertexIndex": 0
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "堰岭环路与梅山东路相交，补连接裁定"
     },
     {
       "decisionId": "ncd_000281",
       "connectionType": "connected",
       "placements": [
         {
-          "featureId": "bf_000045",
+          "featureId": "bf_000077",
           "partIndex": 0,
-          "vertexIndex": 41
+          "vertexIndex": 11
         },
         {
-          "featureId": "bf_000070",
+          "featureId": "bf_000079",
           "partIndex": 0,
-          "vertexIndex": 12
+          "vertexIndex": 17
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "堰岭环路与堰东路相交，补连接裁定"
     },
     {
       "decisionId": "ncd_000282",
       "connectionType": "connected",
       "placements": [
         {
-          "featureId": "bf_000005",
+          "featureId": "bf_000050",
           "partIndex": 0,
-          "vertexIndex": 151
+          "vertexIndex": 6
         },
         {
-          "featureId": "bf_000075",
-          "partIndex": 1,
-          "vertexIndex": 1
+          "featureId": "bf_000078",
+          "partIndex": 0,
+          "vertexIndex": 4
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "大官庄街与梅山东路相交，补连接裁定"
     },
     {
       "decisionId": "ncd_000283",
       "connectionType": "connected",
       "placements": [
         {
-          "featureId": "bf_000014",
+          "featureId": "bf_000020",
           "partIndex": 0,
           "vertexIndex": 0
         },
         {
-          "featureId": "bf_000059",
-          "partIndex": 0,
+          "featureId": "bf_000075",
+          "partIndex": 1,
           "vertexIndex": 4
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "南湖大街东端与唐訾路相交，补连通节点"
     },
     {
       "decisionId": "ncd_000284",
       "connectionType": "connected",
       "placements": [
         {
-          "featureId": "bf_000061",
+          "featureId": "bf_000077",
           "partIndex": 0,
-          "vertexIndex": 11
+          "vertexIndex": 16
         },
         {
-          "featureId": "bf_000075",
+          "featureId": "bf_000065",
           "partIndex": 0,
-          "vertexIndex": 2
+          "vertexIndex": 95
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "天平湖路南延与堰东路北端相接，补连通节点"
     },
     {
       "decisionId": "ncd_000285",
       "connectionType": "connected",
       "placements": [
         {
-          "featureId": "bf_000022",
+          "featureId": "bf_000079",
           "partIndex": 0,
-          "vertexIndex": 6
+          "vertexIndex": 0
         },
         {
-          "featureId": "bf_000075",
+          "featureId": "bf_000065",
           "partIndex": 0,
-          "vertexIndex": 1
+          "vertexIndex": 86
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "堰岭环路东端与天平湖路相接，补连通节点"
     },
     {
       "decisionId": "ncd_000286",
       "connectionType": "connected",
       "placements": [
         {
-          "featureId": "bf_000009",
+          "featureId": "bf_000017",
           "partIndex": 0,
-          "vertexIndex": 0
+          "vertexIndex": 200
         },
         {
-          "featureId": "bf_000041",
+          "featureId": "bf_000075",
           "partIndex": 0,
-          "vertexIndex": 29
+          "vertexIndex": 9
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "灵山大街与唐訾路北段相交，补连通裁定"
     },
     {
       "decisionId": "ncd_000287",
       "connectionType": "connected",
       "placements": [
         {
-          "featureId": "bf_000010",
+          "featureId": "bf_000075",
           "partIndex": 0,
-          "vertexIndex": 11
+          "vertexIndex": 7
         },
         {
-          "featureId": "bf_000042",
+          "featureId": "bf_000061",
           "partIndex": 0,
-          "vertexIndex": 57
+          "vertexIndex": 10
         }
       ],
       "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
+      "note": "唐訾路与五马街相交，补连通节点"
+    },
+    {
+      "decisionId": "ncd_000288",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000075",
+          "partIndex": 0,
+          "vertexIndex": 2
+        },
+        {
+          "featureId": "bf_000022",
+          "partIndex": 0,
+          "vertexIndex": 5
+        }
+      ],
+      "rulingIds": [],
+      "note": "唐訾路与东湖路相交，补连通节点"
+    },
+    {
+      "decisionId": "ncd_000289",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000027",
+          "partIndex": 0,
+          "vertexIndex": 68
+        },
+        {
+          "featureId": "bf_000064",
+          "partIndex": 0,
+          "vertexIndex": 0
+        },
+        {
+          "featureId": "bf_000065",
+          "partIndex": 0,
+          "vertexIndex": 98
+        }
+      ],
+      "rulingIds": [],
+      "note": "长城路×岱阳大街×天平湖路 三路交点"
+    },
+    {
+      "decisionId": "ncd_000290",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000075",
+          "partIndex": 1,
+          "vertexIndex": 7
+        },
+        {
+          "featureId": "bf_000005",
+          "partIndex": 0,
+          "vertexIndex": 151
+        }
+      ],
+      "rulingIds": [],
+      "note": "唐訾路与辛泰铁路相交，补连通节点"
     }
   ]
 }
