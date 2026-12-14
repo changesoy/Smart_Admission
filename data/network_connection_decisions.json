@@ -3534,24 +3534,6 @@
       "note": "边界几何交点自动连通；规则版本 1"
     },
     {
-      "decisionId": "ncd_000201",
-      "connectionType": "connected",
-      "placements": [
-        {
-          "featureId": "bf_000004",
-          "partIndex": 0,
-          "vertexIndex": 156
-        },
-        {
-          "featureId": "bf_000044",
-          "partIndex": 0,
-          "vertexIndex": 12
-        }
-      ],
-      "rulingIds": [],
-      "note": "边界几何交点自动连通；规则版本 1"
-    },
-    {
       "decisionId": "ncd_000202",
       "connectionType": "connected",
       "placements": [

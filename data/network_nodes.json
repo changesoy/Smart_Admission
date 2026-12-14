@@ -7840,31 +7840,6 @@
       "retiredAt": null
     },
     {
-      "nodeId": "bn_000347",
-      "nodeType": "intersection",
-      "connectionType": "connected",
-      "label": "京沪铁路×迎胜路",
-      "placements": [
-        {
-          "featureId": "bf_000004",
-          "partIndex": 0,
-          "vertexIndex": 156
-        },
-        {
-          "featureId": "bf_000044",
-          "partIndex": 0,
-          "vertexIndex": 12
-        }
-      ],
-      "derivationType": "geometryIntersection",
-      "verificationStatus": "reviewed",
-      "lifecycle": "active",
-      "supersedes": [],
-      "supersededBy": [],
-      "createdAt": "2026-12-09",
-      "retiredAt": null
-    },
-    {
       "nodeId": "bn_000350",
       "nodeType": "intersection",
       "connectionType": "connected",
