@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import {
   buildBoundaryTopologyPlan,
+  DEFAULT_ANCHOR_RADIUS_METERS,
   mergeConnectionDecisions,
 } from "../../lib/boundary-topology.mjs";
 
@@ -29,7 +30,7 @@ const remapPath = path.resolve(
   ROOT,
   valueOf("--remap-out", "reports/network/boundary-placement-remap.json"),
 );
-const anchorRadiusMeters = Number(valueOf("--anchor-radius", "30"));
+const anchorRadiusMeters = Number(valueOf("--anchor-radius", String(DEFAULT_ANCHOR_RADIUS_METERS)));
 
 if (!Number.isFinite(anchorRadiusMeters) || anchorRadiusMeters <= 0) {
   console.error("--anchor-radius 必须为正数");

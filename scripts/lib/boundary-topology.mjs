@@ -3,7 +3,7 @@ import { discoverConnectionCandidates } from "./connection-candidates.mjs";
 import { placementKey, placementSetKey } from "./connection-decisions.mjs";
 import { buildNetwork as buildIntersections } from "./intersection-build.mjs";
 
-export const DEFAULT_ANCHOR_RADIUS_METERS = 30;
+export const DEFAULT_ANCHOR_RADIUS_METERS = 25;
 export const BOUNDARY_TOPOLOGY_RULE_VERSION = 1;
 
 const coordinateKey = (coordinate) =>

@@ -8816,6 +8816,10 @@
             36.1962683
           ],
           [
+            117.1193056,
+            36.1962419
+          ],
+          [
             117.1189771,
             36.1959765
           ],
@@ -17696,6 +17700,10 @@
             36.1917198
           ],
           [
+            117.1227292,
+            36.1920922
+          ],
+          [
             117.1227121,
             36.1922003
           ],
@@ -24740,6 +24748,98 @@
           [
             117.144691,
             36.215024
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureId": "bf_000082",
+        "canonicalName": "北新东街",
+        "aliases": [],
+        "featureType": "road",
+        "boundaryEligible": true,
+        "importance": "normal",
+        "sourceType": "manualSurvey",
+        "sourceName": "用户描线（GeoJSON 导入）",
+        "sourceUrl": null,
+        "verifiedDate": null,
+        "verificationStatus": "reviewed",
+        "geometryAccuracy": "imageryApproximation",
+        "lifecycle": "active",
+        "supersedes": [],
+        "supersededBy": [],
+        "createdAt": "2026-12-14",
+        "retiredAt": null,
+        "note": "按用户提供的 GeoJSON 描线导入；西端交青年路，东端交北新街。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.1227292,
+            36.1920922
+          ],
+          [
+            117.1224259,
+            36.1920498
+          ],
+          [
+            117.1222718,
+            36.1922206
+          ],
+          [
+            117.1213092,
+            36.1921217
+          ],
+          [
+            117.121033,
+            36.1923384
+          ],
+          [
+            117.1202556,
+            36.1923142
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureId": "bf_000083",
+        "canonicalName": "北新街",
+        "aliases": [],
+        "featureType": "road",
+        "boundaryEligible": true,
+        "importance": "normal",
+        "sourceType": "manualSurvey",
+        "sourceName": "用户描线（GeoJSON 导入）",
+        "sourceUrl": null,
+        "verifiedDate": null,
+        "verificationStatus": "reviewed",
+        "geometryAccuracy": "imageryApproximation",
+        "lifecycle": "active",
+        "supersedes": [],
+        "supersededBy": [],
+        "createdAt": "2026-12-14",
+        "retiredAt": null,
+        "note": "按用户提供的 GeoJSON 描线导入；南端交北新东街，北端收到岱宗大街中线交点（去掉 1.3 m 越线尾点）。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.1202556,
+            36.1923142
+          ],
+          [
+            117.1202325,
+            36.1925356
+          ],
+          [
+            117.1193056,
+            36.1962419
           ]
         ]
       }

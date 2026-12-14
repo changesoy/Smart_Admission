@@ -241,11 +241,13 @@
       ],
       "derivationType": "featureEndpoint",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "bn_000540"
+      ],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-14"
     },
     {
       "nodeId": "bn_000015",
@@ -616,7 +618,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 70
+          "vertexIndex": 71
         }
       ],
       "derivationType": "featureEndpoint",
@@ -1488,7 +1490,7 @@
         {
           "featureId": "bf_000031",
           "partIndex": 0,
-          "vertexIndex": 35
+          "vertexIndex": 36
         }
       ],
       "derivationType": "featureEndpoint",
@@ -3408,7 +3410,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 53
+          "vertexIndex": 54
         },
         {
           "featureId": "bf_000056",
@@ -5154,7 +5156,7 @@
         {
           "featureId": "bf_000031",
           "partIndex": 0,
-          "vertexIndex": 35
+          "vertexIndex": 36
         }
       ],
       "derivationType": "geometryIntersection",
@@ -5176,7 +5178,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 52
+          "vertexIndex": 53
         },
         {
           "featureId": "bf_000056",
@@ -5203,7 +5205,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 55
+          "vertexIndex": 56
         },
         {
           "featureId": "bf_000034",
@@ -5236,7 +5238,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 63
+          "vertexIndex": 64
         },
         {
           "featureId": "bf_000036",
@@ -5288,7 +5290,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 70
+          "vertexIndex": 71
         },
         {
           "featureId": "bf_000025",
@@ -9009,7 +9011,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 70
+          "vertexIndex": 71
         },
         {
           "featureId": "bf_000025",
@@ -9043,7 +9045,7 @@
         {
           "featureId": "bf_000014",
           "partIndex": 0,
-          "vertexIndex": 70
+          "vertexIndex": 71
         }
       ],
       "derivationType": "featureEndpoint",
@@ -9502,7 +9504,7 @@
         {
           "featureId": "bf_000031",
           "partIndex": 0,
-          "vertexIndex": 31
+          "vertexIndex": 32
         },
         {
           "featureId": "bf_000048",
@@ -12329,12 +12331,143 @@
       ],
       "derivationType": "featureEndpoint",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [
         "bn_000404"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "bn_000541"
+      ],
       "createdAt": "2026-12-13",
+      "retiredAt": "2026-12-14"
+    },
+    {
+      "nodeId": "bn_000537",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "岱宗大街×北新街",
+      "placements": [
+        {
+          "featureId": "bf_000014",
+          "partIndex": 0,
+          "vertexIndex": 49
+        },
+        {
+          "featureId": "bf_000083",
+          "partIndex": 0,
+          "vertexIndex": 2
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000538",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "青年路×北新东街",
+      "placements": [
+        {
+          "featureId": "bf_000031",
+          "partIndex": 0,
+          "vertexIndex": 25
+        },
+        {
+          "featureId": "bf_000082",
+          "partIndex": 0,
+          "vertexIndex": 0
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000539",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "北新东街×北新街",
+      "placements": [
+        {
+          "featureId": "bf_000082",
+          "partIndex": 0,
+          "vertexIndex": 5
+        },
+        {
+          "featureId": "bf_000083",
+          "partIndex": 0,
+          "vertexIndex": 0
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000540",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "京沪铁路×辛泰铁路",
+      "placements": [
+        {
+          "featureId": "bf_000004",
+          "partIndex": 0,
+          "vertexIndex": 148
+        },
+        {
+          "featureId": "bf_000005",
+          "partIndex": 0,
+          "vertexIndex": 213
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "bn_000014"
+      ],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000541",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "擂鼓石大街×虎山路",
+      "placements": [
+        {
+          "featureId": "bf_000015",
+          "partIndex": 0,
+          "vertexIndex": 75
+        },
+        {
+          "featureId": "bf_000029",
+          "partIndex": 1,
+          "vertexIndex": 14
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "bn_000536"
+      ],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
       "retiredAt": null
     }
   ]

@@ -754,7 +754,7 @@
       "fromNodeId": "bn_000073",
       "toNodeId": "bn_000074",
       "fromVertexIndex": 0,
-      "toVertexIndex": 35,
+      "toVertexIndex": 36,
       "lengthM": 2297.9,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
@@ -3756,17 +3756,20 @@
       "fromNodeId": "bn_000237",
       "toNodeId": "bn_000238",
       "fromVertexIndex": 44,
-      "toVertexIndex": 52,
+      "toVertexIndex": 53,
       "lengthM": 427.7,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [
         "be_0000016"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "be_0000992",
+        "be_0000993"
+      ],
       "createdAt": "2026-11-21",
-      "retiredAt": null
+      "retiredAt": "2026-12-14"
     },
     {
       "edgeId": "be_0000196",
@@ -3774,8 +3777,8 @@
       "partIndex": 0,
       "fromNodeId": "bn_000238",
       "toNodeId": "bn_000167",
-      "fromVertexIndex": 52,
-      "toVertexIndex": 53,
+      "fromVertexIndex": 53,
+      "toVertexIndex": 54,
       "lengthM": 56.5,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
@@ -3793,8 +3796,8 @@
       "partIndex": 0,
       "fromNodeId": "bn_000167",
       "toNodeId": "bn_000239",
-      "fromVertexIndex": 53,
-      "toVertexIndex": 55,
+      "fromVertexIndex": 54,
+      "toVertexIndex": 56,
       "lengthM": 42.2,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
@@ -3812,8 +3815,8 @@
       "partIndex": 0,
       "fromNodeId": "bn_000239",
       "toNodeId": "bn_000240",
-      "fromVertexIndex": 55,
-      "toVertexIndex": 63,
+      "fromVertexIndex": 56,
+      "toVertexIndex": 64,
       "lengthM": 459.7,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
@@ -3831,8 +3834,8 @@
       "partIndex": 0,
       "fromNodeId": "bn_000240",
       "toNodeId": "bn_000242",
-      "fromVertexIndex": 63,
-      "toVertexIndex": 70,
+      "fromVertexIndex": 64,
+      "toVertexIndex": 71,
       "lengthM": 572.5,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
@@ -6713,7 +6716,7 @@
       "fromNodeId": "bn_000219",
       "toNodeId": "bn_000237",
       "fromVertexIndex": 22,
-      "toVertexIndex": 35,
+      "toVertexIndex": 36,
       "lengthM": 777.8,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
@@ -11312,8 +11315,8 @@
       "partIndex": 0,
       "fromNodeId": "bn_000240",
       "toNodeId": "bn_000395",
-      "fromVertexIndex": 63,
-      "toVertexIndex": 70,
+      "fromVertexIndex": 64,
+      "toVertexIndex": 71,
       "lengthM": 572.5,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
@@ -11566,13 +11569,16 @@
       "lengthM": 1112.2,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [
         "be_0000608"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "be_0000998",
+        "be_0000999"
+      ],
       "createdAt": "2026-12-11",
-      "retiredAt": null
+      "retiredAt": "2026-12-14"
     },
     {
       "edgeId": "be_0000618",
@@ -12185,17 +12191,20 @@
       "fromNodeId": "bn_000219",
       "toNodeId": "bn_000415",
       "fromVertexIndex": 22,
-      "toVertexIndex": 31,
+      "toVertexIndex": 32,
       "lengthM": 564,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [
         "be_0000351"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "be_0000994",
+        "be_0000995"
+      ],
       "createdAt": "2026-12-11",
-      "retiredAt": null
+      "retiredAt": "2026-12-14"
     },
     {
       "edgeId": "be_0000653",
@@ -12203,8 +12212,8 @@
       "partIndex": 0,
       "fromNodeId": "bn_000415",
       "toNodeId": "bn_000237",
-      "fromVertexIndex": 31,
-      "toVertexIndex": 35,
+      "fromVertexIndex": 32,
+      "toVertexIndex": 36,
       "lengthM": 213.8,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
@@ -17905,13 +17914,13 @@
       "lengthM": 2521.8,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [
         "be_0000100"
       ],
       "supersededBy": [],
       "createdAt": "2026-12-13",
-      "retiredAt": null
+      "retiredAt": "2026-12-14"
     },
     {
       "edgeId": "be_0000959",
@@ -18051,14 +18060,17 @@
       "lengthM": 113.8,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [
         "be_0000629",
         "be_0000630"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "be_0001001",
+        "be_0001002"
+      ],
       "createdAt": "2026-12-13",
-      "retiredAt": null
+      "retiredAt": "2026-12-14"
     },
     {
       "edgeId": "be_0000967",
@@ -18257,11 +18269,11 @@
       "lengthM": 337.5,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
       "supersededBy": [],
       "createdAt": "2026-12-13",
-      "retiredAt": null
+      "retiredAt": "2026-12-14"
     },
     {
       "edgeId": "be_0000978",
@@ -18515,6 +18527,226 @@
       "supersedes": [],
       "supersededBy": [],
       "createdAt": "2026-12-13",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0000992",
+      "featureId": "bf_000014",
+      "partIndex": 0,
+      "fromNodeId": "bn_000237",
+      "toNodeId": "bn_000537",
+      "fromVertexIndex": 44,
+      "toVertexIndex": 49,
+      "lengthM": 284.8,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "be_0000195"
+      ],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0000993",
+      "featureId": "bf_000014",
+      "partIndex": 0,
+      "fromNodeId": "bn_000537",
+      "toNodeId": "bn_000238",
+      "fromVertexIndex": 49,
+      "toVertexIndex": 53,
+      "lengthM": 142.9,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "be_0000195"
+      ],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0000994",
+      "featureId": "bf_000031",
+      "partIndex": 0,
+      "fromNodeId": "bn_000219",
+      "toNodeId": "bn_000538",
+      "fromVertexIndex": 22,
+      "toVertexIndex": 25,
+      "lengthM": 130.4,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "be_0000652"
+      ],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0000995",
+      "featureId": "bf_000031",
+      "partIndex": 0,
+      "fromNodeId": "bn_000538",
+      "toNodeId": "bn_000415",
+      "fromVertexIndex": 25,
+      "toVertexIndex": 32,
+      "lengthM": 433.6,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "be_0000652"
+      ],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0000996",
+      "featureId": "bf_000082",
+      "partIndex": 0,
+      "fromNodeId": "bn_000538",
+      "toNodeId": "bn_000539",
+      "fromVertexIndex": 0,
+      "toVertexIndex": 5,
+      "lengthM": 242.6,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0000997",
+      "featureId": "bf_000083",
+      "partIndex": 0,
+      "fromNodeId": "bn_000539",
+      "toNodeId": "bn_000537",
+      "fromVertexIndex": 0,
+      "toVertexIndex": 2,
+      "lengthM": 442.6,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0000998",
+      "featureId": "bf_000004",
+      "partIndex": 0,
+      "fromNodeId": "bn_000149",
+      "toNodeId": "bn_000540",
+      "fromVertexIndex": 146,
+      "toVertexIndex": 148,
+      "lengthM": 1083.3,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "be_0000617"
+      ],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0000999",
+      "featureId": "bf_000004",
+      "partIndex": 0,
+      "fromNodeId": "bn_000540",
+      "toNodeId": "bn_000399",
+      "fromVertexIndex": 148,
+      "toVertexIndex": 149,
+      "lengthM": 28.8,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "be_0000617"
+      ],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0001000",
+      "featureId": "bf_000005",
+      "partIndex": 0,
+      "fromNodeId": "bn_000524",
+      "toNodeId": "bn_000540",
+      "fromVertexIndex": 187,
+      "toVertexIndex": 213,
+      "lengthM": 2521.8,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0001001",
+      "featureId": "bf_000015",
+      "partIndex": 0,
+      "fromNodeId": "bn_000177",
+      "toNodeId": "bn_000541",
+      "fromVertexIndex": 73,
+      "toVertexIndex": 75,
+      "lengthM": 28,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "be_0000966"
+      ],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0001002",
+      "featureId": "bf_000015",
+      "partIndex": 0,
+      "fromNodeId": "bn_000541",
+      "toNodeId": "bn_000255",
+      "fromVertexIndex": 75,
+      "toVertexIndex": 79,
+      "lengthM": 85.8,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "be_0000966"
+      ],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0001003",
+      "featureId": "bf_000029",
+      "partIndex": 1,
+      "fromNodeId": "bn_000482",
+      "toNodeId": "bn_000541",
+      "fromVertexIndex": 6,
+      "toVertexIndex": 14,
+      "lengthM": 337.5,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
       "retiredAt": null
     }
   ]
