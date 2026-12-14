@@ -5383,6 +5383,24 @@
       ],
       "rulingIds": [],
       "note": "边界几何交点自动连通；规则版本 1"
+    },
+    {
+      "decisionId": "ncd_000312",
+      "connectionType": "connected",
+      "placements": [
+        {
+          "featureId": "bf_000028",
+          "partIndex": 0,
+          "vertexIndex": 70
+        },
+        {
+          "featureId": "bf_000016",
+          "partIndex": 0,
+          "vertexIndex": 314
+        }
+      ],
+      "rulingIds": [],
+      "note": "人工裁定：温泉路端点与环山路交汇处建立连通节点（原图 0.7 m 缝）"
     }
   ]
 }

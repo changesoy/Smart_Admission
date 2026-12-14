@@ -12309,13 +12309,15 @@
       ],
       "derivationType": "featureEndpoint",
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [
         "bn_000262"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "bn_000542"
+      ],
       "createdAt": "2026-12-13",
-      "retiredAt": null
+      "retiredAt": "2026-12-14"
     },
     {
       "nodeId": "bn_000536",
@@ -12465,6 +12467,33 @@
       "lifecycle": "active",
       "supersedes": [
         "bn_000536"
+      ],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "nodeId": "bn_000542",
+      "nodeType": "intersection",
+      "connectionType": "connected",
+      "label": "环山路×温泉路",
+      "placements": [
+        {
+          "featureId": "bf_000016",
+          "partIndex": 0,
+          "vertexIndex": 314
+        },
+        {
+          "featureId": "bf_000028",
+          "partIndex": 0,
+          "vertexIndex": 70
+        }
+      ],
+      "derivationType": "geometryIntersection",
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "bn_000535"
       ],
       "supersededBy": [],
       "createdAt": "2026-12-14",

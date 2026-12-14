@@ -6081,7 +6081,9 @@
       "supersedes": [
         "be_0000030"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "be_0000914"
+      ],
       "createdAt": "2026-11-21",
       "retiredAt": "2026-12-13"
     },
@@ -6100,7 +6102,9 @@
       "supersedes": [
         "be_0000030"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "be_0000913"
+      ],
       "createdAt": "2026-11-21",
       "retiredAt": "2026-12-13"
     },
@@ -9032,7 +9036,9 @@
       "supersedes": [
         "be_0000319"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "be_0000911"
+      ],
       "createdAt": "2026-12-07",
       "retiredAt": "2026-12-13"
     },
@@ -12101,7 +12107,9 @@
       "supersedes": [
         "be_0000568"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "be_0000916"
+      ],
       "createdAt": "2026-12-11",
       "retiredAt": "2026-12-13"
     },
@@ -12120,7 +12128,9 @@
       "supersedes": [
         "be_0000568"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "be_0000915"
+      ],
       "createdAt": "2026-12-11",
       "retiredAt": "2026-12-13"
     },
@@ -13407,7 +13417,9 @@
       "verificationStatus": "reviewed",
       "lifecycle": "retired",
       "supersedes": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "be_0000793"
+      ],
       "createdAt": "2026-12-12",
       "retiredAt": "2026-12-13"
     },
@@ -13424,7 +13436,9 @@
       "verificationStatus": "reviewed",
       "lifecycle": "retired",
       "supersedes": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "be_0000794"
+      ],
       "createdAt": "2026-12-12",
       "retiredAt": "2026-12-13"
     },
@@ -14865,7 +14879,9 @@
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "be_0000717"
+      ],
       "supersededBy": [],
       "createdAt": "2026-12-13",
       "retiredAt": null
@@ -14883,7 +14899,8 @@
       "verificationStatus": "reviewed",
       "lifecycle": "active",
       "supersedes": [
-        "be_0000460"
+        "be_0000460",
+        "be_0000718"
       ],
       "supersededBy": [],
       "createdAt": "2026-12-13",
@@ -16787,7 +16804,9 @@
         "be_0000701",
         "be_0000702"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "be_0000912"
+      ],
       "createdAt": "2026-12-13",
       "retiredAt": "2026-12-13"
     },
@@ -17020,7 +17039,9 @@
       "verificationStatus": "unreviewed",
       "lifecycle": "retired",
       "supersedes": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "be_0000909"
+      ],
       "createdAt": "2026-12-13",
       "retiredAt": "2026-12-13"
     },
@@ -17070,7 +17091,9 @@
       "boundaryEligible": true,
       "verificationStatus": "unreviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "be_0000906"
+      ],
       "supersededBy": [],
       "createdAt": "2026-12-13",
       "retiredAt": null
@@ -17107,7 +17130,9 @@
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "be_0000482"
+      ],
       "supersededBy": [],
       "createdAt": "2026-12-13",
       "retiredAt": null
@@ -17124,7 +17149,9 @@
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "be_0000894"
+      ],
       "supersededBy": [],
       "createdAt": "2026-12-13",
       "retiredAt": null
@@ -17141,7 +17168,9 @@
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "be_0000317"
+      ],
       "supersededBy": [],
       "createdAt": "2026-12-13",
       "retiredAt": null
@@ -17158,7 +17187,9 @@
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "be_0000316"
+      ],
       "supersededBy": [],
       "createdAt": "2026-12-13",
       "retiredAt": null
@@ -17175,7 +17206,9 @@
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "be_0000647"
+      ],
       "supersededBy": [],
       "createdAt": "2026-12-13",
       "retiredAt": null
@@ -17192,7 +17225,9 @@
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "be_0000646"
+      ],
       "supersededBy": [],
       "createdAt": "2026-12-13",
       "retiredAt": null
@@ -17587,7 +17622,9 @@
       "verificationStatus": "reviewed",
       "lifecycle": "retired",
       "supersedes": [],
-      "supersededBy": [],
+      "supersededBy": [
+        "be_0000946"
+      ],
       "createdAt": "2026-12-14",
       "retiredAt": "2026-12-14"
     },
@@ -17705,7 +17742,9 @@
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
       "lifecycle": "active",
-      "supersedes": [],
+      "supersedes": [
+        "be_0000939"
+      ],
       "supersededBy": [],
       "createdAt": "2026-12-14",
       "retiredAt": null
@@ -18102,13 +18141,16 @@
       "lengthM": 689.6,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [
         "be_0000744"
       ],
-      "supersededBy": [],
+      "supersededBy": [
+        "be_0001004",
+        "be_0001005"
+      ],
       "createdAt": "2026-12-13",
-      "retiredAt": null
+      "retiredAt": "2026-12-14"
     },
     {
       "edgeId": "be_0000969",
@@ -18214,11 +18256,11 @@
       "lengthM": 423.9,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "supersedes": [],
       "supersededBy": [],
       "createdAt": "2026-12-13",
-      "retiredAt": null
+      "retiredAt": "2026-12-14"
     },
     {
       "edgeId": "be_0000975",
@@ -18741,6 +18783,61 @@
       "fromVertexIndex": 6,
       "toVertexIndex": 14,
       "lengthM": 337.5,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0001004",
+      "featureId": "bf_000016",
+      "partIndex": 0,
+      "fromNodeId": "bn_000530",
+      "toNodeId": "bn_000542",
+      "fromVertexIndex": 313,
+      "toVertexIndex": 314,
+      "lengthM": 11.2,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "be_0000968"
+      ],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0001005",
+      "featureId": "bf_000016",
+      "partIndex": 0,
+      "fromNodeId": "bn_000542",
+      "toNodeId": "bn_000449",
+      "fromVertexIndex": 314,
+      "toVertexIndex": 333,
+      "lengthM": 678.4,
+      "boundaryEligible": true,
+      "verificationStatus": "reviewed",
+      "lifecycle": "active",
+      "supersedes": [
+        "be_0000968"
+      ],
+      "supersededBy": [],
+      "createdAt": "2026-12-14",
+      "retiredAt": null
+    },
+    {
+      "edgeId": "be_0001006",
+      "featureId": "bf_000028",
+      "partIndex": 0,
+      "fromNodeId": "bn_000464",
+      "toNodeId": "bn_000542",
+      "fromVertexIndex": 67,
+      "toVertexIndex": 70,
+      "lengthM": 423.9,
       "boundaryEligible": true,
       "verificationStatus": "reviewed",
       "lifecycle": "active",

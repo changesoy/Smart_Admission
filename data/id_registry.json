@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "counters": {
     "boundaryFeature": 83,
-    "networkNode": 541,
-    "networkEdge": 1003,
+    "networkNode": 542,
+    "networkEdge": 1006,
     "zoneRing": 48,
     "zoneStep": 321,
     "boundaryRuling": 13
@@ -19221,9 +19221,11 @@
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-14",
+      "supersededBy": [
+        "bn_000542"
+      ],
       "legacyRefs": [],
       "id": "bn_000535",
       "entityType": "networkNode",
@@ -19361,9 +19363,12 @@
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
-      "supersededBy": [],
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-14",
+      "supersededBy": [
+        "be_0001004",
+        "be_0001005"
+      ],
       "legacyRefs": [],
       "id": "be_0000968",
       "entityType": "networkEdge",
@@ -19415,8 +19420,8 @@
       "createdAt": "2026-12-13"
     },
     {
-      "lifecycle": "active",
-      "retiredAt": null,
+      "lifecycle": "retired",
+      "retiredAt": "2026-12-14",
       "supersededBy": [],
       "legacyRefs": [],
       "id": "be_0000974",
@@ -19871,6 +19876,42 @@
       "legacyRefs": [],
       "id": "br_000013",
       "entityType": "boundaryRuling",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "bn_000542",
+      "entityType": "networkNode",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0001004",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0001005",
+      "entityType": "networkEdge",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "lifecycle": "active",
+      "retiredAt": null,
+      "supersededBy": [],
+      "legacyRefs": [],
+      "id": "be_0001006",
+      "entityType": "networkEdge",
       "createdAt": "2026-12-14"
     }
   ]
