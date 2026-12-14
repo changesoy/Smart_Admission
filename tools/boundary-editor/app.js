@@ -42,6 +42,7 @@ const ui = {
   zoneSpecs: null,
   schools: [],
   zonesGeo: null,
+  districtGeo: null,
   features: null,
   nodes: [],
   edges: [],
@@ -58,6 +59,7 @@ const ui = {
   pathResult: null,
   exportText: "",
   map: null,
+  districtLayer: null,
   featureLayer: null,
   previewLayer: null,
   edgeLayerGroup: null,
@@ -233,6 +235,7 @@ const loadDataSource = async (mode) => {
   let edges;
   let features;
   let zonesGeo = null;
+  let districtGeo = null;
 
   if (mode === "mock") {
     zoneSpecs = await loadJson(mockUrl("mock-zone-spec.json"));
@@ -252,6 +255,7 @@ const loadDataSource = async (mode) => {
     zoneSpecs = await loadJson("/data/zone_specs.v2.json");
     features = await loadJson("/data/boundary_features.v2.geojson");
     zonesGeo = await loadJson("/data/zones.geojson", { optional: true });
+    districtGeo = await loadJson("/data/district.geojson", { optional: true });
     ui.schools = (await loadJson("/data/schools.json", { optional: true })) ?? [];
   }
 
@@ -266,6 +270,7 @@ const loadDataSource = async (mode) => {
 
   ui.zoneSpecs = zoneSpecs;
   ui.zonesGeo = zonesGeo;
+  ui.districtGeo = districtGeo;
   ui.features = features;
   ui.nodes = nodes.nodes;
   ui.edges = edges.edges;
@@ -620,6 +625,7 @@ const initMap = () => {
   const tileOptions = { subdomains, maxZoom: 18, attribution };
   L.tileLayer(vecUrl.replace("{token}", token), tileOptions).addTo(ui.map);
   L.tileLayer(cvaUrl.replace("{token}", token), { ...tileOptions, attribution: "" }).addTo(ui.map);
+  ui.districtLayer = L.layerGroup().addTo(ui.map);
   ui.featureLayer = L.layerGroup().addTo(ui.map);
   ui.previewLayer = L.layerGroup().addTo(ui.map);
   ui.edgeLayerGroup = L.layerGroup().addTo(ui.map);
@@ -628,12 +634,20 @@ const initMap = () => {
 
 const drawMap = () => {
   initMap();
+  ui.districtLayer.clearLayers();
   ui.featureLayer.clearLayers();
   ui.previewLayer.clearLayers();
   ui.edgeLayerGroup.clearLayers();
   ui.nodeLayerGroup.clearLayers();
   ui.edgeLayers.clear();
   ui.nodeLayers.clear();
+
+  if (ui.districtGeo?.features?.length) {
+    L.geoJSON(ui.districtGeo, {
+      interactive: false,
+      style: () => AppConfig.districtStyle,
+    }).addTo(ui.districtLayer);
+  }
 
   const allCoordinates = [];
 
