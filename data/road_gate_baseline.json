@@ -88,11 +88,6 @@
       "detail": "端点距最近要素 桃花源路 5588.9m"
     },
     {
-      "key": "dangling:bf_000020:0:start",
-      "type": "端点落空",
-      "detail": "端点距最近要素 梳洗河 233m"
-    },
-    {
       "key": "dangling:bf_000021:0:start",
       "type": "端点落空",
       "detail": "端点距最近要素 京沪铁路 599.5m"
@@ -123,14 +118,9 @@
       "detail": "端点距最近要素 明堂河 1027.1m"
     },
     {
-      "key": "dangling:bf_000050:0:start",
-      "type": "端点落空",
-      "detail": "端点距最近要素 万官大街 274.4m"
-    },
-    {
       "key": "dangling:bf_000050:0:end",
       "type": "端点落空",
-      "detail": "端点距最近要素 万官大街 18.5m"
+      "detail": "端点距最近要素 大官庄街 328m"
     },
     {
       "key": "dangling:bf_000054:0:start",
@@ -143,6 +133,21 @@
       "detail": "端点距最近要素 虎山路 166.6m"
     },
     {
+      "key": "dangling:bf_000076:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 大官庄街 427.8m"
+    },
+    {
+      "key": "dangling:bf_000077:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 梅山东路 675.6m"
+    },
+    {
+      "key": "dangling:bf_000078:0:start",
+      "type": "端点落空",
+      "detail": "端点距最近要素 盛和路 247.2m"
+    },
+    {
       "key": "multipart:bf_000004",
       "type": "同名多段不连通",
       "detail": "2 段线位互不共点，最近端点相距 1112.2m"
@@ -151,6 +156,11 @@
       "key": "multipart:bf_000029",
       "type": "同名多段不连通",
       "detail": "3 段线位互不共点，最近端点相距 412.3m"
+    },
+    {
+      "key": "multipart:bf_000075",
+      "type": "同名多段不连通",
+      "detail": "2 段线位互不共点，最近端点相距 116.7m"
     }
   ]
 }
