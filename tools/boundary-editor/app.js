@@ -28,6 +28,8 @@ import {
   reverseEdge,
   reverseStep,
   planRingOrientation,
+  addExclusionStep,
+  removeDraftStep,
   undo,
   redo,
   unselectEdge,
@@ -159,23 +161,32 @@ const noteStepIds = () =>
     ring.steps.filter((step) => step.side === "说明").map((step) => step.stepId),
   );
 
-/** 排除步骤自身组成排除轮廓，不参与外环闭合 */
-const exclusionStepIds = () =>
-  (ui.zoneSpec?.rings ?? []).flatMap((ring) =>
-    ring.steps.filter((step) => step.side === "排除").map((step) => step.stepId),
+/** 排除步骤自身组成排除轮廓，不参与外环闭合；含本次新建的排除步骤 */
+const exclusionStepIds = () => {
+  const formal = (ui.zoneSpec?.rings ?? []).flatMap((ring) =>
+    (ring.steps ?? [])
+      .filter((step) => step.side === "排除")
+      .map((step) => step.stepId),
   );
+  const draft = (ui.editor?.rings ?? []).flatMap((ring) =>
+    (ring.steps ?? [])
+      .filter((step) => step.draftCreated && step.side === "排除")
+      .map((step) => step.stepId),
+  );
+  return [...formal, ...draft];
+};
 
 const outerSkipStepIds = () => [...noteStepIds(), ...exclusionStepIds()];
 
 const currentEndNodeId = () => {
   const ring = currentRing();
   if (!ring) return null;
-  const activeSide = formalStepOf(currentStep()?.stepId)?.side;
+  const activeSide = stepSide(currentStep()?.stepId);
   const steps =
     activeSide === "排除"
-      ? ring.steps.filter((step) => formalStepOf(step.stepId)?.side === "排除")
+      ? ring.steps.filter((step) => stepSide(step.stepId) === "排除")
       : ring.steps.filter(
-          (step) => !["说明", "排除"].includes(formalStepOf(step.stepId)?.side),
+          (step) => !["说明", "排除"].includes(stepSide(step.stepId)),
         );
   const refs = steps.flatMap((step) => step.edgeRefs ?? []);
   if (refs.length === 0) return null;
@@ -192,6 +203,25 @@ const formalStepOf = (stepId) => {
   }
   return null;
 };
+
+/** 草稿中新建的排除步骤（不在正式 zone_specs 里） */
+const draftStepOf = (stepId) => {
+  for (const ring of ui.editor?.rings ?? []) {
+    const step = (ring.steps ?? []).find(
+      (item) => item.stepId === stepId && item.draftCreated,
+    );
+    if (step) return step;
+  }
+  return null;
+};
+
+/** 步骤方位：优先取草稿新建步骤自带的 side，其次取正式步骤 */
+const stepSide = (stepId) =>
+  draftStepOf(stepId)?.side ?? formalStepOf(stepId)?.side ?? null;
+
+/** 步骤原文：优先取草稿新建步骤自带的 text，其次取正式步骤 */
+const stepText = (stepId) =>
+  draftStepOf(stepId)?.text ?? formalStepOf(stepId)?.text ?? "";
 
 /* ------------------------------------------------------------------ */
 /* 数据加载与编辑器初始化                                               */
@@ -727,7 +757,7 @@ const renderMapColors = () => {
   const selected = new Map();
   (ui.editor.rings ?? []).forEach((ring) =>
     (ring.steps ?? []).forEach((step) => {
-      const side = formalStepOf(step.stepId)?.side ?? null;
+      const side = stepSide(step.stepId);
       (step.edgeRefs ?? []).forEach((ref) => {
         const entry = selected.get(ref.edgeId) ?? {
           normal: false,
@@ -902,7 +932,7 @@ const renderRingTabs = () => {
   } else if (formalHoles.length === 0) {
     holeNote.classList.remove("hidden");
     holeNote.textContent =
-      "当前学区没有正式洞环步骤。完全内嵌的排除区需先由 B 在 zone_specs 中补充步骤，编辑器不会自行新建步骤。";
+      "当前学区没有正式洞环步骤。需要扣除非重叠区域时，点「增加排除区域」新建排除步骤，围出闭合轮廓即可；每条排除区右侧的小叉号可去除。";
   } else {
     holeNote.classList.add("hidden");
   }
@@ -918,7 +948,6 @@ const renderSteps = () => {
   }
 
   ring.steps.forEach((step) => {
-    const formal = formalStepOf(step.stepId);
     const row = document.createElement("div");
     row.className = `step${step.stepId === ui.activeStepId ? " active" : ""}`;
     row.onclick = () => {
@@ -927,14 +956,29 @@ const renderSteps = () => {
       renderMapColors();
     };
 
-    const side = formal?.side ?? "说明";
+    const side = stepSide(step.stepId) ?? "说明";
     row.innerHTML =
       `<div class="step-head">` +
       `<span class="side${side === "排除" ? " exclude" : ""}">${escapeHtml(side)}</span>` +
-      `<span class="step-text">${escapeHtml(formal?.text ?? "")}</span>` +
+      `<span class="step-text">${escapeHtml(stepText(step.stepId))}</span>` +
       `<span class="step-id">${escapeHtml(step.stepId)}</span>` +
       `</div>` +
       `<div class="chips"></div>`;
+
+    if (side === "排除") {
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "step-remove";
+      removeBtn.title = step.draftCreated
+        ? "移除该排除区域（整步删除）"
+        : "去除该排除区域（清空绑定，保留步骤）";
+      removeBtn.textContent = "×";
+      removeBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        removeExclusionRegion(step.stepId);
+      });
+      row.querySelector(".step-head").append(removeBtn);
+    }
 
     const chips = row.querySelector(".chips");
     if ((step.edgeRefs ?? []).length === 0) {
@@ -1134,6 +1178,75 @@ const orientRing = ({ silent = false } = {}) => {
   return plan.reversedStepIds.length;
 };
 
+/** 新增排除区域：在外环追加一个「排除」步骤并激活，供点选边围出轮廓 */
+const addExclusionRegion = () => {
+  if (!ui.editor) return;
+  if (currentRing()?.role !== "outer") {
+    const outerIndex = ui.editor.rings.findIndex((ring) => ring.role === "outer");
+    if (outerIndex < 0) {
+      showBanner("当前学区没有外环，无法新增排除区域", "error");
+      return;
+    }
+    ui.ringIndex = outerIndex;
+  }
+  const result = addExclusionStep(ui.editor, {
+    ringIndex: ui.ringIndex,
+    decidedBy: ui.editor.createdBy,
+    decidedAt: today(),
+  });
+  if (!result.ok) {
+    showBanner(result.error, "error");
+    return;
+  }
+  ui.activeStepId = result.stepId;
+  ui.pathResult = null;
+  invalidateValidation();
+  renderAll();
+  showBanner(
+    `已新增排除区域 ${result.stepId}：点击地图上的边围出排除轮廓，闭合后即扣除此区域。`,
+    "info",
+  );
+};
+
+/** 去除排除区域：正式步骤仅清空绑定，草稿新建步骤整步移除；均需确认 */
+const removeExclusionRegion = (stepId) => {
+  const ring = currentRing();
+  const step = ring?.steps.find((item) => item.stepId === stepId);
+  if (!step) return;
+  const isDraft = Boolean(step.draftCreated);
+  const confirmed = window.confirm(
+    isDraft
+      ? `确认去除该排除区域（${stepId}）？\n该步骤是本次在编辑器中新建的，将从草稿中整步移除。`
+      : `确认去除该排除区域（${stepId}）？\n将清空该排除步骤已绑定的边，步骤定义保留（导入时写入空绑定）。`,
+  );
+  if (!confirmed) return;
+
+  const result = isDraft
+    ? removeDraftStep(ui.editor, {
+        ringIndex: ui.ringIndex,
+        stepId,
+        decidedBy: ui.editor.createdBy,
+        decidedAt: today(),
+      })
+    : clearStep(ui.editor, {
+        ringIndex: ui.ringIndex,
+        stepId,
+        decidedBy: ui.editor.createdBy,
+        decidedAt: today(),
+      });
+  if (!result.ok) {
+    showBanner(result.error, "error");
+    return;
+  }
+  if (ui.activeStepId === stepId) {
+    ui.activeStepId = currentRing()?.steps?.[0]?.stepId ?? null;
+  }
+  ui.pathResult = null;
+  invalidateValidation();
+  renderAll();
+  showBanner("已去除排除区域", "info");
+};
+
 const handleEdgeClick = (edgeId) => {
   if (!ui.editor) return;
   const ring = currentRing();
@@ -1146,8 +1259,8 @@ const handleEdgeClick = (edgeId) => {
     const activeStep = currentStep();
     unselect =
       step.stepId === activeStep?.stepId ||
-      (formalStepOf(step.stepId)?.side === "排除") ===
-        (formalStepOf(activeStep?.stepId)?.side === "排除");
+      (stepSide(step.stepId) === "排除") ===
+        (stepSide(activeStep?.stepId) === "排除");
   }
   let result;
   if (unselect) {
@@ -1733,6 +1846,8 @@ const bindEvents = () => {
       "success",
     );
   });
+
+  $("btn-add-exclusion").addEventListener("click", addExclusionRegion);
 
   $("btn-validate").addEventListener("click", () => {
     const result = runValidation();

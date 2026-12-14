@@ -629,6 +629,26 @@ button.primary:hover:not(:disabled) {
   font-family: Consolas, monospace;
 }
 
+.step-remove {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.step-remove:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
 .chips {
   display: flex;
   flex-direction: column;
