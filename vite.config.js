@@ -333,7 +333,15 @@ const zoneCreate = () => ({
   },
 });
 
+// 站点根路径: 默认 / ; 子路径部署时用环境变量 VITE_BASE 指定 (如 VITE_BASE=/mounttai/)
+// 构建时 index.html 中的绝对资源路径与 import.meta.env.BASE_URL 都会带此前缀。
+const BASE = (() => {
+  const raw = (process.env.VITE_BASE || "/").trim();
+  return `${raw.replace(/^\/+|\/+$/g, "") ? `/${raw.replace(/^\/+|\/+$/g, "")}` : ""}/`;
+})();
+
 export default defineConfig({
+  base: BASE,
   plugins: [copyData(), zoneDraftImport(), zoneCreate(), candidateReviewSave()],
   server: {
     proxy: apiProxy,

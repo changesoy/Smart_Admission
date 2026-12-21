@@ -150,7 +150,8 @@ const AppConfig = {
    * 联网地址搜索接口(同源相对路径,由 vite 代理或 Nginx 转发到后端)。
    * 服务端负责拼接 keyword、限定搜索范围(泰山区 + 岱岳区 + 泰山景区)与持有 token。
    */
-  searchApi: "/api/search",
+  // BASE_URL 由 Vite 注入(默认 "/", 子路径部署时为 "/mounttai/"), 保证同源子路径下仍指向本站
+  searchApi: `${(import.meta.env && import.meta.env.BASE_URL) || "/"}api/search`,
 
   /** 界面提示文案,供 RenderService 等模块引用 */
   texts: {
