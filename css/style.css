@@ -2211,3 +2211,24 @@ body {
 .street-ctl-dot--rail {
   background: #1f2937;
 }
+/* 学区显示筛选 - 让标签和复选框强制同一行 */
+.zone-filter-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 0.5rem !important;
+}
+.zone-filter-group > .form-check,
+.zone-filter-group > .form-check-inline {
+  float: none !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+  display: block !important;
+  white-space: nowrap;
+}
+.zone-filter-label {
+  flex-shrink: 0;
+  margin-bottom: 0 !important;
+  white-space: nowrap;
+}

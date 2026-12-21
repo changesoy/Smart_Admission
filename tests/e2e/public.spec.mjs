@@ -19,7 +19,7 @@ test("首页加载且不显示边界道路与路-路交点控件", async ({ page
   await expect(page.locator(".leaflet-intersectionPane-pane")).toHaveCount(0);
 });
 
-test("地址搜索返回学区并展示边界裁定说明", async ({ page }) => {
+test("地址搜索返回学区并展示学校信息", async ({ page }) => {
   await waitForApp(page);
 
   await page.locator("#searchInput").fill("山东省泰安第六中学新校区");
@@ -27,9 +27,10 @@ test("地址搜索返回学区并展示边界裁定说明", async ({ page }) => 
   await expect(firstSuggestion).toBeVisible();
   await firstSuggestion.click();
 
-  await expect(page.locator("#resultPanel")).toContainText("边界裁定说明");
-  await expect(page.locator("#resultPanel")).toContainText("双龙河");
-  await expect(page.locator("#resultPanel")).toContainText("唐王河");
+  await expect(page.locator("#resultPanel")).toContainText("学校信息");
+  await expect(page.locator("#resultPanel")).toContainText("山东省泰安第六中学新校区");
+  await expect(page.locator("#resultPanel")).not.toContainText("边界裁定说明");
+  await expect(page.locator("#resultPanel")).not.toContainText("边界逐段来源");
 });
 
 test("政策搜索可过滤并显示空状态", async ({ page }) => {

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * render.js - 渲染服务
  *
  * ⚠️ 修改前必读: CONTRIBUTING.md
@@ -12,7 +12,7 @@
  *   renderNoMatch()             - 渲染"未匹配学区"提示
  *   renderDefaultResultTip()    - 渲染默认引导提示
  *   renderError(message)        - 渲染加载错误状态
- *   setBoundaryNotice()         - 渲染网站说明与状态标签含义
+ *   setBoundaryNotice()         - 渲染网站说明
  *   dataStatusBadge(status)     - 资料核验状态标签
  *   accuracyBadge(accuracy)     - 边界精度状态标签
  *   safeText(value)             - XSS 安全的文本转义工具
@@ -120,13 +120,6 @@ const RenderService = (() => {
   /** 学段分组的面板标题 */
   const STAGE_LABELS = { primary: "小学学区", middle: "初中学区" };
 
-  /** 逐边来源表的来源三态标签 */
-  const SOURCE_BADGES = {
-    text: { label: "原文点名", cls: "text-bg-success" },
-    "ring-snap": { label: "按环推定", cls: "text-bg-info" },
-    legacy: { label: "待补线", cls: "text-bg-secondary" },
-  };
-
   /** 资料核验状态:用于在结果中直接区分官方来源、已核验与待核验内容 */
   const DATA_STATUS_BADGES = {
     official: { label: "官方来源", cls: "text-bg-success" },
@@ -156,7 +149,7 @@ const RenderService = (() => {
   /** 边界精度状态标签 */
   const accuracyBadge = (accuracy) => renderBadge(ACCURACY_BADGES, accuracy);
 
-  /** 渲染单个学区的详情块:学区名+招生范围+对应学校+关联政策+历年调整记录 */
+  /** 渲染单个学区的详情块:学区名+招生范围+学校信息+关联政策+历年调整记录 */
   const renderZoneBlock = (feature, ctx) => {
     const props = feature.properties;
 
@@ -193,50 +186,7 @@ const RenderService = (() => {
     html += `<div class="result-section-title">招生范围说明</div>`;
     html += `<div class="small">${safeText(props.description)}</div>`;
 
-    // 逐边来源与裁定只覆盖已抽取的试点学区,没有就整块不渲染
-    const specZones = (ctx.zoneSpecs && ctx.zoneSpecs.zones) || [];
-    const spec = specZones.find((z) => z.zoneId === props.zoneId);
-    const specRing = spec && spec.rings ? spec.rings[0] : null;
-
-    if (spec && (spec.rulings || []).length > 0) {
-      html += `<div class="result-section-title">边界裁定说明</div>`;
-      html += `<ul class="small mb-1 ps-3">`;
-      spec.rulings.forEach((ruling) => {
-        html += `<li>${safeText(ruling.edge)}界原文“${safeText(ruling.original)}”，当前按“${safeText(ruling.adopted)}”绘制`;
-        if (ruling.decidedAt) {
-          html += `（${safeText(ruling.decidedAt)} 裁定）`;
-        }
-        if (ruling.reason) {
-          html += `<div class="text-muted">依据：${safeText(ruling.reason)}</div>`;
-        }
-        html += `</li>`;
-      });
-      html += `</ul>`;
-    }
-
-    if (specRing) {
-      html += `<div class="result-section-title">边界逐段来源</div>`;
-      html += `<div class="small text-muted mb-1">逐段反查最贴近的道路/河流,从某个路口出发沿该要素走到下一个路口。</div>`;
-      html += `<ol class="small mb-1 ps-3">`;
-      specRing.steps.forEach((step) => {
-        const badge = SOURCE_BADGES[step.source] || SOURCE_BADGES.legacy;
-        const along = step.along
-          ? safeText(step.along.name || step.along.roadId)
-          : "无具名要素";
-        html += `<li>${safeText(step.side)} 沿 ${along} ${Math.round(step.lengthM)} 米`;
-        html += ` <span class="badge ${badge.cls}">${badge.label}</span>`;
-        if (step.needsRuling) {
-          html += ` <span class="badge text-bg-warning">待裁定</span>`;
-        }
-        html += `</li>`;
-      });
-      html += `</ol>`;
-      const pending = (specRing.needsRulingSteps || []).length;
-      const passed = specRing.verification && specRing.verification.ok;
-      html += `<div class="small text-muted">契约自检:${passed ? "通过" : "未通过"};待裁定 ${pending} 段</div>`;
-    }
-
-    html += `<div class="result-section-title">对应学校</div>`;
+    html += `<div class="result-section-title">学校信息</div>`;
     if (!school) {
       html += `<div class="text-muted small">暂未关联学校信息</div>`;
     } else {
@@ -343,7 +293,7 @@ const RenderService = (() => {
     }
   };
 
-  /** 渲染网站说明:项目身份、资料来源与状态标签含义 */
+  /** 渲染网站说明:项目身份与资料来源 */
   const setBoundaryNotice = () => {
     const container = document.getElementById("boundaryNotice");
     if (!container) return;
@@ -352,10 +302,6 @@ const RenderService = (() => {
       `<ul>` +
       `<li>本站由智慧入学·学区治理课题组维护，汇总泰山区义务教育入学相关的公开政策、学校信息和学区资料。</li>` +
       `<li>政策卡片标注发布机构、发布日期与原文链接；学区与学校结果标注资料来源、适用年份和核验状态。</li>` +
-      `<li><span class="badge text-bg-success">官方来源</span> / <span class="badge text-bg-success">已核验</span> 表示资料有公开文件或政策依据；<span class="badge text-bg-warning">待核验</span> 表示仍为人工整理或近似内容。</li>` +
-      `<li>“边界裁定说明”列出官方原文与当前绘制不一致的边界、采信结果和裁定日期。</li>` +
-      `<li>入学条件自查依据当年招生工作方案提示需核验的条件和建议材料，不预测录取结果。</li>` +
-      `<li>联系方式来自公开资料；本机记录只保存在当前浏览器，不会发送到任何单位。</li>` +
       `<li>地址或情形无法判定时，请通过下方联系方式或教育主管部门确认。</li>` +
       `</ul>` +
       `</div>`;
