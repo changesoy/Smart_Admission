@@ -152,12 +152,11 @@ data/current.json ──► version ──► data/releases/<version>/ ──►
 ### 4.4 数据可信状态
 
 发布数据通过 `dataStatus`、`geometryAccuracy`、`sourceName`、`verifiedDate` 等字段记录来源与核验程度。
-公众查询面在学区结果、学校卡片和 FAQ 中直接展示这些状态，不在页面重复笼统的免责声明：
+公众查询面当前在学校卡片中展示资料来源，FAQ 中展示核验状态，不在页面重复笼统的免责声明：
 
-- `official` / `verified`：有公开文件或政策依据，显示为“官方来源”或“已核验”；
-- `estimated`：人工整理或近似内容，显示为“待核验”；
-- `disputed`：存在争议，显示为“有争议”；
-- `manualApproximation`：边界为人工绘制，单独标注“人工绘制”。
+- `official` / `verified`：有公开文件或政策依据，FAQ 显示为“官方来源”或“已核验”；
+- `estimated`：人工整理或近似内容，FAQ 显示为“待核验”；
+- `disputed`：存在争议，FAQ 显示为“有争议”。
 
 新增数据字段时，应同时确认前端是否有对应的状态展示，避免数据层记录了不确定性、展示层却抹平。
 

@@ -14,7 +14,6 @@
  *   renderError(message)        - 渲染加载错误状态
  *   setBoundaryNotice()         - 渲染网站说明
  *   dataStatusBadge(status)     - 资料核验状态标签
- *   accuracyBadge(accuracy)     - 边界精度状态标签
  *   safeText(value)             - XSS 安全的文本转义工具
  *
  * 数据格式:
@@ -128,13 +127,6 @@ const RenderService = (() => {
     disputed: { label: "有争议", cls: "text-bg-danger" },
   };
 
-  /** 边界精度状态:说明几何是人工绘制、按边界派生还是实测 */
-  const ACCURACY_BADGES = {
-    manualApproximation: { label: "人工绘制", cls: "text-bg-warning" },
-    "boundary-derived": { label: "边界派生", cls: "text-bg-info" },
-    surveyed: { label: "实测边界", cls: "text-bg-success" },
-  };
-
   /** 根据状态字典生成标签,未知状态不渲染 */
   const renderBadge = (badges, key) => {
     const badge = badges[key];
@@ -145,9 +137,6 @@ const RenderService = (() => {
 
   /** 资料核验状态标签 */
   const dataStatusBadge = (status) => renderBadge(DATA_STATUS_BADGES, status);
-
-  /** 边界精度状态标签 */
-  const accuracyBadge = (accuracy) => renderBadge(ACCURACY_BADGES, accuracy);
 
   /** 渲染单个学区的详情块:学区名+招生范围+学校信息+关联政策+历年调整记录 */
   const renderZoneBlock = (feature, ctx) => {
@@ -172,16 +161,6 @@ const RenderService = (() => {
 
     let html = "";
     html += `<div class="result-zone-name"><i class="bi bi-bookmark-fill text-warning"></i> ${safeText(displayName)}</div>`;
-    html += `<div class="result-meta">`;
-    if (props.sourceName) {
-      html += `<span class="result-meta-item"><i class="bi bi-journal-text"></i>${safeText(props.sourceName)}</span>`;
-    }
-    if (props.year) {
-      html += `<span class="result-meta-item">${safeText(props.year)}年</span>`;
-    }
-    html += dataStatusBadge(props.dataStatus);
-    html += accuracyBadge(props.geometryAccuracy);
-    html += `</div>`;
 
     html += `<div class="result-section-title">招生范围说明</div>`;
     html += `<div class="small">${safeText(props.description)}</div>`;
@@ -191,7 +170,6 @@ const RenderService = (() => {
       html += `<div class="text-muted small">暂未关联学校信息</div>`;
     } else {
       html += `<div class="zone-school-card">`;
-      html += `<div class="zone-school-name">${safeText(school.name)}${dataStatusBadge(school.dataStatus)}</div>`;
       html += `<div class="zone-meta-grid">`;
       html += `<div><span>学校地址：</span><strong>${safeText(school.address)}</strong></div>`;
       html += `<div><span>联系电话：</span><strong>${safeText(school.phone)}</strong></div>`;
@@ -301,7 +279,7 @@ const RenderService = (() => {
       `<div class="boundary-notice">` +
       `<ul>` +
       `<li>本站由智慧入学·学区治理课题组维护，汇总泰山区义务教育入学相关的公开政策、学校信息和学区资料。</li>` +
-      `<li>政策卡片标注发布机构、发布日期与原文链接；学区与学校结果标注资料来源、适用年份和核验状态。</li>` +
+      `<li>政策卡片标注发布机构、发布日期与原文链接；学校信息标注资料来源。</li>` +
       `<li>地址或情形无法判定时，请通过下方联系方式或教育主管部门确认。</li>` +
       `</ul>` +
       `</div>`;
@@ -316,7 +294,6 @@ const RenderService = (() => {
     renderError,
     setBoundaryNotice,
     dataStatusBadge,
-    accuracyBadge,
     safeText,
     safeUrl,
   };

@@ -357,45 +357,16 @@ body {
   display: inline-block;
 }
 
-/* 结果中的资料来源与核验状态 */
-.result-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 0.6rem;
-  margin-bottom: 0.75rem;
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-}
-
-.result-meta-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.result-meta .badge,
-.zone-school-name .badge,
 .faq-meta .badge {
   font-weight: 500;
 }
 
-/* 对应学校信息 */
+/* 学校信息卡片 */
 .zone-school-card {
   padding: 0.9rem;
   border: 1px solid var(--border-light);
   border-radius: 10px;
   background: var(--bg-color);
-}
-
-.zone-school-name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-  font-weight: 700;
-  color: var(--text-primary);
 }
 
 .zone-meta-grid {
