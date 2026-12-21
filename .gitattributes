@@ -1,3 +1,4 @@
-# 数据文件按 CRLF 检出，保证 data/releases 清单的 bytes/sha256 在所有平台一致。
-# 已发布版本的清单按 CRLF 口径生成（见 2026.09.5），改动前先确认现有清单口径。
-data/** text eol=crlf
+# 数据文件统一按 LF 检出，保证 data/releases 清单的 bytes/sha256 在所有平台一致。
+# 自 2026.12.22 起，生成发布包时会先把文件换行统一为 LF 再计算哈希（见 scripts/cli/data/new-data-release.mjs）；
+# 更早的历史发布版本保留原样，不参与当前发布门禁校验。
+data/** text eol=lf

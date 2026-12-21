@@ -1,0 +1,82 @@
+{
+  "version": "2026.12.22",
+  "generatedAt": "2026-12-21T05:03:45.379Z",
+  "effectiveYear": 2026,
+  "files": [
+    {
+      "name": "zones.geojson",
+      "bytes": 487848,
+      "sha256": "319eaee14a0c6efdc781edd4f591fa42de8bb98741b258c2692d200d30b499b3"
+    },
+    {
+      "name": "district.geojson",
+      "bytes": 32146,
+      "sha256": "9f3413ee9a8353f288d5c142e417a312aef4367cef229073d43a332582c44f6e"
+    },
+    {
+      "name": "roads.geojson",
+      "bytes": 432413,
+      "sha256": "dae3101faa9d7ab146a6c97cd24aed488b0675e412fca0b28663da3966491d70"
+    },
+    {
+      "name": "intersections.geojson",
+      "bytes": 180814,
+      "sha256": "ce1f26dc246d16533726d85101e613d4215d112767782761c1d0bbf7aa084dfe"
+    },
+    {
+      "name": "zone_specs.json",
+      "bytes": 71321,
+      "sha256": "048e1a9f411745ba3c4dd0a9166ec9a6ce7130e149b93c7165b9a143b4a5a0a0"
+    },
+    {
+      "name": "schools.json",
+      "bytes": 73951,
+      "sha256": "8f6079e50adc4fc0eb6b689c1d993f748cf216d1a2372c022016f054cb6c6ff1"
+    },
+    {
+      "name": "policies.json",
+      "bytes": 32112,
+      "sha256": "9739f1be81123de1ccaa4e99b3bdb24638ed53a1d38b151708bd69984916fd9b"
+    },
+    {
+      "name": "faq.json",
+      "bytes": 8884,
+      "sha256": "f602d55ed7c66bbbdfd874aafe86b828cfa0a4f74932723eaa09a1c411c83e26"
+    },
+    {
+      "name": "contacts.json",
+      "bytes": 1308,
+      "sha256": "75880979a5ccde069185981d1ae6360d1f51ee6187d395f15db74b488385dc01"
+    },
+    {
+      "name": "policy_diff.json",
+      "bytes": 24934,
+      "sha256": "8ab8d1dcf2179a591e32a7c9aac8e2c47a27f31b7d767c5c0ce2d540797ea7c0"
+    },
+    {
+      "name": "address_points.json",
+      "bytes": 6413,
+      "sha256": "c9df82db5e7170b19ad75f81bce9f248205a8ce5927340b06272a6a22fad6b74"
+    },
+    {
+      "name": "keywords_index.json",
+      "bytes": 36475,
+      "sha256": "31f2d539262062a2fca9eee78da6ba07d2e4cb676fa9f7262228b53da45dc6eb"
+    },
+    {
+      "name": "zones_history.json",
+      "bytes": 3228,
+      "sha256": "fef46fcfafd5d80cdcb03dbd639062aabf874bbefcdfeaa938afea7fdd7246a9"
+    },
+    {
+      "name": "rumors.json",
+      "bytes": 3747,
+      "sha256": "89ee30c70a71b3a4ec56634d8ea83891daac6af768cc8eb11a1a301579acf4de"
+    },
+    {
+      "name": "simulator_rules.json",
+      "bytes": 24851,
+      "sha256": "272fc86e924da17f2a5003f005c7f75db42e6acc705d1b899145cb9b6a8adba0"
+    }
+  ]
+}

@@ -257,6 +257,7 @@ curl -s https://<你的域名>/api/version
 - `DATA_DIR` 按样例指向 `dist/data`，因此 `/api/version` 上报的就是线上实际提供的数据版本；若改为指向仓库 `data/`，需要同时同步两处数据。
 - 指针与发布包规则见 [CONTRIBUTING.md 4.5 / 4.6 节](../CONTRIBUTING.md)（版本号格式 `YYYY.MM.N`，已发布快照不可修改）。
 - **不要**为了数据更新再跑一次 `npm run build`，否则 `dist/data/releases/` 中的历史版本会被清空，无法快速回滚。
+- 自 `2026.12.22` 起发布快照统一按 LF 写盘与计算清单（`.gitattributes` 同步为 `eol=lf`），Windows / Linux 全新 clone 的校验结果一致；更早版本保留原样，回滚到旧版本请使用部署目录中保留的原文件，不要依赖全新 clone 中的旧版本目录。
 
 **回滚**：把 `/opt/smart-admission/dist/data/current.json` 的 `version` 改回上一版本即可（该版本目录需仍存在于 `dist/data/releases/`），无需重启；若指针指向不存在的版本，页面会显示带失败文件路径的错误提示而不会白屏。
 
@@ -305,7 +306,7 @@ sudo systemctl restart smart-admission
 数据版本流程（工作副本 → 生成快照 → 切换指针 → 回滚）与 `check:release` 的完整拒发项清单见
 [CONTRIBUTING.md 第 4.5 / 4.6 节](../CONTRIBUTING.md)，此处不重复。
 
-> 门禁当前状态：**通过**（`2026.12.21`，0 拒发、15 项提示）。提示项主要是占位数据与未被引用的
+> 门禁当前状态：**通过**（`2026.12.22`，0 拒发、15 项提示）。提示项主要是占位数据与未被引用的
 > 学校/政策，不阻断发布；新增拒发问题时应先修数据，不要放宽门禁规则。
 
 ### 持续集成（CI）

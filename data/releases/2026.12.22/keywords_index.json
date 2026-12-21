@@ -1,0 +1,1584 @@
+[
+  {
+    "keyword": "泰安望岳中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_002"
+    ],
+    "displayName": "泰安望岳中学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "望岳中学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "望岳中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_002"
+    ],
+    "displayName": "泰安望岳中学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安望岳中学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "望岳东路",
+    "type": "道路",
+    "matchedZoneIds": [
+      "zone_002"
+    ],
+    "displayName": "望岳东路",
+    "matchMode": "fuzzy",
+    "weight": 50,
+    "aliases": [],
+    "note": "学校地址道路名匹配"
+  },
+  {
+    "keyword": "灵山大街",
+    "type": "道路",
+    "matchedZoneIds": [
+      "zone_002"
+    ],
+    "displayName": "灵山大街",
+    "matchMode": "fuzzy",
+    "weight": 50,
+    "aliases": [],
+    "note": "学区边界道路名匹配"
+  },
+  {
+    "keyword": "长城路",
+    "type": "道路",
+    "matchedZoneIds": [
+      "zone_002"
+    ],
+    "displayName": "长城路",
+    "matchMode": "fuzzy",
+    "weight": 50,
+    "aliases": [],
+    "note": "学区边界道路名匹配"
+  },
+  {
+    "keyword": "山东省泰安第六中学新校区",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_006"
+    ],
+    "displayName": "山东省泰安第六中学新校区",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "泰安六中新校区",
+      "六中新校区"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "泰安六中新校区",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_006"
+    ],
+    "displayName": "山东省泰安第六中学新校区",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "山东省泰安第六中学新校区"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "花园路",
+    "type": "道路",
+    "matchedZoneIds": [
+      "zone_006"
+    ],
+    "displayName": "花园路",
+    "matchMode": "fuzzy",
+    "weight": 50,
+    "aliases": [],
+    "note": "学校地址道路名匹配"
+  },
+  {
+    "keyword": "双龙河",
+    "type": "地标",
+    "matchedZoneIds": [
+      "zone_006"
+    ],
+    "displayName": "双龙河",
+    "matchMode": "fuzzy",
+    "weight": 40,
+    "aliases": [],
+    "note": "学区边界地标匹配"
+  },
+  {
+    "keyword": "迎春路",
+    "type": "道路",
+    "matchedZoneIds": [
+      "zone_006"
+    ],
+    "displayName": "迎春路",
+    "matchMode": "fuzzy",
+    "weight": 50,
+    "aliases": [],
+    "note": "学区边界道路名匹配"
+  },
+  {
+    "keyword": "山东省泰安东岳中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_004"
+    ],
+    "displayName": "山东省泰安东岳中学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "东岳中学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "东岳中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_004"
+    ],
+    "displayName": "山东省泰安东岳中学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "山东省泰安东岳中学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "岱宗大街",
+    "type": "道路",
+    "matchedZoneIds": [
+      "zone_004"
+    ],
+    "displayName": "岱宗大街",
+    "matchMode": "fuzzy",
+    "weight": 50,
+    "aliases": [],
+    "note": "学校地址道路名匹配"
+  },
+  {
+    "keyword": "唐王河",
+    "type": "地标",
+    "matchedZoneIds": [
+      "zone_004"
+    ],
+    "displayName": "唐王河",
+    "matchMode": "fuzzy",
+    "weight": 40,
+    "aliases": [],
+    "note": "学区边界地标匹配"
+  },
+  {
+    "keyword": "温泉路",
+    "type": "道路",
+    "matchedZoneIds": [
+      "zone_004"
+    ],
+    "displayName": "温泉路",
+    "matchMode": "fuzzy",
+    "weight": 50,
+    "aliases": [],
+    "note": "学区边界道路名匹配"
+  },
+  {
+    "keyword": "泰安一中萃英学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_010"
+    ],
+    "displayName": "泰安一中萃英学校",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "萃英学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "萃英学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_010"
+    ],
+    "displayName": "泰安一中萃英学校",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安一中萃英学校"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "青年路",
+    "type": "道路",
+    "matchedZoneIds": [
+      "zone_010"
+    ],
+    "displayName": "青年路",
+    "matchMode": "fuzzy",
+    "weight": 50,
+    "aliases": [],
+    "note": "学校地址道路名匹配"
+  },
+  {
+    "keyword": "红门路",
+    "type": "道路",
+    "matchedZoneIds": [
+      "zone_010"
+    ],
+    "displayName": "红门路",
+    "matchMode": "fuzzy",
+    "weight": 50,
+    "aliases": [],
+    "note": "学区边界道路名匹配"
+  },
+  {
+    "keyword": "岱宗大街",
+    "type": "道路",
+    "matchedZoneIds": [
+      "zone_010"
+    ],
+    "displayName": "岱宗大街",
+    "matchMode": "fuzzy",
+    "weight": 50,
+    "aliases": [],
+    "note": "学区边界道路名匹配"
+  },
+  {
+    "keyword": "泰安市第一实验学校花园校区",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_016"
+    ],
+    "displayName": "泰安市第一实验学校花园校区",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "花园校区",
+      "一实花园"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "花园校区",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_016"
+    ],
+    "displayName": "泰安市第一实验学校花园校区",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市第一实验学校花园校区"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "花园小区",
+    "type": "社区",
+    "matchedZoneIds": [
+      "zone_016"
+    ],
+    "displayName": "花园小区",
+    "matchMode": "fuzzy",
+    "weight": 50,
+    "aliases": [],
+    "note": "学校地址社区名匹配"
+  },
+  {
+    "keyword": "温泉路",
+    "type": "道路",
+    "matchedZoneIds": [
+      "zone_016"
+    ],
+    "displayName": "温泉路",
+    "matchMode": "fuzzy",
+    "weight": 50,
+    "aliases": [],
+    "note": "学区边界道路名匹配"
+  },
+  {
+    "keyword": "唐王河",
+    "type": "地标",
+    "matchedZoneIds": [
+      "zone_016"
+    ],
+    "displayName": "唐王河",
+    "matchMode": "fuzzy",
+    "weight": 40,
+    "aliases": [],
+    "note": "学区边界地标匹配"
+  },
+  {
+    "keyword": "山东省泰安第六中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_003"
+    ],
+    "displayName": "山东省泰安第六中学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "泰安六中"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "泰安六中",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_003"
+    ],
+    "displayName": "山东省泰安第六中学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "山东省泰安第六中学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区凤台学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_031"
+    ],
+    "displayName": "泰安市泰山区凤台学校",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "凤台学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "凤台学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_031"
+    ],
+    "displayName": "泰安市泰山区凤台学校",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区凤台学校"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区凤台小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_032"
+    ],
+    "displayName": "泰安市泰山区凤台小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "凤台学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "凤台学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_032"
+    ],
+    "displayName": "泰安市泰山区凤台小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区凤台小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安泰山实验中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_033"
+    ],
+    "displayName": "泰安泰山实验中学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "泰山实验"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "泰山实验",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_033"
+    ],
+    "displayName": "泰安泰山实验中学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安泰山实验中学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "山东省泰安南关中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_034"
+    ],
+    "displayName": "山东省泰安南关中学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "南关中学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "南关中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_034"
+    ],
+    "displayName": "山东省泰安南关中学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "山东省泰安南关中学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区泰前中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_035"
+    ],
+    "displayName": "泰安市泰山区泰前中学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "泰前中学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "泰前中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_035"
+    ],
+    "displayName": "泰安市泰山区泰前中学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区泰前中学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰山学院附属中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_036"
+    ],
+    "displayName": "泰山学院附属中学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "学院附中"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "学院附中",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_036"
+    ],
+    "displayName": "泰山学院附属中学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰山学院附属中学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "山东省泰安迎春学校（初中部）",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_039"
+    ],
+    "displayName": "山东省泰安迎春学校（初中部）",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "迎春学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "迎春学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_039"
+    ],
+    "displayName": "山东省泰安迎春学校（初中部）",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "山东省泰安迎春学校（初中部）"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "山东省泰安东岳中学兴隆校区",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_040"
+    ],
+    "displayName": "山东省泰安东岳中学兴隆校区",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "东岳中学兴隆校区"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "东岳中学兴隆校区",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_040"
+    ],
+    "displayName": "山东省泰安东岳中学兴隆校区",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "山东省泰安东岳中学兴隆校区"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "山东省泰安东岳中学（小学部）",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_041"
+    ],
+    "displayName": "山东省泰安东岳中学（小学部）",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "泰安东岳中学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "泰安东岳中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_041"
+    ],
+    "displayName": "山东省泰安东岳中学（小学部）",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "山东省泰安东岳中学（小学部）"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区泰前中学（小学部）",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_043"
+    ],
+    "displayName": "泰安市泰山区泰前中学（小学部）",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "泰前中学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "泰前中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_043"
+    ],
+    "displayName": "泰安市泰山区泰前中学（小学部）",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区泰前中学（小学部）"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区上高学校（初中部）",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_044"
+    ],
+    "displayName": "泰安市泰山区上高学校（初中部）",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "上高学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "上高学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_044"
+    ],
+    "displayName": "泰安市泰山区上高学校（初中部）",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区上高学校（初中部）"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区上高学校（小学部）",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_045"
+    ],
+    "displayName": "泰安市泰山区上高学校（小学部）",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "上高学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "上高学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_045"
+    ],
+    "displayName": "泰安市泰山区上高学校（小学部）",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区上高学校（小学部）"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区第二实验学校（小学部）",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_046"
+    ],
+    "displayName": "泰安市泰山区第二实验学校（小学部）",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "第二实验学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "第二实验学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_046"
+    ],
+    "displayName": "泰安市泰山区第二实验学校（小学部）",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区第二实验学校（小学部）"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区第二实验学校（初中部）",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_047"
+    ],
+    "displayName": "泰安市泰山区第二实验学校（初中部）",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "第二实验学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "第二实验学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_047"
+    ],
+    "displayName": "泰安市泰山区第二实验学校（初中部）",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区第二实验学校（初中部）"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区梅山路中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_048"
+    ],
+    "displayName": "泰安市泰山区梅山路中学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "梅山路中学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "梅山路中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_048"
+    ],
+    "displayName": "泰安市泰山区梅山路中学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区梅山路中学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "山东省泰安市实验学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_049"
+    ],
+    "displayName": "山东省泰安市实验学校",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "市实验学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "市实验学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_049"
+    ],
+    "displayName": "山东省泰安市实验学校",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "山东省泰安市实验学校"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "山东省泰安师范学校附属学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_050"
+    ],
+    "displayName": "山东省泰安师范学校附属学校",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "泰师附校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "泰师附校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_050"
+    ],
+    "displayName": "山东省泰安师范学校附属学校",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "山东省泰安师范学校附属学校"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市第一实验学校通天街校区",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_051"
+    ],
+    "displayName": "泰安市第一实验学校通天街校区",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "通天街校区"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "通天街校区",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_051"
+    ],
+    "displayName": "泰安市第一实验学校通天街校区",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市第一实验学校通天街校区"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区温泉路小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_052"
+    ],
+    "displayName": "泰安市泰山区温泉路小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "温泉路小学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "温泉路小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_052"
+    ],
+    "displayName": "泰安市泰山区温泉路小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区温泉路小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市财源办事处仓库路学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_053"
+    ],
+    "displayName": "泰安市财源办事处仓库路学校",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "仓库路学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "仓库路学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_053"
+    ],
+    "displayName": "泰安市财源办事处仓库路学校",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市财源办事处仓库路学校"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市财源办事处西关学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_054"
+    ],
+    "displayName": "泰安市财源办事处西关学校",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "西关学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "西关学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_054"
+    ],
+    "displayName": "泰安市财源办事处西关学校",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市财源办事处西关学校"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市财源办事处财源学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_055"
+    ],
+    "displayName": "泰安市财源办事处财源学校",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "财源学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "财源学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_055"
+    ],
+    "displayName": "泰安市财源办事处财源学校",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市财源办事处财源学校"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市财源办事处七里埠学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_056"
+    ],
+    "displayName": "泰安市财源办事处七里埠学校",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "七里埠学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "七里埠学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_056"
+    ],
+    "displayName": "泰安市财源办事处七里埠学校",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市财源办事处七里埠学校"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区财源实验学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_057"
+    ],
+    "displayName": "泰安市泰山区财源实验学校",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "财源实验学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "财源实验学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_057"
+    ],
+    "displayName": "泰安市泰山区财源实验学校",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区财源实验学校"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市财源办事处旧镇小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_058"
+    ],
+    "displayName": "泰安市财源办事处旧镇小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "旧镇小学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "旧镇小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_058"
+    ],
+    "displayName": "泰安市财源办事处旧镇小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市财源办事处旧镇小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市岱庙办事处东关小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_059"
+    ],
+    "displayName": "泰安市岱庙办事处东关小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "东关小学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "东关小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_059"
+    ],
+    "displayName": "泰安市岱庙办事处东关小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市岱庙办事处东关小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市岱庙办事处南关学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_060"
+    ],
+    "displayName": "泰安市岱庙办事处南关学校",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "南关学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "南关学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_060"
+    ],
+    "displayName": "泰安市岱庙办事处南关学校",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市岱庙办事处南关学校"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市岱庙办事处粮食市学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_061"
+    ],
+    "displayName": "泰安市岱庙办事处粮食市学校",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "粮食市学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "粮食市学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_061"
+    ],
+    "displayName": "泰安市岱庙办事处粮食市学校",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市岱庙办事处粮食市学校"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区岱庙实验学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_062"
+    ],
+    "displayName": "泰安市泰山区岱庙实验学校",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "岱庙实验学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "岱庙实验学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_062"
+    ],
+    "displayName": "泰安市泰山区岱庙实验学校",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区岱庙实验学校"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市岱庙办事处三友小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_063"
+    ],
+    "displayName": "泰安市岱庙办事处三友小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "三友小学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "三友小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_063"
+    ],
+    "displayName": "泰安市岱庙办事处三友小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市岱庙办事处三友小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰山冯玉祥小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_064"
+    ],
+    "displayName": "泰山冯玉祥小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "泰山冯玉祥小"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "泰山冯玉祥小",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_064"
+    ],
+    "displayName": "泰山冯玉祥小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰山冯玉祥小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区文化路小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_065"
+    ],
+    "displayName": "泰安市泰山区文化路小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "文化路小学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "文化路小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_065"
+    ],
+    "displayName": "泰安市泰山区文化路小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区文化路小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰前办事处迎胜小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_066"
+    ],
+    "displayName": "泰安市泰前办事处迎胜小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "泰前迎胜小学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "泰前迎胜小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_066"
+    ],
+    "displayName": "泰安市泰前办事处迎胜小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰前办事处迎胜小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区泰前街道办事处御碑楼小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_067"
+    ],
+    "displayName": "泰安市泰山区泰前街道办事处御碑楼小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "泰前御碑楼小"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "泰前御碑楼小",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_067"
+    ],
+    "displayName": "泰安市泰山区泰前街道办事处御碑楼小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区泰前街道办事处御碑楼小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区泰前办事处岱道庵小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_068"
+    ],
+    "displayName": "泰安市泰山区泰前办事处岱道庵小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "泰前岱道庵小"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "泰前岱道庵小",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_068"
+    ],
+    "displayName": "泰安市泰山区泰前办事处岱道庵小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区泰前办事处岱道庵小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区上高街道办事处中心小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_069"
+    ],
+    "displayName": "泰安市泰山区上高街道办事处中心小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "上高中心小学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "上高中心小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_069"
+    ],
+    "displayName": "泰安市泰山区上高街道办事处中心小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区上高街道办事处中心小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区徐家楼街道办事处泮河中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_070"
+    ],
+    "displayName": "泰安市泰山区徐家楼街道办事处泮河中学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "徐家楼街道办事处泮河中学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "徐家楼街道办事处泮河中学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_070"
+    ],
+    "displayName": "泰安市泰山区徐家楼街道办事处泮河中学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区徐家楼街道办事处泮河中学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区徐家楼街道办事处大白峪小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_071"
+    ],
+    "displayName": "泰安市泰山区徐家楼街道办事处大白峪小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "徐家楼大白峪"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "徐家楼大白峪",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_071"
+    ],
+    "displayName": "泰安市泰山区徐家楼街道办事处大白峪小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区徐家楼街道办事处大白峪小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区徐家楼街道办事处栗家庄小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_072"
+    ],
+    "displayName": "泰安市泰山区徐家楼街道办事处栗家庄小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "徐家楼栗家庄"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "徐家楼栗家庄",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_072"
+    ],
+    "displayName": "泰安市泰山区徐家楼街道办事处栗家庄小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区徐家楼街道办事处栗家庄小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区徐家楼街道办事处白峪店子小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_073"
+    ],
+    "displayName": "泰安市泰山区徐家楼街道办事处白峪店子小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "徐家楼白峪店"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "徐家楼白峪店",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_073"
+    ],
+    "displayName": "泰安市泰山区徐家楼街道办事处白峪店子小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区徐家楼街道办事处白峪店子小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市财源办事处三里学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_077"
+    ],
+    "displayName": "泰安市财源办事处三里学校",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "三里学校"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "三里学校",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_077"
+    ],
+    "displayName": "泰安市财源办事处三里学校",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市财源办事处三里学校"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区上高街道办事处结庄小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_078"
+    ],
+    "displayName": "泰安市泰山区上高街道办事处结庄小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "上高结庄小学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "上高结庄小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_078"
+    ],
+    "displayName": "泰安市泰山区上高街道办事处结庄小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区上高街道办事处结庄小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区上高街道办事处小井小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_079"
+    ],
+    "displayName": "泰安市泰山区上高街道办事处小井小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "上高小井小学"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "上高小井小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_079"
+    ],
+    "displayName": "泰安市泰山区上高街道办事处小井小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区上高街道办事处小井小学"
+    ],
+    "note": "学校简称匹配"
+  },
+  {
+    "keyword": "泰安市泰山区徐家楼街道办事处宅子小学",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_080"
+    ],
+    "displayName": "泰安市泰山区徐家楼街道办事处宅子小学",
+    "matchMode": "exact",
+    "weight": 100,
+    "aliases": [
+      "徐家楼宅子小"
+    ],
+    "note": "学校名称精确匹配"
+  },
+  {
+    "keyword": "徐家楼宅子小",
+    "type": "学校",
+    "matchedZoneIds": [
+      "zone_080"
+    ],
+    "displayName": "泰安市泰山区徐家楼街道办事处宅子小学",
+    "matchMode": "alias",
+    "weight": 80,
+    "aliases": [
+      "泰安市泰山区徐家楼街道办事处宅子小学"
+    ],
+    "note": "学校简称匹配"
+  }
+]

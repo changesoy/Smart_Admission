@@ -13,7 +13,8 @@
  * 行为:
  *   1. 以 js/config.js 的 dataPaths 作为「应纳入发布的数据文件」的单一来源，
  *      避免脚本与前端各维护一份清单而互相脱节；
- *   2. 复制到 data/releases/<版本>/，逐文件记录 bytes 与 sha256，写出 manifest.json;
+ *   2. 将换行统一为 LF 后复制到 data/releases/<版本>/，逐文件记录 bytes 与 sha256，
+ *      写出 manifest.json（仓库通过 .gitattributes 统一按 LF 检出，确保跨平台字节一致）;
  *   3. 不修改 data/current.json —— 切换版本必须是显式动作，便于审阅与回滚;
  *   4. 已存在的版本目录会直接报错退出，保证「已发布目录不可原地修改」。
  */
@@ -76,6 +77,10 @@ const readFallbackEffectiveYear = () => {
 
 const sha256Of = (buffer) => createHash("sha256").update(buffer).digest("hex");
 
+/** 发布快照统一使用 LF 行尾（含文件末尾孤立 CR），避免清单哈希随检出平台或 autocrlf 漂移 */
+const normalizeLineEndings = (buffer) =>
+  Buffer.from(buffer.toString("utf8").replace(/\r\n?/g, "\n"), "utf8");
+
 const { version, effectiveYear: yearArg } = parseArgs(process.argv.slice(2));
 
 const targetDir = path.join(RELEASES_DIR, version);
@@ -105,7 +110,7 @@ if (missing.length > 0) {
 mkdirSync(targetDir, { recursive: true });
 
 const files = fileNames.map((name) => {
-  const buffer = readFileSync(path.join(DATA_DIR, name));
+  const buffer = normalizeLineEndings(readFileSync(path.join(DATA_DIR, name)));
   writeFileSync(path.join(targetDir, name), buffer);
   return { name, bytes: buffer.length, sha256: sha256Of(buffer) };
 });
