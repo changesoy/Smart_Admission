@@ -1,0 +1,33 @@
+# Smart Admission Backend Lite systemd 样例
+#
+# 使用前请按服务器实际情况调整：
+#   - User / Group（需具备读取仓库目录与 dist/ 的权限）
+#   - WorkingDirectory（仓库部署目录）
+#   - EnvironmentFile（环境变量文件，权限建议 600，不要提交到仓库）
+#   - ExecStart 中的 Python 与 uvicorn 路径
+#
+# 说明：
+#   - 只监听 127.0.0.1:8000，由 Nginx 对外提供 HTTPS 与静态文件
+#   - DATA_DIR 指向构建产物内的数据目录，使 /api/version 上报的数据版本与线上实际一致
+#   - 限流与搜索缓存是进程内实现，保持单 worker（不要加 --workers）
+
+[Unit]
+Description=Smart Admission Backend Lite (FastAPI)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=smart-admission
+Group=smart-admission
+WorkingDirectory=/opt/smart-admission
+EnvironmentFile=/etc/smart-admission.env
+Environment=DATA_DIR=/opt/smart-admission/dist/data
+ExecStart=/opt/smart-admission/.venv/bin/python -m uvicorn server.app:app --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

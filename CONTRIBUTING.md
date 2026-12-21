@@ -9,7 +9,7 @@
 ## 一、项目架构概览
 
 ```
-index.html ─────────────────────────── 主页面（仅引入第三方库 CDN 与唯一模块入口 main.js）
+index.html ─────────────────────────── 主页面（仅引入本地化第三方库与唯一模块入口 main.js）
   │
   js/（ES Modules，依赖由 import 显式声明）
   │
@@ -71,7 +71,7 @@ dataService.js ← main.js
 
 | 标签                                       | 说明                                                   |
 | ------------------------------------------ | ------------------------------------------------------ |
-| Leaflet / Turf.js CDN                      | 第三方库，作为全局变量 `L` / `turf` 暴露给所有模块使用 |
+| `/vendor/` 下的 Leaflet / Turf.js          | 本地化第三方库，作为全局变量 `L` / `turf` 暴露给所有模块使用 |
 | `<script type="module" src="/js/main.js">` | 唯一项目入口；其余模块由 `main.js` 通过 `import` 加载  |
 
 ### 2.3 禁止事项
@@ -557,11 +557,11 @@ npm run data:district -- --input reports/datav-370902.json --write
 | `arrow-spacing`          | error | 箭头函数前后加空格                 |
 | `no-useless-concat`      | error | 禁止无意义字符串拼接               |
 
-**全局只读变量**：`L`（Leaflet）、`turf`（Turf.js）——由 CDN `<script>` 引入，模块内直接使用，**不要**再写 `/* global */` 注释或 `window.L`。
+**全局只读变量**：`L`（Leaflet）、`turf`（Turf.js）——由本地化的 `/vendor/` `<script>` 引入，模块内直接使用，**不要**再写 `/* global */` 注释或 `window.L`。
 
 **模块格式**：`sourceType: "module"`，支持 `import`/`export` 语法。
 
-**忽略目录**：`node_modules/`、`dist/`、`data/`、`docs/`
+**忽略目录**：`node_modules/`、`dist/`、`public/`、`data/`、`docs/`
 
 **运行命令：**
 
@@ -631,7 +631,7 @@ npm run lint:fix    # 自动修复
 
 ### 10.1 前置要求
 
-- Node.js 18+（项目基于 Vite，开发/构建/数据校验均依赖 npm）
+- Node.js 20.19+ 或 22.12+（项目基于 Vite 8，开发/构建/数据校验均依赖 npm）
 - Python 3.10+（仅后端需要；不涉及搜索功能时可不装）
 - 现代浏览器（Chrome / Edge / Firefox 最新版）
 
@@ -719,7 +719,7 @@ node scripts/extract-zone-specs.mjs          # 逐边来源表 dry-run（默认 
 
 - 前端只使用**同源相对路径** `AppConfig.searchApi`（当前为 `/api/search`），
   不在代码里写 `127.0.0.1:8010` 或任何后端域名；`dev`/`preview` 由 `vite.config.js` 的
-  `API_TARGET` 代理，生产由 Nginx 等反向代理转发。
+  `API_TARGET` 代理，生产由 Nginx 按 `deploy/nginx/smart-admission.conf` 样例转发。
 - 服务端返回统一为 `{ ok, results }` 或 `{ ok: false, error: { code, message } }`；
   前端按 `error.code` 映射用户文案（`RATE_LIMITED` / `TOKEN_MISSING` / `UPSTREAM_TIMEOUT` 等），
   技术细节只进 `console.warn`，不直接展示给用户。

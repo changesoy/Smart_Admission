@@ -41,7 +41,7 @@
 - **业务逻辑全在前端**：数据加载、学区点面判断、政策匹配、自查规则求值都在浏览器内完成。
 - **后端只是代理**：不查数据库、不存状态、不做业务判断，职责见第五章。
 - **内部治理面不参与公众运行时**：其 UI 只在开发服务器提供，生产环境不暴露写回接口。
-- 前端不持有搜索 Key，只以同源相对路径 `/api/search` 调用（开发期由 `vite.config.js` 代理，生产由 Nginx 转发）。
+- 前端不持有搜索 Key，只以同源相对路径 `/api/search` 调用（开发期由 `vite.config.js` 代理，生产由 `deploy/nginx/smart-admission.conf` 样例所示的 Nginx 转发）。
 
 ---
 
@@ -50,7 +50,7 @@
 > 贡献者视角的精简架构图见 [CONTRIBUTING.md 第一章](../CONTRIBUTING.md)；本节在其上补充模块职责与对外接口。
 
 模块依赖通过 `import` / `export` 显式声明，`index.html` 只引入一个入口脚本。
-`index.html` 中仅有两类 `<script>`：第三方库 CDN（Leaflet / Turf，暴露全局 `L` / `turf`）与 `<script type="module" src="/js/main.js">`。
+`index.html` 中仅有两类 `<script>`：本地化的第三方库（`/vendor/` 下的 Leaflet / Turf，暴露全局 `L` / `turf`）与 `<script type="module" src="/js/main.js">`。
 
 ```
 index.html ──────────────────── 主页面（仅引入 main.js module 脚本）

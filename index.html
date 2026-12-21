@@ -13,20 +13,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>泰山区义务教育入学信息辅助查询</title>
 
+    <!-- 第三方静态资源已本地化到 public/vendor/，不再依赖外部 CDN -->
     <!-- Leaflet 地图库 -->
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    />
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
     <!-- Bootstrap 5 UI 框架 -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" />
     <!-- Bootstrap Icons 图标库 -->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      href="/vendor/bootstrap-icons/bootstrap-icons.min.css"
     />
     <!-- 项目自定义样式 -->
     <link rel="stylesheet" href="css/style.css" />
@@ -52,7 +47,7 @@
         </p>
         <div class="mt-4">
           <img
-            src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Aerial%20view%20of%20Taian%20city%20with%20mountains%20in%20background%2C%20urban%20residential%20area%2C%20lake%20with%20bridge%2C%20green%20trees%2C%20beautiful%20cityscape%2C%20morning%20light&image_size=landscape_16_9"
+            src="/images/hero.jpg"
             class="img-fluid rounded-lg shadow-lg"
             alt="泰安市泰山区风光"
             style="width: 100%; max-height: 300px; object-fit: cover"
@@ -409,8 +404,8 @@
     </footer>
 
     <!-- 第三方库: Leaflet + Turf.js (全局变量 L / turf,供地图与空间计算模块使用) -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
+    <script src="/vendor/leaflet/leaflet.js"></script>
+    <script src="/vendor/turf/turf.min.js"></script>
     <!-- 项目入口 (ES Module,依赖由 import 显式声明) -->
     <script type="module" src="/js/main.js"></script>
   </body>

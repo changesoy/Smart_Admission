@@ -15,7 +15,7 @@
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | [CONTRIBUTING.md](CONTRIBUTING.md)                                                     | **改任何源文件前必读**：模块/数据/样式/Git 规范、密钥边界     |
 | [docs/architecture.md](docs/architecture.md)                                           | 模块架构、初始化顺序、数据文件与数据流、坐标约定              |
-| [docs/development.md](docs/development.md)                                             | 本地运行、构建部署、命令速查、排错 FAQ                        |
+| [docs/development.md](docs/development.md)                                             | 本地运行、生产部署与更新、命令速查、排错 FAQ                  |
 | [docs/reference/使用说明-路网交点脚本.md](docs/reference/使用说明-路网交点脚本.md)     | 一条命令导入路网 → 交点构建 → B/C 缺陷诊断与修复 → 发布全流程 |
 | [docs/roadmap.md](docs/roadmap.md)                                                     | 后续扩展方向                                                  |
 | [docs/reference/zone-school-list.md](docs/reference/zone-school-list.md)               | 学区-学校清单（v1.0 草案，映射以 `data/zones.geojson` 为准）  |
@@ -71,7 +71,7 @@
 
 ## 四、快速开始
 
-前置要求：Node.js 18+；Python 3.10+（仅联网搜索需要）。
+前置要求：Node.js 20.19+ 或 22.12+（Vite 8 要求）；Python 3.10+（仅联网搜索需要）。
 
 ```bash
 npm install
@@ -96,8 +96,10 @@ smart-admission/
 │                  #   searchService / policyService / simulatorService / faqService /
 │                  #   interactionService），入口为 main.js
 ├── css/style.css  # 全局样式（含所有模块）
+├── public/        # 随构建原样复制的静态资源：vendor/ 本地化第三方库、images/ 头图
 ├── data/          # current.json 版本指针 + releases/<版本>/ 不可变快照 + 工作副本
 ├── server/        # Backend Lite（FastAPI：health / version / search 三组路由）
+├── deploy/        # 生产部署样例：nginx/ 站点配置、systemd/ 服务单元
 ├── tools/         # 内部数据治理工具台（边界编辑器、路网与区界报告查看器）
 ├── scripts/       # cli/ 正式入口、migrations/ 迁移、legacy/ 历史流程、lib/ 共享核心与 dev.ps1
 └── docs/          # architecture / development / roadmap 等现行文档
