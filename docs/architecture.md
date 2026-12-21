@@ -64,7 +64,7 @@ index.html ──────────────────── 主页�
         ├── mapService.js ──── 地图服务（Leaflet + Turf 点面判断）
         ├── simulatorService.js  入学条件自查 / 情形判断助手
         ├── faqService.js ──── 常见问题（搜索/分类/展开）
-        ├── interactionService.js  联系方式与本机记录
+        ├── interactionService.js  联系方式与留言
         └── searchService.js ─ 搜索服务（本地匹配 + 服务端联网查询）
 ```
 
@@ -80,7 +80,7 @@ index.html ──────────────────── 主页�
 | `policyService.js`      | 政策列表筛选与年度对比                                 | `init()`                                        |
 | `simulatorService.js`   | 入学条件自查：按表单取值匹配规则、输出材料与依据       | `init()`                                        |
 | `faqService.js`         | 常见问题搜索、分类筛选、展开收起与关联跳转             | `init()`                                        |
-| `interactionService.js` | 联系卡片渲染与本机记录持久化                       | `init()`                                        |
+| `interactionService.js` | 联系卡片渲染与留言本地持久化                       | `init()`                                        |
 
 > `searchService.js` 是**唯一**与后端交互的前端模块。本地索引无命中、或命中地址点坐标缺失时，
 > 以同源相对路径请求 `/api/search`，由后端完成天地图调用与范围过滤，前端只消费归一化结果。
